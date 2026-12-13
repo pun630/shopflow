@@ -1,0 +1,33 @@
+import Link from "next/link";
+import { HeroMotion } from "../components/HeroMotion";
+import { ProductCollection } from "../components/ProductCollection";
+import { DeliveryIcon } from "../components/StoreArt";
+
+export default function Home() {
+  return (
+    <>
+      <section className="hero" aria-labelledby="hero-heading">
+        <div className="hero-art">
+          <img className="hero-image" src="/shopflow-hero-market.jpg" width={1672} height={941}
+            alt="A plush woodland shopkeeper holding up a ceramic mug in a sunlit shop"
+            fetchPriority="high" />
+        </div>
+        <HeroMotion />
+        <div className="hero-copy">
+          <p className="eyebrow">Thoughtful goods for everyday living</p>
+          <h1 id="hero-heading">
+            <span>Make room for</span>{" "}
+            <span>the good things.</span>
+          </h1>
+          <p className="hero-sub">Curated home goods that bring comfort, beauty, and a little more ease to daily life.</p>
+          <div className="hero-actions">
+            <Link className="button button-dark hero-button" href="/shop">Explore the collection</Link>
+            <span className="hero-trail" aria-hidden="true">✦</span>
+          </div>
+          <p className="hero-note"><DeliveryIcon /> Free shipping on orders $75+</p>
+        </div>
+      </section>
+      <ProductCollection mode="home" />
+    </>
+  );
+}
