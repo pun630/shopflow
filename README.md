@@ -2,6 +2,8 @@
 
 ShopFlow is a runnable full-stack shop demo. Customers can browse products, filter by category, add items to a cart, place orders, and track their status. Staff can add products, update stock, and manage orders. The API validates stock during checkout and restricts staff actions to staff accounts.
 
+![Screenshot of the ShopFlow home page with the woodland shopkeeper and six popular products](demo/preview.png)
+
 ## For reviewers: run the project
 
 GitHub hosts the source code; it does not run the web app. To try ShopFlow locally, install and start [Docker Desktop](https://www.docker.com/products/docker-desktop/), then run:
