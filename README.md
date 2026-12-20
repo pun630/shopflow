@@ -36,6 +36,17 @@ Keep that terminal open while the services are running. The first startup can ta
 
 To stop the app, press `Ctrl+C` in the Docker terminal and run `docker compose down`. The database is stored in a Docker volume so orders and accounts persist on that computer. `docker compose down -v` deletes that local database.
 
+## Deploy a free public demo
+
+The production demo can run on the free Vercel Hobby, Render Free, and Neon Free plans. Those plans have usage limits. Render's free web service sleeps after 15 idle minutes, and Neon keeps PostgreSQL data independently of service restarts. Use this setup for a personal, non-commercial demo within each provider's free-plan terms.
+
+1. Create a free PostgreSQL project on [Neon](https://neon.com/) and copy its connection string. The app enforces SSL for `DATABASE_URL`.
+2. In [Render](https://render.com/), create a Blueprint from this repository and apply `render.yaml`. Enter the Neon connection string for `DATABASE_URL` when prompted. Render runs migrations and the idempotent product seed command on startup.
+3. In [Vercel](https://vercel.com/), import the same repository, set the root directory to `frontend`, and set `NEXT_PUBLIC_API_URL` to `https://<your-render-service>.onrender.com/api` for Production. Deploy the frontend after the Render API is live.
+4. Open the Vercel site over HTTPS and confirm it can load the seeded catalog. Vercel production and preview domains ending in `.vercel.app` are allowed for cross-origin API requests and CSRF checks.
+
+Keep `DJANGO_SECRET_KEY` and `DATABASE_URL` in Render environment variables. Do not commit service credentials or production secrets. Deployments and builds are subject to provider limits. Avoid adding a payment method to keep this setup from incurring usage-based charges.
+
 ## Main features
 
 - 20 demo products across Decor, Lighting, Textiles, Storage, Kitchen, and Stationery.
