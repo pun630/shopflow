@@ -36,16 +36,20 @@ Keep that terminal open while the services are running. The first startup can ta
 
 To stop the app, press `Ctrl+C` in the Docker terminal and run `docker compose down`. The database is stored in a Docker volume so orders and accounts persist on that computer. `docker compose down -v` deletes that local database.
 
-## Deploy a free public demo
+## Live demo
 
-The production demo can run on the free Vercel Hobby, Render Free, and Neon Free plans. Those plans have usage limits. Render's free web service sleeps after 15 idle minutes, and Neon keeps PostgreSQL data independently of service restarts. Use this setup for a personal, non-commercial demo within each provider's free-plan terms.
+| Service | Public address |
+|---|---|
+| ShopFlow website | [https://shopflow-silk.vercel.app](https://shopflow-silk.vercel.app) |
+| Product API | [https://shopflow-api-15fd.onrender.com/api/products/](https://shopflow-api-15fd.onrender.com/api/products/) |
 
-1. Create a free PostgreSQL project on [Neon](https://neon.com/) and copy its connection string. The app enforces SSL for `DATABASE_URL`.
-2. In [Render](https://render.com/), create a Blueprint from this repository and apply `render.yaml`. Enter the Neon connection string for `DATABASE_URL` when prompted. Render runs migrations and the idempotent product seed command on startup.
-3. In [Vercel](https://vercel.com/), import the same repository, set the root directory to `frontend`, and set `NEXT_PUBLIC_API_URL` to `https://<your-render-service>.onrender.com/api` for Production. Deploy the frontend after the Render API is live.
-4. Open the Vercel site over HTTPS and confirm it can load the seeded catalog. Vercel production and preview domains ending in `.vercel.app` are allowed for cross-origin API requests and CSRF checks.
+The frontend is deployed from `frontend/` to Vercel Hobby. The Django API is deployed from `backend/` to Render Free and uses PostgreSQL on Neon Free. The Vercel project is in the signed-in personal Hobby scope; Render shows the owner's one-member personal workspace; the Neon Free organization contains only the account owner. The GitHub integration was restricted to `pun630/shopflow`.
 
-Keep `DJANGO_SECRET_KEY` and `DATABASE_URL` in Render environment variables. Do not commit service credentials or production secrets. Deployments and builds are subject to provider limits. Avoid adding a payment method to keep this setup from incurring usage-based charges.
+No paid plan, paid add-on, custom domain, or billing method was added for this deployment. It costs $0 while usage stays within the providers' free allowances. Render Free sleeps after 15 minutes without traffic, so the first API request after idle can take 50 seconds or more. The static site and product photos load from Vercel; the 14 large product PNGs were converted to visually equivalent WebP files, reducing their combined size by 93%. The checkout is a demo flow and does not collect payment.
+
+To recreate the deployment, create a Neon Free project, then create a Render Blueprint from this repository and apply `render.yaml`. Set the Neon connection string as Render's `DATABASE_URL` and keep `DJANGO_SECRET_KEY` in Render environment variables. Import the repository into Vercel with `frontend` as the root and set `NEXT_PUBLIC_API_URL` to `https://shopflow-api-15fd.onrender.com/api`. Never commit connection strings, passwords, or production secrets. Vercel production and preview domains ending in `.vercel.app` are allowed for CORS and CSRF checks.
+
+Render Free does not provide Web Shell or one-off jobs. Customer registration and ordering work publicly, and staff-only writes are protected by the API, but a staff account must be provisioned through a trusted admin process before staff can use the production product-management tools. Do not grant staff access to an account that should remain a customer.
 
 ## Main features
 
@@ -73,7 +77,7 @@ Keep `DJANGO_SECRET_KEY` and `DATABASE_URL` in Render environment variables. Do 
 docker compose exec api python manage.py test shop
 ```
 
-The tests cover order creation, stock reduction, customer order visibility, staff stock updates, and the rule that customers cannot change order status. Tests are included but were not run while preparing this project.
+The four tests passed during deployment verification. They cover order creation, stock reduction, customer order visibility, staff stock updates, and the rule that customers cannot change order status. The live site was also checked for the 10 application routes, account registration and login, catalog loading, cart checkout, stock reduction, order history, and CORS from the Vercel domain.
 
 ## Demo capture
 
