@@ -31,17 +31,17 @@ export function ProductCollection({ mode = "all" }: { mode?: CollectionMode }) {
   const products = mode === "all" && selectedCategory !== "All"
     ? sortedProducts.filter(product => product.category === selectedCategory)
     : sortedProducts;
-  const preloadBreakpoints = [
-    { columns: 2, media: "(max-width: 565px)" },
-    { columns: 3, media: "(min-width: 566px) and (max-width: 980px)" },
-    { columns: 6, media: "(min-width: 981px)" },
+  const aboveFoldPreloadBreakpoints = [
+    { count: mode === "home" ? 2 : 6, media: "(max-width: 565px)" },
+    { count: mode === "home" ? 3 : 9, media: "(min-width: 566px) and (max-width: 980px)" },
+    { count: mode === "home" ? 6 : 18, media: "(min-width: 981px)" },
   ];
-  const firstRowPreloads = preloadBreakpoints.flatMap(({ columns, media }) =>
-    products.slice(0, columns).flatMap((product, index) => {
+  const aboveFoldPreloads = aboveFoldPreloadBreakpoints.flatMap(({ count, media }) =>
+    products.slice(0, count).flatMap((product, index) => {
       const image = productPhotoSet(product.name);
       if (!image) return [];
       return [{
-        key: `${product.id ?? product.name}-${index}-${columns}`,
+        key: `${product.id ?? product.name}-${index}-${count}`,
         href: image.src,
         imageSrcSet: image.srcSet,
         imageSizes: image.sizes,
@@ -57,7 +57,7 @@ export function ProductCollection({ mode = "all" }: { mode?: CollectionMode }) {
 
   return (
     <>
-      {firstRowPreloads.map(image => (
+      {aboveFoldPreloads.map(image => (
         <link key={image.key} rel="preload" as="image" type="image/webp" href={image.href}
           imageSrcSet={image.imageSrcSet} imageSizes={image.imageSizes} media={image.media} fetchPriority="high" />
       ))}

@@ -10,7 +10,7 @@ const productFiles = (await readdir(productDir))
 for (const file of productFiles) {
   const source = path.join(productDir, file);
   const stem = path.basename(file, path.extname(file));
-  for (const width of [320, 640, 800]) {
+  for (const width of [320, 480, 640, 800]) {
     await sharp(source)
       .resize({ width, withoutEnlargement: true })
       .webp({ quality: 82, effort: 5 })

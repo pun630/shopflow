@@ -1,0 +1,964 @@
+{
+  "createdAt": "2026-12-29T06:32:17.284Z",
+  "baseUrl": "https://shopflow-silk.vercel.app",
+  "apiBase": "https://shopflow-api-15fd.onrender.com/api",
+  "cacheMode": "cold",
+  "browserIncognito": false,
+  "runs": 1,
+  "apiDelayMs": 0,
+  "network": "4G emulation: 150 ms latency, 200000 B/s download, 93750 B/s upload",
+  "routes": [
+    "/",
+    "/shop",
+    "/new",
+    "/popular"
+  ],
+  "devices": [
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "scale": 2
+    },
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "scale": 1
+    }
+  ],
+  "viewportWidths": [
+    320,
+    390,
+    565,
+    566,
+    768,
+    980,
+    981,
+    1440
+  ],
+  "tests": [
+    {
+      "route": "/",
+      "device": "mobile",
+      "run": 1,
+      "cacheMode": "cold",
+      "apiDelayMs": 0,
+      "navigationStartedAt": "2026-12-29T06:31:33.608Z",
+      "elapsedTo2500CaptureMs": 2797,
+      "at2500": {
+        "title": "ShopFlow | Thoughtful goods for everyday living",
+        "cards": 6,
+        "productImagesInHTML": 6,
+        "visibleProductImages": 2,
+        "loadedVisibleProductImages": 2,
+        "firstVisibleProductImage": 1636.699999988079,
+        "lcp": 1644,
+        "cls": 0,
+        "heroLoaded": false,
+        "homeHref": "/",
+        "homeCurrent": "page",
+        "logoLinks": 2,
+        "viewportWidth": 390,
+        "documentWidth": 390,
+        "responseStart": 284.19999998807907,
+        "domContentLoaded": 1637.5,
+        "productRequestCount": 0
+      },
+      "api": {
+        "requests": 2,
+        "completed": 2,
+        "responsesWithCacheEvidence": [
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          }
+        ]
+      },
+      "afterApi": {
+        "cards": 6,
+        "loadedProductImages": 6,
+        "cls": 0.08568517493941205,
+        "apiUpdateAt": 4665.5,
+        "localCatalogCached": true
+      },
+      "widthChecks": [
+        {
+          "width": 320,
+          "documentWidth": 320,
+          "horizontalOverflow": false,
+          "homeVisible": true,
+          "logoVisible": true,
+          "navOverlap": false
+        },
+        {
+          "width": 390,
+          "documentWidth": 390,
+          "horizontalOverflow": false,
+          "homeVisible": true,
+          "logoVisible": true,
+          "navOverlap": false
+        },
+        {
+          "width": 565,
+          "documentWidth": 565,
+          "horizontalOverflow": false,
+          "homeVisible": true,
+          "logoVisible": true,
+          "navOverlap": false
+        },
+        {
+          "width": 566,
+          "documentWidth": 566,
+          "horizontalOverflow": false,
+          "homeVisible": true,
+          "logoVisible": true,
+          "navOverlap": false
+        },
+        {
+          "width": 768,
+          "documentWidth": 768,
+          "horizontalOverflow": false,
+          "homeVisible": true,
+          "logoVisible": true,
+          "navOverlap": false
+        },
+        {
+          "width": 980,
+          "documentWidth": 980,
+          "horizontalOverflow": false,
+          "homeVisible": true,
+          "logoVisible": true,
+          "navOverlap": false
+        },
+        {
+          "width": 981,
+          "documentWidth": 981,
+          "horizontalOverflow": false,
+          "homeVisible": true,
+          "logoVisible": true,
+          "navOverlap": false
+        },
+        {
+          "width": 1440,
+          "documentWidth": 1440,
+          "horizontalOverflow": false,
+          "homeVisible": true,
+          "logoVisible": true,
+          "navOverlap": false
+        }
+      ],
+      "failedRequests": [],
+      "consoleErrors": [],
+      "screenshot": "screenshots/production-a24-first-mobile.png"
+    },
+    {
+      "route": "/",
+      "device": "desktop",
+      "run": 1,
+      "cacheMode": "cold",
+      "apiDelayMs": 0,
+      "navigationStartedAt": "2026-12-29T06:31:38.361Z",
+      "elapsedTo2500CaptureMs": 2671,
+      "at2500": {
+        "title": "ShopFlow | Thoughtful goods for everyday living",
+        "cards": 6,
+        "productImagesInHTML": 6,
+        "visibleProductImages": 6,
+        "loadedVisibleProductImages": 6,
+        "firstVisibleProductImage": 914.5999999940395,
+        "lcp": 2388,
+        "cls": 0.0008210490327476638,
+        "heroLoaded": false,
+        "homeHref": "/",
+        "homeCurrent": "page",
+        "logoLinks": 2,
+        "viewportWidth": 1440,
+        "documentWidth": 1440,
+        "responseStart": 150.69999998807907,
+        "domContentLoaded": 919.5999999940395,
+        "productRequestCount": 0
+      },
+      "api": {
+        "requests": 2,
+        "completed": 2,
+        "responsesWithCacheEvidence": [
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          }
+        ]
+      },
+      "afterApi": {
+        "cards": 6,
+        "loadedProductImages": 6,
+        "cls": 0.12891424912189753,
+        "apiUpdateAt": 4105.5999999940395,
+        "localCatalogCached": true
+      },
+      "widthChecks": [
+        {
+          "width": 320,
+          "documentWidth": 320,
+          "horizontalOverflow": false,
+          "homeVisible": true,
+          "logoVisible": true,
+          "navOverlap": false
+        },
+        {
+          "width": 390,
+          "documentWidth": 390,
+          "horizontalOverflow": false,
+          "homeVisible": true,
+          "logoVisible": true,
+          "navOverlap": false
+        },
+        {
+          "width": 565,
+          "documentWidth": 565,
+          "horizontalOverflow": false,
+          "homeVisible": true,
+          "logoVisible": true,
+          "navOverlap": false
+        },
+        {
+          "width": 566,
+          "documentWidth": 566,
+          "horizontalOverflow": false,
+          "homeVisible": true,
+          "logoVisible": true,
+          "navOverlap": false
+        },
+        {
+          "width": 768,
+          "documentWidth": 768,
+          "horizontalOverflow": false,
+          "homeVisible": true,
+          "logoVisible": true,
+          "navOverlap": false
+        },
+        {
+          "width": 980,
+          "documentWidth": 980,
+          "horizontalOverflow": false,
+          "homeVisible": true,
+          "logoVisible": true,
+          "navOverlap": false
+        },
+        {
+          "width": 981,
+          "documentWidth": 981,
+          "horizontalOverflow": false,
+          "homeVisible": true,
+          "logoVisible": true,
+          "navOverlap": false
+        },
+        {
+          "width": 1440,
+          "documentWidth": 1440,
+          "horizontalOverflow": false,
+          "homeVisible": true,
+          "logoVisible": true,
+          "navOverlap": false
+        }
+      ],
+      "failedRequests": [],
+      "consoleErrors": [],
+      "screenshot": "screenshots/production-a24-first-desktop.png"
+    },
+    {
+      "route": "/shop",
+      "device": "mobile",
+      "run": 1,
+      "cacheMode": "cold",
+      "apiDelayMs": 0,
+      "navigationStartedAt": "2026-12-29T06:31:42.554Z",
+      "elapsedTo2500CaptureMs": 2776,
+      "at2500": {
+        "title": "Shop | ShopFlow",
+        "cards": 20,
+        "productImagesInHTML": 20,
+        "visibleProductImages": 6,
+        "loadedVisibleProductImages": 4,
+        "firstVisibleProductImage": 1276,
+        "lcp": 2068,
+        "cls": 0,
+        "heroLoaded": false,
+        "homeHref": "/",
+        "homeCurrent": null,
+        "logoLinks": 2,
+        "viewportWidth": 390,
+        "documentWidth": 390,
+        "responseStart": 151,
+        "domContentLoaded": 1258.2000000178814,
+        "productRequestCount": 0
+      },
+      "api": {
+        "requests": 2,
+        "completed": 2,
+        "responsesWithCacheEvidence": [
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          }
+        ]
+      },
+      "afterApi": {
+        "cards": 20,
+        "loadedProductImages": 14,
+        "cls": 0.000131717227652292,
+        "apiUpdateAt": 6299.5999999940395,
+        "localCatalogCached": true
+      },
+      "widthChecks": [],
+      "failedRequests": [],
+      "consoleErrors": [],
+      "screenshot": null
+    },
+    {
+      "route": "/shop",
+      "device": "desktop",
+      "run": 1,
+      "cacheMode": "cold",
+      "apiDelayMs": 0,
+      "navigationStartedAt": "2026-12-29T06:31:48.907Z",
+      "elapsedTo2500CaptureMs": 2743,
+      "at2500": {
+        "title": "Shop | ShopFlow",
+        "cards": 20,
+        "productImagesInHTML": 20,
+        "visibleProductImages": 18,
+        "loadedVisibleProductImages": 8,
+        "firstVisibleProductImage": 935.7999999821186,
+        "lcp": 992,
+        "cls": 0,
+        "heroLoaded": false,
+        "homeHref": "/",
+        "homeCurrent": null,
+        "logoLinks": 2,
+        "viewportWidth": 1440,
+        "documentWidth": 1440,
+        "responseStart": 152.39999997615814,
+        "domContentLoaded": 940,
+        "productRequestCount": 0
+      },
+      "api": {
+        "requests": 2,
+        "completed": 2,
+        "responsesWithCacheEvidence": [
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          }
+        ]
+      },
+      "afterApi": {
+        "cards": 20,
+        "loadedProductImages": 20,
+        "cls": 0.00037801543812692904,
+        "apiUpdateAt": 4352.399999976158,
+        "localCatalogCached": true
+      },
+      "widthChecks": [],
+      "failedRequests": [],
+      "consoleErrors": [],
+      "screenshot": null
+    },
+    {
+      "route": "/new",
+      "device": "mobile",
+      "run": 1,
+      "cacheMode": "cold",
+      "apiDelayMs": 0,
+      "navigationStartedAt": "2026-12-29T06:31:53.302Z",
+      "elapsedTo2500CaptureMs": 2859,
+      "at2500": {
+        "title": "New arrivals | ShopFlow",
+        "cards": 10,
+        "productImagesInHTML": 10,
+        "visibleProductImages": 6,
+        "loadedVisibleProductImages": 0,
+        "firstVisibleProductImage": null,
+        "lcp": 1444,
+        "cls": 0,
+        "heroLoaded": false,
+        "homeHref": "/",
+        "homeCurrent": null,
+        "logoLinks": 2,
+        "viewportWidth": 390,
+        "documentWidth": 390,
+        "responseStart": 266.60000002384186,
+        "domContentLoaded": 1433.9000000059605,
+        "productRequestCount": 0
+      },
+      "api": {
+        "requests": 2,
+        "completed": 2,
+        "responsesWithCacheEvidence": [
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          }
+        ]
+      },
+      "afterApi": {
+        "cards": 10,
+        "loadedProductImages": 10,
+        "cls": 0.000131717227652292,
+        "apiUpdateAt": 7901.9000000059605,
+        "localCatalogCached": true
+      },
+      "widthChecks": [],
+      "failedRequests": [],
+      "consoleErrors": [],
+      "screenshot": null
+    },
+    {
+      "route": "/new",
+      "device": "desktop",
+      "run": 1,
+      "cacheMode": "cold",
+      "apiDelayMs": 0,
+      "navigationStartedAt": "2026-12-29T06:32:01.257Z",
+      "elapsedTo2500CaptureMs": 2807,
+      "at2500": {
+        "title": "New arrivals | ShopFlow",
+        "cards": 10,
+        "productImagesInHTML": 10,
+        "visibleProductImages": 10,
+        "loadedVisibleProductImages": 10,
+        "firstVisibleProductImage": 931.3999999761581,
+        "lcp": 956,
+        "cls": 0.0004069452649444874,
+        "heroLoaded": false,
+        "homeHref": "/",
+        "homeCurrent": null,
+        "logoLinks": 2,
+        "viewportWidth": 1440,
+        "documentWidth": 1440,
+        "responseStart": 222.7999999821186,
+        "domContentLoaded": 931.7999999821186,
+        "productRequestCount": 0
+      },
+      "api": {
+        "requests": 2,
+        "completed": 2,
+        "responsesWithCacheEvidence": [
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          }
+        ]
+      },
+      "afterApi": {
+        "cards": 10,
+        "loadedProductImages": 10,
+        "cls": 0.0004069452649444874,
+        "apiUpdateAt": 4034.2999999821186,
+        "localCatalogCached": true
+      },
+      "widthChecks": [],
+      "failedRequests": [],
+      "consoleErrors": [],
+      "screenshot": null
+    },
+    {
+      "route": "/popular",
+      "device": "mobile",
+      "run": 1,
+      "cacheMode": "cold",
+      "apiDelayMs": 0,
+      "navigationStartedAt": "2026-12-29T06:32:05.333Z",
+      "elapsedTo2500CaptureMs": 2820,
+      "at2500": {
+        "title": "Bestsellers | ShopFlow",
+        "cards": 5,
+        "productImagesInHTML": 5,
+        "visibleProductImages": 5,
+        "loadedVisibleProductImages": 1,
+        "firstVisibleProductImage": 2032.0999999940395,
+        "lcp": 2052,
+        "cls": 0,
+        "heroLoaded": false,
+        "homeHref": "/",
+        "homeCurrent": null,
+        "logoLinks": 2,
+        "viewportWidth": 390,
+        "documentWidth": 390,
+        "responseStart": 261.90000000596046,
+        "domContentLoaded": 1392.9000000059605,
+        "productRequestCount": 0
+      },
+      "api": {
+        "requests": 2,
+        "completed": 2,
+        "responsesWithCacheEvidence": [
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          }
+        ]
+      },
+      "afterApi": {
+        "cards": 5,
+        "loadedProductImages": 5,
+        "cls": 0.000131717227652292,
+        "apiUpdateAt": 7552.799999982119,
+        "localCatalogCached": true
+      },
+      "widthChecks": [],
+      "failedRequests": [],
+      "consoleErrors": [],
+      "screenshot": null
+    },
+    {
+      "route": "/popular",
+      "device": "desktop",
+      "run": 1,
+      "cacheMode": "cold",
+      "apiDelayMs": 0,
+      "navigationStartedAt": "2026-12-29T06:32:12.967Z",
+      "elapsedTo2500CaptureMs": 2706,
+      "at2500": {
+        "title": "Bestsellers | ShopFlow",
+        "cards": 5,
+        "productImagesInHTML": 5,
+        "visibleProductImages": 5,
+        "loadedVisibleProductImages": 5,
+        "firstVisibleProductImage": 804.8999999761581,
+        "lcp": 820,
+        "cls": 0.00045812178665391375,
+        "heroLoaded": false,
+        "homeHref": "/",
+        "homeCurrent": null,
+        "logoLinks": 2,
+        "viewportWidth": 1440,
+        "documentWidth": 1440,
+        "responseStart": 151.19999998807907,
+        "domContentLoaded": 805.1999999880791,
+        "productRequestCount": 0
+      },
+      "api": {
+        "requests": 2,
+        "completed": 2,
+        "responsesWithCacheEvidence": [
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          }
+        ]
+      },
+      "afterApi": {
+        "cards": 5,
+        "loadedProductImages": 5,
+        "cls": 0.00045812178665391375,
+        "apiUpdateAt": 4313.399999976158,
+        "localCatalogCached": true
+      },
+      "widthChecks": [],
+      "failedRequests": [],
+      "consoleErrors": [],
+      "screenshot": null
+    }
+  ]
+}

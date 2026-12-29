@@ -34,18 +34,18 @@ for (const route of routes) {
   const complete = cards.length === route.expectedProducts && cards.every(card => card.name && card.price && card.imageUrl && card.srcSet);
   if (!complete) throw new Error(`Static HTML is missing product content for ${route.route}.`);
   if (cards.some(card => card.sizes !== expectedSizes)) throw new Error(`Product image sizes do not match the storefront grid on ${route.route}.`);
-  const responsiveFirstRowPreloadCandidates = {
+  const responsiveAboveFoldPreloadCandidates = {
     mobile: preloadLinks.filter(link => link.media === '(max-width: 565px)').length,
     tablet: preloadLinks.filter(link => link.media === '(min-width: 566px) and (max-width: 980px)').length,
     desktop: preloadLinks.filter(link => link.media === '(min-width: 981px)').length,
   };
   const expectedPreloads = {
-    mobile: Math.min(route.expectedProducts, 2),
-    tablet: Math.min(route.expectedProducts, 3),
-    desktop: Math.min(route.expectedProducts, 6),
+    mobile: Math.min(route.expectedProducts, route.route === '/' ? 2 : 6),
+    tablet: Math.min(route.expectedProducts, route.route === '/' ? 3 : 9),
+    desktop: Math.min(route.expectedProducts, route.route === '/' ? 6 : 18),
   };
-  if (Object.keys(expectedPreloads).some(width => responsiveFirstRowPreloadCandidates[width] !== expectedPreloads[width])) {
-    throw new Error(`Responsive first-row preloads do not match the storefront grid on ${route.route}.`);
+  if (Object.keys(expectedPreloads).some(width => responsiveAboveFoldPreloadCandidates[width] !== expectedPreloads[width])) {
+    throw new Error(`Responsive above-fold preloads do not match the storefront grid on ${route.route}.`);
   }
   productRows.push({
     route: route.route,
@@ -53,7 +53,7 @@ for (const route of routes) {
     allCardsHaveNamePriceAndImageBeforeJavaScript: complete,
     products: cards,
     heroImageUrl,
-    responsiveFirstRowPreloadCandidates,
+    responsiveAboveFoldPreloadCandidates,
   });
 }
 
@@ -61,4 +61,4 @@ const report = { createdAt: new Date().toISOString(), source: 'Next.js productio
 const outputPath = path.resolve('performance/static-html-audit.json');
 await mkdir(path.dirname(outputPath), { recursive: true });
 await writeFile(outputPath, JSON.stringify(report, null, 2) + '\n');
-console.log(JSON.stringify({ outputPath, routes: productRows.map(({ route, productCount, allCardsHaveNamePriceAndImageBeforeJavaScript, responsiveFirstRowPreloadCandidates }) => ({ route, productCount, allCardsHaveNamePriceAndImageBeforeJavaScript, responsiveFirstRowPreloadCandidates })) }, null, 2));
+console.log(JSON.stringify({ outputPath, routes: productRows.map(({ route, productCount, allCardsHaveNamePriceAndImageBeforeJavaScript, responsiveAboveFoldPreloadCandidates }) => ({ route, productCount, allCardsHaveNamePriceAndImageBeforeJavaScript, responsiveAboveFoldPreloadCandidates })) }, null, 2));
