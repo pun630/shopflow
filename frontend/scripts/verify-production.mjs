@@ -263,7 +263,7 @@ async function runOne(route, device, run) {
   let warmup = null;
   const onRequest = event => {
     allRequests.set(event.requestId, { url: event.request.url, method: event.request.method });
-    if (/shopflow-hero-market-\d+\.webp/.test(event.request.url)) heroNetwork.set(event.requestId, { url: event.request.url, method: event.request.method, requestStartedAt: event.timestamp });
+    if (/shopflow-hero-market-(?:\d+|mobile)\.webp/.test(event.request.url)) heroNetwork.set(event.requestId, { url: event.request.url, method: event.request.method, requestStartedAt: event.timestamp });
     if (new URL(event.request.url).origin === new URL(baseUrl).origin && /\/products\/.+\.(?:webp|jpe?g|png)(?:\?|$)/i.test(event.request.url)) {
       productImageNetwork.set(event.requestId, { url: event.request.url, method: event.request.method, requestStartedAt: event.timestamp });
     }
@@ -395,6 +395,13 @@ async function runOne(route, device, run) {
           resource: resource ? { startTime: resource.startTime, responseStart: resource.responseStart, responseEnd: resource.responseEnd, transferSize: resource.transferSize, encodedBodySize: resource.encodedBodySize, decodedBodySize: resource.decodedBodySize } : null,
         } : null;
       })(),
+      devicePixelRatio,
+      heroPreloads: [...document.querySelectorAll('link[rel="preload"][as="image"]')].map(link => ({
+        href: link.href,
+        media: link.media || null,
+        matches: !link.media || matchMedia(link.media).matches,
+        imageSrcSet: link.imageSrcSet || null,
+      })),
       homeHref: [...document.querySelectorAll('.topbar nav a')].find(link => link.textContent.trim() === 'Home')?.getAttribute('href') ?? null,
       homeCurrent: [...document.querySelectorAll('.topbar nav a')].find(link => link.textContent.trim() === 'Home')?.getAttribute('aria-current') ?? null,
       logoLinks: [...document.querySelectorAll('a')].filter(link => link.querySelector('img,svg') && (link.getAttribute('href') === '/' || link.getAttribute('aria-label')?.toLowerCase().includes('home'))).length,

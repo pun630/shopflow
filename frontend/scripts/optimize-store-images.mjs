@@ -13,7 +13,7 @@ for (const file of productFiles) {
   for (const width of [256, 320, 400, 480, 640, 800]) {
     await sharp(source)
       .resize({ width, withoutEnlargement: true })
-      .webp({ quality: width === 256 || width === 400 || width === 480 ? 76 : 82, effort: 5 })
+      .webp({ quality: width === 400 ? 60 : width === 256 || width === 480 ? 76 : 82, effort: 5 })
       .toFile(path.join(productDir, `${stem}-${width}.webp`));
   }
 }
@@ -25,6 +25,10 @@ for (const width of [640, 780, 1024, 1672]) {
     .webp({ quality: width === 780 ? 36 : 84, effort: 5 })
     .toFile(path.join(publicDir, `shopflow-hero-market-${width}.webp`));
 }
+await sharp(heroSource)
+  .resize({ width: 640, withoutEnlargement: true })
+  .webp({ quality: 36, effort: 5 })
+  .toFile(path.join(publicDir, "shopflow-hero-market-mobile.webp"));
 
 await sharp(path.join(publicDir, "shopflow-hero-paper.jpg"))
   .resize({ width: 768, withoutEnlargement: true })
