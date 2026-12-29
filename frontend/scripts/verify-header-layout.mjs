@@ -97,13 +97,15 @@ for (const width of widths) {
     const cartIcon = header?.querySelector('.cart-icon');
     const navStyle = nav ? getComputedStyle(nav) : null;
     const actionStyle = actions ? getComputedStyle(actions) : null;
+    const dmSansFamily = (navStyle?.fontFamily.split(',')[0] || '').trim().replace(/^["']|["']$/g, '');
     return {
       viewport: innerWidth,
       scrollWidth: document.documentElement.scrollWidth,
       bodyScrollWidth: document.body.scrollWidth,
       mobileBreakpoint: matchMedia('(max-width: 900px)').matches,
       documentFontStatus: document.fonts.status,
-      dmSansLoaded: document.fonts.check('500 16px "DM Sans"'),
+      dmSansFamily,
+      dmSansLoaded: document.fonts.check('500 16px "' + dmSansFamily + '"'),
       header: rect(header), brand: rect(brand), nav: rect(nav), actions: rect(actions), cartIcon: rect(cartIcon),
       navFontPx: navStyle ? parseFloat(navStyle.fontSize) : null,
       navGapPx: navStyle ? parseFloat(navStyle.columnGap) : null,
@@ -121,9 +123,10 @@ for (const width of widths) {
     const actions = header?.querySelector('.header-actions');
     const rect = node => { const r = node.getBoundingClientRect(); return { x: +r.x.toFixed(2), y: +r.y.toFixed(2), right: +r.right.toFixed(2), bottom: +r.bottom.toFixed(2), width: +r.width.toFixed(2), height: +r.height.toFixed(2) }; };
     const navStyle = getComputedStyle(nav); const actionStyle = getComputedStyle(actions);
+    const dmSansFamily = (navStyle.fontFamily.split(',')[0] || '').trim().replace(/^['"]|['"]$/g, '');
     return { viewport: innerWidth, scrollWidth: document.documentElement.scrollWidth, bodyScrollWidth: document.body.scrollWidth,
       mobileBreakpoint: matchMedia('(max-width: 900px)').matches, documentFontStatus: document.fonts.status,
-      dmSansLoaded: document.fonts.check('500 16px "DM Sans"'), header: rect(header), brand: rect(header.querySelector('.brand')),
+      dmSansFamily, dmSansLoaded: document.fonts.check('500 16px "' + dmSansFamily + '"'), header: rect(header), brand: rect(header.querySelector('.brand')),
       nav: rect(nav), actions: rect(actions), cartIcon: rect(header.querySelector('.cart-icon')),
       navFontPx: +parseFloat(navStyle.fontSize).toFixed(2), navGapPx: +parseFloat(navStyle.columnGap).toFixed(2),
       actionFontPx: +parseFloat(actionStyle.fontSize).toFixed(2), actionGapPx: +parseFloat(actionStyle.gap).toFixed(2),

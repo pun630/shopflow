@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap');
-
 :root {
   --ink: #2b4029;
   --muted: #5d634f;
@@ -7,8 +5,8 @@
   --card: #fcf7eb;
   --olive: #55683c;
   --line: #cec3a7;
-  --serif: "Playfair Display", Georgia, serif;
-  --sans: "DM Sans", Arial, sans-serif;
+  --serif: var(--font-playfair-display), Georgia, serif;
+  --sans: var(--font-dm-sans), Arial, sans-serif;
   --gutter: clamp(18px, 4.16vw, 76px);
 }
 
