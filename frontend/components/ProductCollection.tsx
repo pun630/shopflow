@@ -2,7 +2,7 @@
 
 import { money, productPhotoSet, storefrontProducts } from "../lib/store";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useShop } from "./ShopProvider";
 import { CartIcon, OliveSprig } from "./StoreArt";
 import { productCategories } from "../lib/store";
@@ -13,6 +13,19 @@ type CollectionMode = "home" | "popular" | "new" | "all";
 export function ProductCollection({ mode = "all" }: { mode?: CollectionMode }) {
   const { catalog, refreshProducts, quantities, cartReady, checkingOut, addItem, removeItem } = useShop();
   const [selectedCategory, setSelectedCategory] = useState("All");
+  const [viewportBand, setViewportBand] = useState<"mobile" | "tablet" | "desktop">("mobile");
+  useEffect(() => {
+    const mobile = window.matchMedia("(max-width: 565px)");
+    const tablet = window.matchMedia("(min-width: 566px) and (max-width: 980px)");
+    const updateBand = () => setViewportBand(mobile.matches ? "mobile" : tablet.matches ? "tablet" : "desktop");
+    updateBand();
+    mobile.addEventListener("change", updateBand);
+    tablet.addEventListener("change", updateBand);
+    return () => {
+      mobile.removeEventListener("change", updateBand);
+      tablet.removeEventListener("change", updateBand);
+    };
+  }, []);
   const hasLiveCatalog = catalog.status === "ready" || catalog.popularStatus === "ready";
   const cachedProducts = catalog.products.length || catalog.status === "ready"
     ? catalog.products
@@ -58,7 +71,9 @@ export function ProductCollection({ mode = "all" }: { mode?: CollectionMode }) {
     : mode === "popular" ? "Bestsellers"
     : mode === "new" ? "New arrivals"
     : "Shop";
-  const eagerImageCount = mode === "home" ? 2 : 6;
+  const eagerImageCount = mode === "home"
+    ? viewportBand === "desktop" ? 6 : viewportBand === "tablet" ? 3 : 2
+    : viewportBand === "desktop" ? 18 : viewportBand === "tablet" ? 9 : 6;
 
   return (
     <>
