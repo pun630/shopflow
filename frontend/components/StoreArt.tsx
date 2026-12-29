@@ -19,5 +19,5 @@ export function DeliveryIcon() {
 }
 
 export function OliveSprig({ className }: { className: string }) {
-  return <img className={className} src="/shopflow-olive-sprig.png" alt="" decoding="async" />;
+  return <img className={className} src="/shopflow-olive-sprig.webp" alt="" decoding="async" />;
 }

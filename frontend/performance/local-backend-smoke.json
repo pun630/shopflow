@@ -1,0 +1,30 @@
+{
+  "result": "PASS",
+  "scope": "Local Django API and production frontend in a headless browser",
+  "api": [
+    {
+      "path": "/api/products/",
+      "status": 200,
+      "products": 20,
+      "cors": "*"
+    },
+    {
+      "path": "/api/products/popular/",
+      "status": 200,
+      "products": 20,
+      "cors": "*"
+    }
+  ],
+  "frontend": {
+    "homeStatus": 200,
+    "shopPath": "/shop",
+    "shopCards": 20,
+    "enabledAddButtons": 20,
+    "cartPath": "/cart",
+    "cartProduct": "Olive Stoneware Vase",
+    "unitPrice": "$48.00 each",
+    "subtotal": "$48.00",
+    "catalogRequestsHadAuthorization": false
+  },
+  "ordersCreated": 0
+}

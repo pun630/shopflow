@@ -16,6 +16,48 @@ class ShopRulesTests(APITestCase):
         self.assertEqual(response.status_code, 201)
         self.product.refresh_from_db()
         self.assertEqual(self.product.stock, 1)
+    def test_order_accepts_matching_price_quote(self):
+        self.client.force_authenticate(self.customer)
+        response = self.client.post("/api/orders/", {
+            "items": [{"product_id": self.product.id, "quantity": 2, "expected_unit_price": "850.00"}],
+        }, format="json")
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(response.data["total"], "1700.00")
+    def test_order_rejects_changed_price_without_reserving_stock(self):
+        self.client.force_authenticate(self.customer)
+        response = self.client.post("/api/orders/", {
+            "items": [{"product_id": self.product.id, "quantity": 2, "expected_unit_price": "800.00"}],
+        }, format="json")
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("Price changed", str(response.data))
+        self.product.refresh_from_db()
+        self.assertEqual(self.product.stock, 3)
+        self.assertEqual(self.product.order_items.count(), 0)
+
+    def test_order_rejects_insufficient_stock_without_reserving_stock(self):
+        self.client.force_authenticate(self.customer)
+        response = self.client.post("/api/orders/", {
+            "items": [{"product_id": self.product.id, "quantity": 4, "expected_unit_price": "850.00"}],
+        }, format="json")
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("Not enough stock", str(response.data))
+        self.product.refresh_from_db()
+        self.assertEqual(self.product.stock, 3)
+        self.assertEqual(self.product.order_items.count(), 0)
+
+    def test_order_rejects_inactive_product_without_reserving_stock(self):
+        self.client.force_authenticate(self.customer)
+        self.product.active = False
+        self.product.save(update_fields=["active"])
+        response = self.client.post("/api/orders/", {
+            "items": [{"product_id": self.product.id, "quantity": 1, "expected_unit_price": "850.00"}],
+        }, format="json")
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("unavailable", str(response.data))
+        self.product.refresh_from_db()
+        self.assertEqual(self.product.stock, 3)
+        self.assertEqual(self.product.order_items.count(), 0)
+
     def test_customer_cannot_change_order_status(self):
         order = Order.objects.create(user=self.other)
         self.client.force_authenticate(self.customer)

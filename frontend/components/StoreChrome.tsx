@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { productPhoto } from "../lib/store";
+import { productThumbnail } from "../lib/store";
 import { useShop } from "./ShopProvider";
 import { CartIcon, OliveSprig } from "./StoreArt";
 
@@ -36,6 +36,7 @@ export function StoreHeader() {
       <OliveSprig className="header-sprig header-sprig-right" />
       <Brand />
       <nav aria-label="Main navigation">
+        <Link href="/" aria-current={pathname === "/" ? "page" : undefined}>Home</Link>
         {storeLinks.map(({ href, label }) => (
           <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined}>{label}</Link>
         ))}
@@ -83,7 +84,7 @@ export function AddedToCartNotice() {
     dismissAddedItem();
   }
 
-  const image = addedItem ? productPhoto(addedItem.product.name) : undefined;
+  const image = addedItem ? productThumbnail(addedItem.product.name) : undefined;
 
   return (
     <div className={addedItem ? "add-notice" : "add-notice-empty"}

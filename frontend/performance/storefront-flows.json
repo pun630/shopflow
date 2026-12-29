@@ -1,0 +1,892 @@
+{
+  "createdAt": "2026-12-29T04:55:55.162Z",
+  "apiBase": "http://127.0.0.1:8000/api",
+  "tests": [
+    {
+      "test": "15 second API and auth delay, live add, filter retention, Home navigation, cart persistence, price review and price race, confirmed order quote",
+      "beforeResponse": {
+        "cards": 20,
+        "addDisabled": true,
+        "requestCount": 0,
+        "cart": "Cart, 0 items"
+      },
+      "filterAfterResponse": {
+        "cards": 3,
+        "selected": "true",
+        "categories": [
+          "Lighting",
+          "Lighting",
+          "Lighting"
+        ],
+        "names": [
+          "Arc Table Lamp",
+          "Brass Wall Sconce",
+          "Lantern Bedside Light"
+        ],
+        "apiUrl": "http://127.0.0.1:3000/products/lifestyle/arc-table-lamp-320.webp"
+      },
+      "apiTimeline": [
+        {
+          "path": "/api/auth/me/",
+          "method": "GET",
+          "authorization": "Token [test]",
+          "delayMs": 15000,
+          "elapsedMs": 15003
+        },
+        {
+          "path": "/api/products/",
+          "method": "GET",
+          "authorization": null,
+          "delayMs": 15000,
+          "elapsedMs": 15003
+        },
+        {
+          "path": "/api/products/popular/",
+          "method": "GET",
+          "authorization": null,
+          "delayMs": 15000,
+          "elapsedMs": 15004
+        }
+      ],
+      "interactionMs": {
+        "lightingFilter": 3.5999999940395355,
+        "homeFromShop": 41.900000005960464,
+        "aboutFromHome": 13.900000005960464,
+        "homeFromCart": 11.5
+      },
+      "cartPreserved": "Cart, 1 item",
+      "navHome": {
+        "path": "/",
+        "cart": "Cart, 1 item",
+        "homeCurrent": "page"
+      },
+      "navFromCart": {
+        "exists": true,
+        "current": null
+      },
+      "cartHome": {
+        "cart": "Cart, 1 item",
+        "current": "page"
+      },
+      "viewportWidths": [
+        {
+          "viewport": 320,
+          "document": 320,
+          "nav": 282,
+          "homeVisible": true,
+          "activePreloads": 2,
+          "expectedColumns": 2,
+          "sizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px",
+          "expectedSizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px"
+        },
+        {
+          "viewport": 390,
+          "document": 390,
+          "nav": 335.78125,
+          "homeVisible": true,
+          "activePreloads": 2,
+          "expectedColumns": 2,
+          "sizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px",
+          "expectedSizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px"
+        },
+        {
+          "viewport": 565,
+          "document": 565,
+          "nav": 368.96875,
+          "homeVisible": true,
+          "activePreloads": 2,
+          "expectedColumns": 2,
+          "sizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px",
+          "expectedSizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px"
+        },
+        {
+          "viewport": 566,
+          "document": 566,
+          "nav": 368.96875,
+          "homeVisible": true,
+          "activePreloads": 3,
+          "expectedColumns": 3,
+          "sizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px",
+          "expectedSizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px"
+        },
+        {
+          "viewport": 600,
+          "document": 600,
+          "nav": 376.09375,
+          "homeVisible": true,
+          "activePreloads": 3,
+          "expectedColumns": 3,
+          "sizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px",
+          "expectedSizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px"
+        },
+        {
+          "viewport": 720,
+          "document": 720,
+          "nav": 420.015625,
+          "homeVisible": true,
+          "activePreloads": 3,
+          "expectedColumns": 3,
+          "sizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px",
+          "expectedSizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px"
+        },
+        {
+          "viewport": 721,
+          "document": 721,
+          "nav": 420.421875,
+          "homeVisible": true,
+          "activePreloads": 3,
+          "expectedColumns": 3,
+          "sizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px",
+          "expectedSizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px"
+        },
+        {
+          "viewport": 768,
+          "document": 768,
+          "nav": 447.90625,
+          "homeVisible": true,
+          "activePreloads": 3,
+          "expectedColumns": 3,
+          "sizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px",
+          "expectedSizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px"
+        },
+        {
+          "viewport": 980,
+          "document": 980,
+          "nav": 366.390625,
+          "homeVisible": true,
+          "activePreloads": 3,
+          "expectedColumns": 3,
+          "sizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px",
+          "expectedSizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px"
+        },
+        {
+          "viewport": 981,
+          "document": 981,
+          "nav": 366.703125,
+          "homeVisible": true,
+          "activePreloads": 6,
+          "expectedColumns": 6,
+          "sizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px",
+          "expectedSizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px"
+        },
+        {
+          "viewport": 1440,
+          "document": 1440,
+          "nav": 763.578125,
+          "homeVisible": true,
+          "activePreloads": 6,
+          "expectedColumns": 6,
+          "sizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px",
+          "expectedSizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px"
+        }
+      ],
+      "changedPrice": {
+        "notice": "A product price changed. Review the updated total before placing your order. ",
+        "total": "$99.99",
+        "postCount": 1
+      },
+      "priceChangedDuringPost": {
+        "notice": "A product price changed. Review the updated total before placing your order. ",
+        "total": "$88.88",
+        "orders": 1
+      },
+      "orderQuote": "88.88",
+      "elapsedMs": 23471
+    },
+    {
+      "test": "return visit with cached current catalog while API refresh is delayed",
+      "cachedPriceBeforeReturn": "88.88",
+      "view": {
+        "cards": 20,
+        "price": "$88.88",
+        "addDisabled": true,
+        "cart": "Cart, 0 items"
+      },
+      "pendingApiGets": [
+        {
+          "path": "/api/products/",
+          "completed": false
+        },
+        {
+          "path": "/api/products/popular/",
+          "completed": false
+        },
+        {
+          "path": "/api/auth/me/",
+          "completed": true
+        }
+      ]
+    },
+    {
+      "test": "popular API delayed 15 seconds while main products and auth request independently",
+      "view": {
+        "cards": 5,
+        "enabled": 5,
+        "firstPrice": "$125.00"
+      },
+      "requestTimeline": [
+        {
+          "path": "/api/products/",
+          "authorization": null,
+          "completed": true
+        },
+        {
+          "path": "/api/products/popular/",
+          "authorization": null,
+          "completed": false
+        },
+        {
+          "path": "/api/auth/me/",
+          "authorization": "Token [test]",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "test": "main products API returns 503 while popular API succeeds",
+      "view": {
+        "cards": 20,
+        "enabled": 20,
+        "alert": null
+      }
+    },
+    {
+      "test": "both catalog APIs return 503, then Try again succeeds",
+      "failedCatalog": {
+        "alert": true,
+        "retry": true,
+        "addDisabled": true
+      },
+      "retryElapsedMs": 205.40000000596046,
+      "retryRequests": [
+        {
+          "path": "/api/products/",
+          "status": 503,
+          "elapsedMs": 102
+        },
+        {
+          "path": "/api/products/popular/",
+          "status": 503,
+          "elapsedMs": 102
+        },
+        {
+          "path": "/api/products/",
+          "status": 200,
+          "elapsedMs": 101
+        },
+        {
+          "path": "/api/products/popular/",
+          "status": 200,
+          "elapsedMs": 101
+        }
+      ]
+    },
+    {
+      "test": "both public APIs return an empty catalog",
+      "view": {
+        "cards": 0,
+        "loading": false,
+        "empty": true,
+        "alert": null
+      }
+    },
+    {
+      "test": "current product feed overrides stale popular cache and protects sold out or inactive products",
+      "view": {
+        "cards": 5,
+        "updatedPrice": "$77.77",
+        "soldOut": true,
+        "addDisabled": true,
+        "hiddenInactiveShown": false,
+        "oldPrice": false
+      }
+    },
+    {
+      "test": "staff catalog shows inactive products and preserves staff scope after product update",
+      "view": {
+        "inactiveListed": true,
+        "leakedToPublicCache": false,
+        "updatedStock": 7,
+        "staffAuthorizedProductGets": 2
+      }
+    },
+    {
+      "test": "staff catalog request racing logout is ignored and does not enter public cache",
+      "view": {
+        "token": null,
+        "publicCacheHasStaffItem": false
+      },
+      "publicGetsAfterLogout": 2
+    }
+  ],
+  "requestCount": 63,
+  "requests": [
+    {
+      "path": "/api/auth/me/",
+      "method": "OPTIONS",
+      "authorization": null,
+      "receivedAt": 1798520094699,
+      "body": "",
+      "completedAt": 1798520094700,
+      "status": null
+    },
+    {
+      "path": "/api/auth/me/",
+      "method": "GET",
+      "authorization": "Token [test]",
+      "receivedAt": 1798520094701,
+      "body": "",
+      "completedAt": 1798520109704,
+      "status": 200
+    },
+    {
+      "path": "/api/products/",
+      "method": "GET",
+      "authorization": null,
+      "receivedAt": 1798520094701,
+      "body": "",
+      "completedAt": 1798520109704,
+      "status": 200
+    },
+    {
+      "path": "/api/products/popular/",
+      "method": "GET",
+      "authorization": null,
+      "receivedAt": 1798520094701,
+      "body": "",
+      "completedAt": 1798520109705,
+      "status": 200
+    },
+    {
+      "path": "/api/auth/me/",
+      "method": "OPTIONS",
+      "authorization": null,
+      "receivedAt": 1798520111837,
+      "body": "",
+      "completedAt": 1798520111838,
+      "status": null
+    },
+    {
+      "path": "/api/products/",
+      "method": "GET",
+      "authorization": null,
+      "receivedAt": 1798520111838,
+      "body": "",
+      "completedAt": 1798520111849,
+      "status": 200
+    },
+    {
+      "path": "/api/products/popular/",
+      "method": "GET",
+      "authorization": null,
+      "receivedAt": 1798520111839,
+      "body": "",
+      "completedAt": 1798520111849,
+      "status": 200
+    },
+    {
+      "path": "/api/auth/me/",
+      "method": "GET",
+      "authorization": "Token [test]",
+      "receivedAt": 1798520111839,
+      "body": "",
+      "completedAt": 1798520111850,
+      "status": 200
+    },
+    {
+      "path": "/api/products/",
+      "method": "GET",
+      "authorization": null,
+      "receivedAt": 1798520117779,
+      "body": "",
+      "completedAt": 1798520117791,
+      "status": 200
+    },
+    {
+      "path": "/api/products/",
+      "method": "GET",
+      "authorization": null,
+      "receivedAt": 1798520117794,
+      "body": "",
+      "completedAt": 1798520117806,
+      "status": 200
+    },
+    {
+      "path": "/api/products/popular/",
+      "method": "GET",
+      "authorization": null,
+      "receivedAt": 1798520117794,
+      "body": "",
+      "completedAt": 1798520117806,
+      "status": 200
+    },
+    {
+      "path": "/api/products/",
+      "method": "GET",
+      "authorization": null,
+      "receivedAt": 1798520117887,
+      "body": "",
+      "completedAt": 1798520117898,
+      "status": 200
+    },
+    {
+      "path": "/api/orders/",
+      "method": "OPTIONS",
+      "authorization": null,
+      "receivedAt": 1798520117900,
+      "body": "",
+      "completedAt": 1798520117900,
+      "status": null
+    },
+    {
+      "path": "/api/orders/",
+      "method": "POST",
+      "authorization": "Token [test]",
+      "receivedAt": 1798520117900,
+      "body": "{\"items\":[{\"product_id\":5,\"quantity\":1,\"expected_unit_price\":\"99.99\"}]}",
+      "completedAt": 1798520117911,
+      "status": 400
+    },
+    {
+      "path": "/api/products/",
+      "method": "GET",
+      "authorization": null,
+      "receivedAt": 1798520117912,
+      "body": "",
+      "completedAt": 1798520117924,
+      "status": 200
+    },
+    {
+      "path": "/api/products/popular/",
+      "method": "GET",
+      "authorization": null,
+      "receivedAt": 1798520117912,
+      "body": "",
+      "completedAt": 1798520117924,
+      "status": 200
+    },
+    {
+      "path": "/api/products/",
+      "method": "GET",
+      "authorization": null,
+      "receivedAt": 1798520117992,
+      "body": "",
+      "completedAt": 1798520118002,
+      "status": 200
+    },
+    {
+      "path": "/api/orders/",
+      "method": "OPTIONS",
+      "authorization": null,
+      "receivedAt": 1798520118004,
+      "body": "",
+      "completedAt": 1798520118004,
+      "status": null
+    },
+    {
+      "path": "/api/orders/",
+      "method": "POST",
+      "authorization": "Token [test]",
+      "receivedAt": 1798520118005,
+      "body": "{\"items\":[{\"product_id\":5,\"quantity\":1,\"expected_unit_price\":\"88.88\"}]}",
+      "completedAt": 1798520118017,
+      "status": 201
+    },
+    {
+      "path": "/api/products/",
+      "method": "GET",
+      "authorization": null,
+      "receivedAt": 1798520118018,
+      "body": "",
+      "completedAt": 1798520118029,
+      "status": 200
+    },
+    {
+      "path": "/api/products/popular/",
+      "method": "GET",
+      "authorization": null,
+      "receivedAt": 1798520118018,
+      "body": "",
+      "completedAt": 1798520118030,
+      "status": 200
+    },
+    {
+      "path": "/api/auth/me/",
+      "method": "OPTIONS",
+      "authorization": null,
+      "receivedAt": 1798520118471,
+      "body": "",
+      "completedAt": 1798520118471,
+      "status": null
+    },
+    {
+      "path": "/api/products/",
+      "method": "GET",
+      "authorization": null,
+      "receivedAt": 1798520118471,
+      "body": "",
+      "completedAt": 1798520133472,
+      "status": 200
+    },
+    {
+      "path": "/api/products/popular/",
+      "method": "GET",
+      "authorization": null,
+      "receivedAt": 1798520118471,
+      "body": "",
+      "completedAt": 1798520133472,
+      "status": 200
+    },
+    {
+      "path": "/api/auth/me/",
+      "method": "GET",
+      "authorization": "Token [test]",
+      "receivedAt": 1798520118474,
+      "body": "",
+      "completedAt": 1798520118484,
+      "status": 200
+    },
+    {
+      "path": "/api/auth/me/",
+      "method": "OPTIONS",
+      "authorization": null,
+      "receivedAt": 1798520123644,
+      "body": "",
+      "completedAt": 1798520123644,
+      "status": null
+    },
+    {
+      "path": "/api/products/",
+      "method": "GET",
+      "authorization": null,
+      "receivedAt": 1798520123644,
+      "body": "",
+      "completedAt": 1798520123745,
+      "status": 200
+    },
+    {
+      "path": "/api/products/popular/",
+      "method": "GET",
+      "authorization": null,
+      "receivedAt": 1798520123644,
+      "body": "",
+      "completedAt": 1798520138646,
+      "status": 200
+    },
+    {
+      "path": "/api/auth/me/",
+      "method": "GET",
+      "authorization": "Token [test]",
+      "receivedAt": 1798520123644,
+      "body": "",
+      "completedAt": 1798520138646,
+      "status": 200
+    },
+    {
+      "path": "/api/products/popular/",
+      "method": "GET",
+      "authorization": null,
+      "receivedAt": 1798520128943,
+      "body": "",
+      "completedAt": 1798520129044,
+      "status": 200
+    },
+    {
+      "path": "/api/products/",
+      "method": "GET",
+      "authorization": null,
+      "receivedAt": 1798520128943,
+      "body": "",
+      "completedAt": 1798520129044,
+      "status": 503
+    },
+    {
+      "path": "/api/products/",
+      "method": "GET",
+      "authorization": null,
+      "receivedAt": 1798520132164,
+      "body": "",
+      "completedAt": 1798520132266,
+      "status": 503
+    },
+    {
+      "path": "/api/products/popular/",
+      "method": "GET",
+      "authorization": null,
+      "receivedAt": 1798520132164,
+      "body": "",
+      "completedAt": 1798520132266,
+      "status": 503
+    },
+    {
+      "path": "/api/products/",
+      "method": "GET",
+      "authorization": null,
+      "receivedAt": 1798520132295,
+      "body": "",
+      "completedAt": 1798520132396,
+      "status": 200
+    },
+    {
+      "path": "/api/products/popular/",
+      "method": "GET",
+      "authorization": null,
+      "receivedAt": 1798520132295,
+      "body": "",
+      "completedAt": 1798520132396,
+      "status": 200
+    },
+    {
+      "path": "/api/products/",
+      "method": "GET",
+      "authorization": null,
+      "receivedAt": 1798520132634,
+      "body": "",
+      "completedAt": 1798520132735,
+      "status": 200
+    },
+    {
+      "path": "/api/products/popular/",
+      "method": "GET",
+      "authorization": null,
+      "receivedAt": 1798520132634,
+      "body": "",
+      "completedAt": 1798520132735,
+      "status": 200
+    },
+    {
+      "path": "/api/products/",
+      "method": "GET",
+      "authorization": null,
+      "receivedAt": 1798520135811,
+      "body": "",
+      "completedAt": 1798520135911,
+      "status": 200
+    },
+    {
+      "path": "/api/products/popular/",
+      "method": "GET",
+      "authorization": null,
+      "receivedAt": 1798520135811,
+      "body": "",
+      "completedAt": 1798520150813,
+      "status": 200
+    },
+    {
+      "path": "/api/auth/me/",
+      "method": "OPTIONS",
+      "authorization": null,
+      "receivedAt": 1798520138985,
+      "body": "",
+      "completedAt": 1798520138985,
+      "status": null
+    },
+    {
+      "path": "/api/products/popular/",
+      "method": "GET",
+      "authorization": null,
+      "receivedAt": 1798520138986,
+      "body": "",
+      "completedAt": 1798520139086,
+      "status": 200
+    },
+    {
+      "path": "/api/products/",
+      "method": "GET",
+      "authorization": null,
+      "receivedAt": 1798520138986,
+      "body": "",
+      "completedAt": 1798520139086,
+      "status": 200
+    },
+    {
+      "path": "/api/auth/me/",
+      "method": "GET",
+      "authorization": "Token [test]",
+      "receivedAt": 1798520138986,
+      "body": "",
+      "completedAt": 1798520139086,
+      "status": 200
+    },
+    {
+      "path": "/api/products/",
+      "method": "OPTIONS",
+      "authorization": null,
+      "receivedAt": 1798520139096,
+      "body": "",
+      "completedAt": 1798520139096,
+      "status": null
+    },
+    {
+      "path": "/api/products/popular/",
+      "method": "OPTIONS",
+      "authorization": null,
+      "receivedAt": 1798520139096,
+      "body": "",
+      "completedAt": 1798520139096,
+      "status": null
+    },
+    {
+      "path": "/api/products/",
+      "method": "GET",
+      "authorization": "Token [test]",
+      "receivedAt": 1798520139097,
+      "body": "",
+      "completedAt": 1798520139198,
+      "status": 200
+    },
+    {
+      "path": "/api/products/popular/",
+      "method": "GET",
+      "authorization": "Token [test]",
+      "receivedAt": 1798520139097,
+      "body": "",
+      "completedAt": 1798520139198,
+      "status": 200
+    },
+    {
+      "path": "/api/products/9001/",
+      "method": "OPTIONS",
+      "authorization": null,
+      "receivedAt": 1798520139230,
+      "body": "",
+      "completedAt": 1798520139231,
+      "status": null
+    },
+    {
+      "path": "/api/products/9001/",
+      "method": "PATCH",
+      "authorization": "Token [test]",
+      "receivedAt": 1798520139231,
+      "body": "{\"stock\":7}",
+      "completedAt": 1798520139242,
+      "status": 200
+    },
+    {
+      "path": "/api/products/",
+      "method": "OPTIONS",
+      "authorization": null,
+      "receivedAt": 1798520139244,
+      "body": "",
+      "completedAt": 1798520139244,
+      "status": null
+    },
+    {
+      "path": "/api/products/popular/",
+      "method": "OPTIONS",
+      "authorization": null,
+      "receivedAt": 1798520139244,
+      "body": "",
+      "completedAt": 1798520139244,
+      "status": null
+    },
+    {
+      "path": "/api/products/popular/",
+      "method": "GET",
+      "authorization": "Token [test]",
+      "receivedAt": 1798520139244,
+      "body": "",
+      "completedAt": 1798520139345,
+      "status": 200
+    },
+    {
+      "path": "/api/products/",
+      "method": "GET",
+      "authorization": "Token [test]",
+      "receivedAt": 1798520139245,
+      "body": "",
+      "completedAt": 1798520139345,
+      "status": 200
+    },
+    {
+      "path": "/api/auth/me/",
+      "method": "OPTIONS",
+      "authorization": null,
+      "receivedAt": 1798520139398,
+      "body": "",
+      "completedAt": 1798520139398,
+      "status": null
+    },
+    {
+      "path": "/api/products/",
+      "method": "GET",
+      "authorization": null,
+      "receivedAt": 1798520139399,
+      "body": "",
+      "completedAt": 1798520154400,
+      "status": 200
+    },
+    {
+      "path": "/api/products/popular/",
+      "method": "GET",
+      "authorization": null,
+      "receivedAt": 1798520139399,
+      "body": "",
+      "completedAt": 1798520154401,
+      "status": 200
+    },
+    {
+      "path": "/api/auth/me/",
+      "method": "GET",
+      "authorization": "Token [test]",
+      "receivedAt": 1798520139399,
+      "body": "",
+      "completedAt": 1798520139500,
+      "status": 200
+    },
+    {
+      "path": "/api/products/",
+      "method": "OPTIONS",
+      "authorization": null,
+      "receivedAt": 1798520139502,
+      "body": "",
+      "completedAt": 1798520139502,
+      "status": null
+    },
+    {
+      "path": "/api/products/popular/",
+      "method": "OPTIONS",
+      "authorization": null,
+      "receivedAt": 1798520139502,
+      "body": "",
+      "completedAt": 1798520139502,
+      "status": null
+    },
+    {
+      "path": "/api/products/",
+      "method": "GET",
+      "authorization": "Token [test]",
+      "receivedAt": 1798520139502,
+      "body": "",
+      "completedAt": 1798520154504,
+      "status": 200
+    },
+    {
+      "path": "/api/products/popular/",
+      "method": "GET",
+      "authorization": "Token [test]",
+      "receivedAt": 1798520139502,
+      "body": "",
+      "completedAt": 1798520154505,
+      "status": 200
+    },
+    {
+      "path": "/api/products/",
+      "method": "GET",
+      "authorization": null,
+      "receivedAt": 1798520139654,
+      "body": "",
+      "completedAt": 1798520139755,
+      "status": 200
+    },
+    {
+      "path": "/api/products/popular/",
+      "method": "GET",
+      "authorization": null,
+      "receivedAt": 1798520139654,
+      "body": "",
+      "completedAt": 1798520139756,
+      "status": 200
+    }
+  ]
+}

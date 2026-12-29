@@ -10,6 +10,8 @@ export type Product = {
   sales_count?: number;
 };
 
+export type ProductListing = Omit<Product, "id"> & { id?: number };
+
 export const productCategories = ["Decor", "Lighting", "Textiles", "Storage", "Kitchen", "Stationery"] as const;
 export type ProductCategory = typeof productCategories[number];
 
@@ -61,7 +63,23 @@ export function productPhoto(name: string) {
   return filename ? `/products/lifestyle/${filename}` : undefined;
 }
 
-export function storefrontProducts(products: Product[], collection: "home" | "popular" | "new" | "all") {
+export function productPhotoSet(name: string) {
+  const photo = productPhoto(name);
+  if (!photo) return undefined;
+  const stem = photo.replace(/\.[^.]+$/, "");
+  return {
+    src: photo,
+    srcSet: [320, 640, 800].map(width => `${stem}-${width}.webp ${width}w`).join(", "),
+    sizes: "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px",
+  };
+}
+
+export function productThumbnail(name: string) {
+  const photo = productPhoto(name);
+  return photo ? `${photo.replace(/\.[^.]+$/, "")}-320.webp` : undefined;
+}
+
+export function storefrontProducts(products: ProductListing[], collection: "home" | "popular" | "new" | "all") {
   const rank = (name: string) => featured.has(name) ? featuredNames.indexOf(name) : featured.size;
   const available = products.filter(product => product.active);
 

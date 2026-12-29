@@ -4,11 +4,11 @@ import Link from "next/link";
 import { useState } from "react";
 import { canFulfill, useShop } from "../../components/ShopProvider";
 import { CartIcon, OliveSprig } from "../../components/StoreArt";
-import { money, productPhoto } from "../../lib/store";
+import { money, productThumbnail } from "../../lib/store";
 
 export function CartContents() {
   const shop = useShop();
-  const { auth, lines, count, checkingOut, cartReady, catalog } = shop;
+  const { auth, lines, count, checkingOut, cartReady, catalog, hasLiveCatalog } = shop;
   const [orderId, setOrderId] = useState<number | null>(null);
   const [error, setError] = useState("");
 
@@ -36,17 +36,19 @@ export function CartContents() {
     );
   }
 
-  if (catalog.status === "error") {
+  if (!hasLiveCatalog) {
     return (
       <div className="surface cart-empty">
-        <p role="alert">We couldn’t load your cart items.</p>
-        <button className="button button-dark" type="button" onClick={() => void shop.refreshProducts()}>Try again</button>
+        <p role={catalog.status === "error" && catalog.popularStatus === "error" ? "alert" : "status"}>
+          {catalog.status === "error" && catalog.popularStatus === "error"
+            ? "We couldn’t verify current prices and stock for your cart."
+            : "Checking current prices and stock for your cart…"}
+        </p>
+        {(catalog.status === "error" || catalog.popularStatus === "error") && (
+          <button className="button button-dark" type="button" onClick={() => void shop.refreshProducts()}>Try again</button>
+        )}
       </div>
     );
-  }
-
-  if (catalog.status === "loading" && !catalog.products.length) {
-    return <p className="muted" role="status">Loading cart items…</p>;
   }
 
   const subtotal = lines.reduce((total, line) => total + Number(line.product?.price ?? 0) * line.quantity, 0);
@@ -57,8 +59,8 @@ export function CartContents() {
       <ul className="surface cart-items" aria-label="Cart items">
         {lines.map(line => {
           const { id, product, quantity } = line;
-          const name = product?.name ?? "Unavailable product";
-          const image = product ? productPhoto(product.name) : undefined;
+          const name = product?.name ?? line.productName ?? "Unavailable product";
+          const image = product ? productThumbnail(product.name) : undefined;
           const available = Boolean(product?.active && product.stock > 0);
 
           return (
@@ -92,10 +94,11 @@ export function CartContents() {
         <h2 id="summary-heading">Order summary</h2>
         <div className="cart-subtotal"><span>Subtotal · {count} {count === 1 ? "item" : "items"}</span><strong>{money(subtotal)}</strong></div>
         {needsChanges && <p className="form-error">Adjust the unavailable quantities to place your order.</p>}
+        {shop.checkoutNotice && <p role="status">{shop.checkoutNotice}</p>}
         {error && <p className="form-error" role="alert">{error}</p>}
         {auth.session ? (
           <button className="button button-dark checkout-button" type="button"
-            disabled={checkingOut || needsChanges || catalog.status !== "ready"} onClick={() => void placeOrder()}>
+            disabled={checkingOut || needsChanges || !hasLiveCatalog} onClick={() => void placeOrder()}>
             {checkingOut ? "Placing order…" : "Place order"}
           </button>
         ) : auth.ready ? (

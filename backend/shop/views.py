@@ -1,4 +1,4 @@
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 from django.db import transaction
 from django.db.models import Q, Sum
 from django.db.models.functions import Coalesce
@@ -63,6 +63,15 @@ class OrderViewSet(viewsets.ModelViewSet):
                     quantity = int(entry.get("quantity", 0))
                     if quantity < 1:
                         raise ValidationError({"items": "Quantity must be at least 1."})
+                    if "expected_unit_price" in entry:
+                        try:
+                            expected_price = Decimal(str(entry["expected_unit_price"]))
+                        except (InvalidOperation, TypeError, ValueError):
+                            raise ValidationError({"items": "Each item needs a valid expected_unit_price."})
+                        if not expected_price.is_finite():
+                            raise ValidationError({"items": "Each item needs a valid expected_unit_price."})
+                        if expected_price != product.price:
+                            raise ValidationError({"items": f"Price changed for {product.name}. Review the new total before placing your order."})
                     if product.stock < quantity:
                         raise ValidationError({"items": f"Not enough stock for {product.name}."})
                     product.stock -= quantity
@@ -73,7 +82,7 @@ class OrderViewSet(viewsets.ModelViewSet):
                 order.save(update_fields=["total"])
         except Product.DoesNotExist:
             raise ValidationError({"items": "A product is unavailable."})
-        except (KeyError, TypeError, ValueError):
+        except (KeyError, TypeError, ValueError, InvalidOperation):
             raise ValidationError({"items": "Each item needs a valid product_id and quantity."})
         return Response(self.get_serializer(order).data, status=status.HTTP_201_CREATED)
     def partial_update(self, request, *args, **kwargs):

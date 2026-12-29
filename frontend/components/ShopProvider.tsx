@@ -3,17 +3,28 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { api } from "../lib/api";
-import type { Order, Product } from "../lib/store";
+import { catalogPreviewProducts } from "../lib/catalog-preview";
+import type { Order, Product, ProductListing } from "../lib/store";
 import { useAuth } from "../lib/useAuth";
 
 type Quantities = Record<number, number>;
-type AddedItem = { product: Product; quantity: number };
-type CartState = { quantities: Quantities; addedItem: AddedItem | null };
-type CartLine = { id: number; product?: Product; quantity: number };
-type Catalog = { products: Product[]; popularProducts: Product[]; status: "loading" | "ready" | "error" };
+type AddedItem = { product: ProductListing; quantity: number };
+type CartState = { quantities: Quantities; productNames: Record<number, string>; addedItem: AddedItem | null };
+type CartLine = { id: number; product?: ProductListing; productName?: string; quantity: number };
+type Catalog = {
+  products: Product[];
+  popularProducts: Product[];
+  status: "loading" | "ready" | "error";
+  popularStatus: "loading" | "ready" | "error";
+};
+type CatalogCache = "shopflow-public-products-v1" | "shopflow-public-popular-v1";
 
 const cartKey = "shopflow-cart";
+const cartNamesKey = "shopflow-cart-product-names";
+const productsCacheKey: CatalogCache = "shopflow-public-products-v1";
+const popularCacheKey: CatalogCache = "shopflow-public-popular-v1";
 const emptyCart: Quantities = {};
+const emptyCatalog: Catalog = { products: [], popularProducts: [], status: "loading", popularStatus: "loading" };
 
 function readCart(): Quantities {
   try {
@@ -29,6 +40,47 @@ function readCart(): Quantities {
   }
 }
 
+function readCartProductNames(): Record<number, string> {
+  try {
+    const stored: unknown = JSON.parse(localStorage.getItem(cartNamesKey) ?? "null");
+    if (!stored || typeof stored !== "object" || Array.isArray(stored)) return {};
+    return Object.fromEntries(Object.entries(stored).filter(([id, name]) =>
+      /^[1-9]\d*$/.test(id) && Number.isSafeInteger(Number(id)) && typeof name === "string",
+    ).map(([id, name]) => [Number(id), name as string]));
+  } catch {
+    return {};
+  }
+}
+
+function isProduct(value: unknown): value is Product {
+  if (!value || typeof value !== "object") return false;
+  const product = value as Partial<Product>;
+  return Number.isSafeInteger(product.id) && Number(product.id) > 0 &&
+    typeof product.name === "string" && typeof product.description === "string" &&
+    typeof product.category === "string" && typeof product.price === "string" &&
+    Number.isSafeInteger(product.stock) && Number(product.stock) >= 0 &&
+    typeof product.active === "boolean" && typeof product.created_at === "string";
+}
+
+function readCachedProducts(key: CatalogCache): Product[] | null {
+  try {
+    const stored: unknown = JSON.parse(localStorage.getItem(key) ?? "null");
+    if (!stored || typeof stored !== "object" || !("products" in stored)) return null;
+    const products = (stored as { products?: unknown }).products;
+    return Array.isArray(products) && products.every(isProduct) ? products : null;
+  } catch {
+    return null;
+  }
+}
+
+function cachePublicProducts(key: CatalogCache, products: Product[]) {
+  try {
+    localStorage.setItem(key, JSON.stringify({ savedAt: Date.now(), products }));
+  } catch {
+    // The page remains usable when browser storage is unavailable.
+  }
+}
+
 export function canFulfill(line: CartLine) {
   return Boolean(line.product?.active && line.product.stock >= line.quantity);
 }
@@ -36,79 +88,145 @@ export function canFulfill(line: CartLine) {
 function useStore() {
   const auth = useAuth();
   const token = auth.session?.token ?? null;
-  const [catalog, setCatalog] = useState<Catalog>({ products: [], popularProducts: [], status: "loading" });
+  const isStaff = auth.session?.user.is_staff ?? false;
+  const authRef = useRef({ token, isStaff });
+  authRef.current = { token, isStaff };
+  const [catalog, setCatalog] = useState<Catalog>(emptyCatalog);
   const [cart, setCart] = useState<CartState | null>(null);
   const [checkingOut, setCheckingOut] = useState(false);
+  const [checkoutNotice, setCheckoutNotice] = useState("");
   const pendingCheckout = useRef(false);
   const catalogRequest = useRef(0);
+  const catalogScope = useRef<"public" | "staff">("public");
+  const previousToken = useRef(token);
   const cartReady = cart !== null;
   const quantities = cart?.quantities ?? emptyCart;
+  const hasLiveCatalog = catalog.status === "ready" || catalog.popularStatus === "ready";
 
   useEffect(() => {
-    setCart({ quantities: readCart(), addedItem: null });
+    setCart({ quantities: readCart(), productNames: readCartProductNames(), addedItem: null });
   }, []);
 
   useEffect(() => {
     if (!cartReady) return;
     try {
       localStorage.setItem(cartKey, JSON.stringify(quantities));
+      localStorage.setItem(cartNamesKey, JSON.stringify(cart?.productNames ?? {}));
     } catch {
       // The cart can still be used while browser storage is unavailable.
     }
-  }, [cartReady, quantities]);
+  }, [cartReady, cart?.productNames, quantities]);
 
-  const refreshProducts = useCallback(async () => {
+  const refreshProducts = useCallback(async (includeStaff = false) => {
+    const currentAuth = authRef.current;
+    const staffToken = includeStaff && currentAuth.isStaff ? currentAuth.token : null;
+    const scope = staffToken ? "staff" : "public";
     const request = ++catalogRequest.current;
-    setCatalog(previous => ({ ...previous, status: "loading" }));
-    try {
-      const [products, popularProducts] = await Promise.all([
-        api<Product[]>("/products/"),
-        api<Product[]>("/products/popular/").catch(() => []),
-      ]);
-      if (request === catalogRequest.current) setCatalog({ products, popularProducts, status: "ready" });
-    } catch {
-      if (request === catalogRequest.current) {
-        setCatalog(previous => ({ ...previous, status: "error" }));
-      }
+
+    if (catalogScope.current !== scope) {
+      catalogScope.current = scope;
+      setCatalog({ ...emptyCatalog });
+    } else {
+      setCatalog(previous => ({ ...previous, status: "loading", popularStatus: "loading" }));
     }
+
+    const currentRequest = () => request === catalogRequest.current && scope === catalogScope.current;
+    const getProducts = async (path: "/products/" | "/products/popular/", cacheKey: CatalogCache, field: "products" | "popularProducts", statusField: "status" | "popularStatus") => {
+      try {
+        // Public catalog requests never inherit a staff token from local storage.
+        const products = await api<Product[]>(path, {}, staffToken);
+        if (!currentRequest()) return;
+        setCatalog(previous => currentRequest()
+          ? { ...previous, [field]: products, [statusField]: "ready" }
+          : previous);
+        if (scope === "public") cachePublicProducts(cacheKey, products);
+      } catch {
+        if (currentRequest()) {
+          setCatalog(previous => currentRequest()
+            ? { ...previous, [statusField]: "error" }
+            : previous);
+        }
+      }
+    };
+
+    await Promise.all([
+      getProducts("/products/", productsCacheKey, "products", "status"),
+      getProducts("/products/popular/", popularCacheKey, "popularProducts", "popularStatus"),
+    ]);
   }, []);
 
   useEffect(() => {
-    if (auth.ready) void refreshProducts();
+    if (catalogScope.current === "public") {
+      const cachedProducts = readCachedProducts(productsCacheKey);
+      const cachedPopularProducts = readCachedProducts(popularCacheKey);
+      if (cachedProducts || cachedPopularProducts) {
+        setCatalog(previous => ({
+          ...previous,
+          products: cachedProducts ?? previous.products,
+          popularProducts: cachedPopularProducts ?? previous.popularProducts,
+        }));
+      }
+    }
+
+    void refreshProducts();
     return () => { catalogRequest.current += 1; };
-  }, [auth.ready, token, refreshProducts]);
+  }, [refreshProducts]);
+
+  useEffect(() => {
+    if (previousToken.current === token) return;
+    previousToken.current = token;
+    if (catalogScope.current === "staff" && (!token || !isStaff)) void refreshProducts();
+  }, [isStaff, refreshProducts, token]);
 
   const lines = useMemo(() => {
-    const products = new Map(catalog.products.map(product => [product.id, product]));
+    const visibleProducts = catalog.status === "ready"
+      ? catalog.products
+      : catalog.popularStatus === "ready"
+        ? catalog.popularProducts
+        : catalog.products.length || catalog.status === "error"
+          ? catalog.products
+          : catalogPreviewProducts;
+    const products = new Map(visibleProducts.map(product => [product.id, product]));
+    const productNames = cart?.productNames ?? {};
     return Object.entries(quantities).map(([id, quantity]): CartLine => ({
-      id: Number(id), quantity, product: products.get(Number(id)),
+      id: Number(id), quantity, product: products.get(Number(id)), productName: productNames[Number(id)],
     }));
-  }, [catalog.products, quantities]);
+  }, [catalog.products, catalog.popularProducts, catalog.popularStatus, catalog.status, cart?.productNames, quantities]);
 
-  function addItem(product: Product) {
-    if (!product.active || pendingCheckout.current) return;
+  function addItem(product: ProductListing) {
+    const productId = product.id;
+    if (typeof productId !== "number" || !hasLiveCatalog || pendingCheckout.current) return;
+    const freshProducts = catalog.status === "ready" ? catalog.products : catalog.popularProducts;
+    const currentProduct = freshProducts.find(item => item.id === productId);
+    if (!currentProduct?.active) return;
+    setCheckoutNotice("");
     setCart(previous => {
       if (!previous) return previous;
-      const quantity = (previous.quantities[product.id] ?? 0) + 1;
-      if (quantity > product.stock) return previous;
+      const quantity = (previous.quantities[productId] ?? 0) + 1;
+      if (quantity > currentProduct.stock) return previous;
 
       return {
-        quantities: { ...previous.quantities, [product.id]: quantity },
-        addedItem: { product, quantity },
+        quantities: { ...previous.quantities, [productId]: quantity },
+        productNames: { ...previous.productNames, [productId]: currentProduct.name },
+        addedItem: { product: currentProduct, quantity },
       };
     });
   }
 
   function removeItem(id: number, all = false) {
     if (pendingCheckout.current) return;
+    setCheckoutNotice("");
     setCart(previous => {
       if (!previous?.quantities[id]) return previous;
-      const quantities = { ...previous.quantities };
-      if (all || quantities[id] === 1) delete quantities[id];
-      else quantities[id] -= 1;
+      const nextQuantities = { ...previous.quantities };
+      const productNames = { ...previous.productNames };
+      if (all || nextQuantities[id] === 1) delete nextQuantities[id];
+      else nextQuantities[id] -= 1;
+      if (!nextQuantities[id]) delete productNames[id];
 
       return {
-        quantities,
+        quantities: nextQuantities,
+        productNames,
         addedItem: previous.addedItem?.product.id === id ? null : previous.addedItem,
       };
     });
@@ -120,17 +238,72 @@ function useStore() {
 
   async function checkout() {
     if (!token || pendingCheckout.current || !lines.length) return;
-    if (catalog.status !== "ready" || !lines.every(canFulfill)) return;
+    if (!hasLiveCatalog || !lines.every(canFulfill)) return;
 
     pendingCheckout.current = true;
     setCheckingOut(true);
+    setCheckoutNotice("");
     try {
-      const order = await api<Order>("/orders/", {
-        method: "POST",
-        body: JSON.stringify({ items: lines.map(({ id, quantity }) => ({ product_id: id, quantity })) }),
-      }, token);
-      setCart({ quantities: {}, addedItem: null });
-      return order;
+      const latestProducts = await api<Product[]>("/products/", {}, null);
+      const currentProducts = new Map(latestProducts.map(product => [product.id, product]));
+      const listingChanged = lines.some(line =>
+        line.productName && currentProducts.get(line.id)?.name !== line.productName,
+      );
+      if (listingChanged) {
+        const updatedProductNames: Record<number, string> = {};
+        for (const line of lines) {
+          const latest = currentProducts.get(line.id);
+          if (latest) updatedProductNames[line.id] = latest.name;
+          else if (line.productName) updatedProductNames[line.id] = line.productName;
+        }
+        setCart(previous => previous ? {
+          ...previous,
+          productNames: { ...previous.productNames, ...updatedProductNames },
+        } : previous);
+      }
+      const priceChanged = lines.some(line =>
+        !line.product || currentProducts.get(line.id)?.price !== line.product.price,
+      );
+      const unavailable = lines.some(line => {
+        const product = currentProducts.get(line.id);
+        return !product?.active || product.stock < line.quantity;
+      });
+
+      setCatalog(previous => ({ ...previous, products: latestProducts, status: "ready" }));
+      if (unavailable) {
+        setCheckoutNotice("Stock changed. Review the available quantities in your cart.");
+        return;
+      }
+      if (listingChanged) {
+        setCheckoutNotice(priceChanged
+          ? "A product listing or price changed. Review the updated cart and total before placing your order."
+          : "A product listing changed. Review the updated cart before placing your order.");
+        return;
+      }
+      if (priceChanged) {
+        setCheckoutNotice("A product price changed. Review the updated total before placing your order.");
+        return;
+      }
+      try {
+        const order = await api<Order>("/orders/", {
+          method: "POST",
+          body: JSON.stringify({
+            items: lines.map(line => ({
+              product_id: line.id,
+              quantity: line.quantity,
+              expected_unit_price: currentProducts.get(line.id)!.price,
+            })),
+          }),
+        }, token);
+        setCart({ quantities: {}, productNames: {}, addedItem: null });
+        return order;
+      } catch (error) {
+        if (error instanceof Error && /price changed/i.test(error.message)) {
+          setCheckoutNotice("A product price changed. Review the updated total before placing your order.");
+          return;
+        }
+        throw error;
+      }
     } finally {
       setCheckingOut(false);
       pendingCheckout.current = false;
@@ -140,9 +313,9 @@ function useStore() {
 
   return {
     auth, catalog, refreshProducts, cartReady, quantities, lines,
-    count: lines.reduce((total, line) => total + line.quantity, 0),
+    count: lines.reduce((total, line) => total + line.quantity, 0), hasLiveCatalog,
     addedItem: cart?.addedItem ?? null, addItem, removeItem, dismissAddedItem,
-    checkingOut, checkout,
+    checkingOut, checkout, checkoutNotice,
   };
 }
 

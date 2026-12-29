@@ -8,9 +8,14 @@ export default function Home() {
     <>
       <section className="hero" aria-labelledby="hero-heading">
         <div className="hero-art">
-          <img className="hero-image" src="/shopflow-hero-market.jpg" width={1672} height={941}
-            alt="A plush woodland shopkeeper holding up a ceramic mug in a sunlit shop"
-            fetchPriority="high" />
+          <picture>
+            <source type="image/webp"
+              srcSet="/shopflow-hero-market-640.webp 640w, /shopflow-hero-market-1024.webp 1024w, /shopflow-hero-market-1672.webp 1672w"
+              sizes="(max-width: 720px) 100vw, 54vw" />
+            <img className="hero-image" src="/shopflow-hero-market.jpg" width={1672} height={941}
+              alt="A plush woodland shopkeeper holding up a ceramic mug in a sunlit shop"
+              loading="eager" decoding="async" fetchPriority="high" />
+          </picture>
         </div>
         <HeroMotion />
         <div className="hero-copy">

@@ -1,29 +1,67 @@
 "use client";
 
-import { money, productPhoto, storefrontProducts } from "../lib/store";
+import { money, productPhotoSet, storefrontProducts } from "../lib/store";
 import Link from "next/link";
 import { useState } from "react";
 import { useShop } from "./ShopProvider";
 import { CartIcon, OliveSprig } from "./StoreArt";
 import { productCategories } from "../lib/store";
+import { catalogPreviewProducts } from "../lib/catalog-preview";
 
 type CollectionMode = "home" | "popular" | "new" | "all";
 
 export function ProductCollection({ mode = "all" }: { mode?: CollectionMode }) {
   const { catalog, refreshProducts, quantities, cartReady, checkingOut, addItem, removeItem } = useShop();
   const [selectedCategory, setSelectedCategory] = useState("All");
-  const source = mode === "home" || mode === "popular" ? catalog.popularProducts : catalog.products;
-  const sortedProducts = storefrontProducts(source.length ? source : catalog.products, mode);
+  const hasLiveCatalog = catalog.status === "ready" || catalog.popularStatus === "ready";
+  const cachedProducts = catalog.products.length || catalog.status === "ready"
+    ? catalog.products
+    : catalogPreviewProducts;
+  const currentProducts = catalog.status === "ready"
+    ? catalog.products
+    : catalog.popularStatus === "ready"
+      ? catalog.popularProducts
+      : cachedProducts;
+  const displayProducts = hasLiveCatalog ? currentProducts : cachedProducts;
+  const popularity = new Map(catalog.popularProducts.map(product => [product.id, product.sales_count ?? 0]));
+  const sortedProducts = storefrontProducts(currentProducts.map(product => ({
+    ...product,
+    sales_count: (product.id === undefined ? undefined : popularity.get(product.id)) ?? product.sales_count ?? 0,
+  })), mode);
   const products = mode === "all" && selectedCategory !== "All"
     ? sortedProducts.filter(product => product.category === selectedCategory)
     : sortedProducts;
+  const preloadBreakpoints = [
+    { columns: 2, media: "(max-width: 565px)" },
+    { columns: 3, media: "(min-width: 566px) and (max-width: 980px)" },
+    { columns: 6, media: "(min-width: 981px)" },
+  ];
+  const firstRowPreloads = preloadBreakpoints.flatMap(({ columns, media }) =>
+    products.slice(0, columns).flatMap((product, index) => {
+      const image = productPhotoSet(product.name);
+      if (!image) return [];
+      return [{
+        key: `${product.id ?? product.name}-${index}-${columns}`,
+        href: image.src,
+        imageSrcSet: image.srcSet,
+        imageSizes: image.sizes,
+        media,
+      }];
+    }),
+  );
   const heading = mode === "home" ? "Popular right now"
     : mode === "popular" ? "Bestsellers"
     : mode === "new" ? "New arrivals"
     : "Shop";
+  const eagerImageCount = mode === "home" ? 2 : 6;
 
   return (
-    <section className={`catalog${mode === "home" ? " catalog-featured" : ""}`} aria-labelledby="catalog-heading">
+    <>
+      {firstRowPreloads.map(image => (
+        <link key={image.key} rel="preload" as="image" type="image/webp" href={image.href}
+          imageSrcSet={image.imageSrcSet} imageSizes={image.imageSizes} media={image.media} fetchPriority="high" />
+      ))}
+      <section className={`catalog${mode === "home" ? " catalog-featured" : ""}`} aria-labelledby="catalog-heading">
       <div className="catalog-foliage" aria-hidden="true">
         <OliveSprig className="catalog-sprig sprig-top-left" />
         <OliveSprig className="catalog-sprig sprig-top-right" />
@@ -40,10 +78,10 @@ export function ProductCollection({ mode = "all" }: { mode?: CollectionMode }) {
         <nav className="category-filters" aria-label="Filter products by category">
           <button type="button" className={selectedCategory === "All" ? "category-filter is-selected" : "category-filter"}
             aria-pressed={selectedCategory === "All"} onClick={() => setSelectedCategory("All")}>
-            All <span>{catalog.products.filter(product => product.active).length}</span>
+            All <span>{displayProducts.filter(product => product.active).length}</span>
           </button>
           {productCategories.map(category => {
-            const count = catalog.products.filter(product => product.active && product.category === category).length;
+            const count = displayProducts.filter(product => product.active && product.category === category).length;
             return count > 0 && (
               <button key={category} type="button"
                 className={selectedCategory === category ? "category-filter is-selected" : "category-filter"}
@@ -55,7 +93,7 @@ export function ProductCollection({ mode = "all" }: { mode?: CollectionMode }) {
         </nav>
       )}
 
-      {catalog.status === "error" && (
+      {catalog.status === "error" && catalog.popularStatus === "error" && (
         <div className="catalog-state">
           <p role="alert">We couldn’t load the collection.</p>
           <button type="button" className="text-button" onClick={() => void refreshProducts()}>Try again</button>
@@ -63,16 +101,22 @@ export function ProductCollection({ mode = "all" }: { mode?: CollectionMode }) {
       )}
       {products.length ? (
         <div className="product-grid">
-          {products.map(product => {
-            const image = productPhoto(product.name);
-            const quantity = quantities[product.id] ?? 0;
+          {products.map((product, index) => {
+            const image = productPhotoSet(product.name);
+            const quantity = product.id === undefined ? 0 : quantities[product.id] ?? 0;
             const atLimit = quantity >= product.stock;
+            const canAdd = typeof product.id === "number" && hasLiveCatalog;
 
             return (
-              <article className="product" key={product.id}>
+              <article className="product" key={product.id ?? product.name}>
                 <div className="product-art">
                   {image ? (
-                    <img className="product-image" src={image} alt={product.name} loading="lazy" decoding="async" />
+                    <picture>
+                      <source type="image/webp" srcSet={image.srcSet} sizes={image.sizes} />
+                      <img className="product-image" src={image.src} alt={product.name} width={800} height={800}
+                        loading={index < eagerImageCount ? "eager" : "lazy"} decoding="async"
+                        fetchPriority={index < 6 ? "high" : "auto"} />
+                    </picture>
                   ) : (
                     <div className="product-placeholder"><OliveSprig className="product-placeholder-sprig" /></div>
                   )}
@@ -87,16 +131,16 @@ export function ProductCollection({ mode = "all" }: { mode?: CollectionMode }) {
                       <div className="product-quantity" role="group" aria-label={`Quantity for ${product.name}`}
                         data-product-quantity={quantity}>
                         <button type="button" className="product-quantity-button" aria-label={`Remove one ${product.name}`}
-                          disabled={checkingOut} onClick={() => removeItem(product.id)}>−</button>
+                          disabled={checkingOut} onClick={() => product.id !== undefined && removeItem(product.id)}>−</button>
                         <span className="product-quantity-count" aria-live="polite">{quantity}</span>
                         <button type="button" className="product-quantity-button" aria-label={`Add one ${product.name}`}
-                          disabled={!cartReady || checkingOut || atLimit || catalog.status === "error"}
+                          disabled={!canAdd || !cartReady || checkingOut || atLimit}
                           onClick={() => addItem(product)}>+</button>
                       </div>
                     ) : (
                       <button className="add-button" type="button" onClick={() => addItem(product)}
                         aria-label={`Add ${product.name} to cart`}
-                        disabled={!cartReady || checkingOut || atLimit || catalog.status === "error"}>
+                        disabled={!canAdd || !cartReady || checkingOut || atLimit}>
                         <CartIcon />
                       </button>
                     )}
@@ -106,9 +150,9 @@ export function ProductCollection({ mode = "all" }: { mode?: CollectionMode }) {
             );
           })}
         </div>
-      ) : catalog.status !== "error" && (
+      ) : !(catalog.status === "error" && catalog.popularStatus === "error") && (
         <div className="catalog-state">
-          {catalog.status === "loading" ? <p role="status">Loading the collection…</p> : <p>No products available yet.</p>}
+          {!hasLiveCatalog ? <p role="status">Loading the collection…</p> : <p>No products available yet.</p>}
         </div>
       )}
       {mode === "home" && products.length > 0 && (
@@ -116,6 +160,7 @@ export function ProductCollection({ mode = "all" }: { mode?: CollectionMode }) {
           <Link className="shop-text-link" href="/popular">See all bestsellers <span aria-hidden="true">↗</span></Link>
         </div>
       )}
-    </section>
+      </section>
+    </>
   );
 }

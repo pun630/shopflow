@@ -1,0 +1,1570 @@
+{
+  "cacheMode": "cold",
+  "warmup": null,
+  "apiDelayMs": 15000,
+  "productDelayMs": 15000,
+  "popularDelayMs": 15000,
+  "mainApiFail": false,
+  "imageWaitMs": 2500,
+  "runs": 1,
+  "measuredApiRequests": 4,
+  "completedApiRequests": 4,
+  "abortedApiRequests": 0,
+  "apiRequests": [
+    {
+      "path": "/api/products/",
+      "method": "GET",
+      "hasAuthorization": false,
+      "receivedAt": 1798517839681,
+      "delayMs": 15000,
+      "completedAt": 1798517854683,
+      "abortedAt": null
+    },
+    {
+      "path": "/api/products/popular/",
+      "method": "GET",
+      "hasAuthorization": false,
+      "receivedAt": 1798517839682,
+      "delayMs": 15000,
+      "completedAt": 1798517854683,
+      "abortedAt": null
+    },
+    {
+      "path": "/api/products/",
+      "method": "GET",
+      "hasAuthorization": false,
+      "receivedAt": 1798517861102,
+      "delayMs": 15000,
+      "completedAt": 1798517876103,
+      "abortedAt": null
+    },
+    {
+      "path": "/api/products/popular/",
+      "method": "GET",
+      "hasAuthorization": false,
+      "receivedAt": 1798517861102,
+      "delayMs": 15000,
+      "completedAt": 1798517876103,
+      "abortedAt": null
+    }
+  ],
+  "results": [
+    {
+      "device": "mobile",
+      "route": "/shop",
+      "run": 1,
+      "cacheMode": "cold",
+      "measuredAtMs": 2500,
+      "scrollWaitMs": 1000,
+      "lazyLoadAfterScroll": 14,
+      "lazySweep": {
+        "initialLoadedImages": 6,
+        "belowFoldImageIndexes": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "images": [
+          {
+            "index": 6,
+            "loaded": true,
+            "waitMs": 1
+          },
+          {
+            "index": 7,
+            "loaded": true,
+            "waitMs": 0
+          },
+          {
+            "index": 8,
+            "loaded": true,
+            "waitMs": 1
+          },
+          {
+            "index": 9,
+            "loaded": true,
+            "waitMs": 0
+          },
+          {
+            "index": 10,
+            "loaded": true,
+            "waitMs": 1
+          },
+          {
+            "index": 11,
+            "loaded": true,
+            "waitMs": 0
+          },
+          {
+            "index": 12,
+            "loaded": true,
+            "waitMs": 0
+          },
+          {
+            "index": 13,
+            "loaded": true,
+            "waitMs": 1
+          },
+          {
+            "index": 14,
+            "loaded": true,
+            "waitMs": 1318
+          },
+          {
+            "index": 15,
+            "loaded": true,
+            "waitMs": 1
+          },
+          {
+            "index": 16,
+            "loaded": true,
+            "waitMs": 203
+          },
+          {
+            "index": 17,
+            "loaded": true,
+            "waitMs": 204
+          },
+          {
+            "index": 18,
+            "loaded": true,
+            "waitMs": 1
+          },
+          {
+            "index": 19,
+            "loaded": true,
+            "waitMs": 1
+          }
+        ],
+        "loadedAtEnd": 20
+      },
+      "requestsForPage": [
+        {
+          "path": "/api/products/",
+          "method": "GET",
+          "hasAuthorization": false,
+          "receivedAt": 1798517839681,
+          "delayMs": 15000,
+          "completedAt": 1798517854683,
+          "abortedAt": null
+        },
+        {
+          "path": "/api/products/popular/",
+          "method": "GET",
+          "hasAuthorization": false,
+          "receivedAt": 1798517839682,
+          "delayMs": 15000,
+          "completedAt": 1798517854683,
+          "abortedAt": null
+        }
+      ],
+      "apiStartWaitMs": 18956,
+      "afterApiStart": {
+        "cards": 20,
+        "productImagesInHTML": 20,
+        "loadedVisibleProductImages": 6,
+        "firstProductButtonDisabled": true,
+        "homeLink": "/",
+        "homeLinkCurrent": null,
+        "lcp": 2056,
+        "cls": 0.000131717227652292
+      },
+      "apiResponseElapsedMs": 15002,
+      "uiUpdateWaitMs": 97,
+      "afterApiResponse": {
+        "cards": 20,
+        "productImagesInHTML": 20,
+        "loadedVisibleProductImages": 6,
+        "enabledAddButtons": 20,
+        "firstPrice": "$48.00",
+        "firstVisibleProductImage": 846.0999999940395,
+        "lcp": 2056,
+        "cls": 0.000131717227652292,
+        "errorBanner": false
+      },
+      "networkCacheHits": 0,
+      "screenshot": null,
+      "cards": 20,
+      "firstProductButtonDisabled": true,
+      "errorBanner": false,
+      "productImagesInHTML": 20,
+      "loadedProductImages": 6,
+      "visibleProductImageCount": 6,
+      "loadedVisibleProductImages": 6,
+      "eagerImageCount": 6,
+      "lazyImageCount": 14,
+      "belowFoldImageIndexes": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "firstVisibleProductImage": 846.0999999940395,
+      "lcp": 2056,
+      "cls": 0.000131717227652292,
+      "heroCurrentSrc": null,
+      "homeLink": "/",
+      "homeLinkCurrent": null,
+      "documentWidth": 390,
+      "viewportWidth": 390,
+      "responseStart": 151.09999999403954,
+      "domContentLoaded": 822.5,
+      "productRequests": 0,
+      "authRequests": 0,
+      "debugResources": [
+        "http://127.0.0.1:3000/_next/static/chunks/272k7g7d9bhdd.css",
+        "http://127.0.0.1:3000/_next/static/chunks/3b2e2hlmp0878.js",
+        "http://127.0.0.1:3000/_next/static/chunks/2mq-pu4_mzyzw.js"
+      ],
+      "readyState": "interactive",
+      "documentScripts": 15,
+      "networkProgress": [
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/shop"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/shopflow-olive-sprig.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/272k7g7d9bhdd.css"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/3b2e2hlmp0878.js"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/2mq-pu4_mzyzw.js"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/1ib9wa53olj9k.js"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/1w998bag4a2ul.js"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/turbopack-2lihmh2pdnr2x.js"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/2dnjs0s3ix1w5.js"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/33-91ppexniqg.js"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/1shntrtbng6q7.js"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/products/lifestyle/olive-stoneware-vase-640.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/products/lifestyle/arc-table-lamp-640.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/shopflow-olive-sprig.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/shopflow-olive-sprig.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/shopflow-olive-sprig.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/shopflow-olive-sprig.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/shopflow-olive-sprig.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/shopflow-olive-sprig.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/shopflow-olive-sprig.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/shopflow-olive-sprig.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/shopflow-olive-sprig.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/products/lifestyle/everyday-linen-throw-640.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/products/lifestyle/maple-desk-tray-640.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/products/lifestyle/ridge-glass-set-640.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/products/lifestyle/field-notes-journal-640.webp"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "76C42CADA2E226D624B0CFFA0A004724"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/products/lifestyle/olive-stoneware-vase-640.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/products/lifestyle/arc-table-lamp-640.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/products/lifestyle/everyday-linen-throw-640.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/products/lifestyle/maple-desk-tray-640.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/products/lifestyle/ridge-glass-set-640.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/products/lifestyle/field-notes-journal-640.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/shopflow-olive-sprig.webp"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.4"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.3"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.5"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.73"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "https://fonts.gstatic.com/s/playfairdisplay/v40/nuFiD-vYSZviVYUb_rj3ij__anPXDTzYgEM86xQ.woff2"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "https://fonts.gstatic.com/s/playfairdisplay/v40/nuFiD-vYSZviVYUb_rj3ij__anPXDTzYgEM86xQ.woff2"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/products/lifestyle/brass-click-pen-640.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/products/lifestyle/brass-wall-sconce-640.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/products/lifestyle/hand-glazed-mug-pair-640.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/products/lifestyle/hand-thrown-planter-640.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/products/lifestyle/lantern-bedside-light-640.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/products/lifestyle/maple-serving-board-640.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/products/lifestyle/oak-keepsake-box-640.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/products/lifestyle/olive-stripe-table-runner-640.webp"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.13"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.12"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.66"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.65"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.48"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.2"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.42"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.68"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.75"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.77"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.81"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.79"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.89"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.85"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.49"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.69"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.38"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.50"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.70"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.47"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.67"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.40"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.39"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.37"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.6"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.41"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.8"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.36"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.11"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.9"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.10"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.43"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.7"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://localhost:8000/api/products/"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://localhost:8000/api/products/popular/"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/?_rsc=XyVmYtFX6zHDMoh_"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/shop?_rsc=XyVmYtFX6zHDMoh_"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/new?_rsc=XyVmYtFX6zHDMoh_"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/popular?_rsc=XyVmYtFX6zHDMoh_"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.46"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.71"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.91"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.90"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.92"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.93"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.101"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/help?_rsc=XyVmYtFX6zHDMoh_"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.94"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.102"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/orders?_rsc=XyVmYtFX6zHDMoh_"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.103"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/about?_rsc=XyVmYtFX6zHDMoh_"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.104"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/sign-in?_rsc=XyVmYtFX6zHDMoh_"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.105"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/cart?_rsc=XyVmYtFX6zHDMoh_"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.95"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.106"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/?_rsc=tPicLh69xz952R5N"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.107"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/shopflow-about-story.jpg"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/shop?_rsc=TC8uGWGfU30FoWJM"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.96"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/new?_rsc=KFanvROeRa9Sh1xi"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.108"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.97"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/icon.svg?icon.40j9btx08mv4l.svg"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.109"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/popular?_rsc=bKR-cFkZI9f2BsHd"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.110"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/0v7811lexkqu2.js"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/help?_rsc=c0PzF67xw2OMwXEq"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.112"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/orders?_rsc=iLZXkNgFyLiLKjhm"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.114"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.113"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/about?_rsc=AuqY_y8VCPW9Y2IS"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.115"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/sign-in?_rsc=4CEEjZVs8gMj_MrP"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.116"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.117"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/cart?_rsc=hGam0ZCMxgO8sALW"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.118"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/3zz0zffgw5wi5.js"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.120"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.119"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.121"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/18ejx09q4b-sn.js"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.122"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.123"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.111"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.99"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46501.100"
+        }
+      ]
+    },
+    {
+      "device": "desktop",
+      "route": "/shop",
+      "run": 1,
+      "cacheMode": "cold",
+      "measuredAtMs": 2500,
+      "scrollWaitMs": 1000,
+      "lazyLoadAfterScroll": 2,
+      "lazySweep": {
+        "initialLoadedImages": 18,
+        "belowFoldImageIndexes": [
+          18,
+          19
+        ],
+        "images": [
+          {
+            "index": 18,
+            "loaded": true,
+            "waitMs": 5
+          },
+          {
+            "index": 19,
+            "loaded": true,
+            "waitMs": 1
+          }
+        ],
+        "loadedAtEnd": 20
+      },
+      "requestsForPage": [
+        {
+          "path": "/api/products/",
+          "method": "GET",
+          "hasAuthorization": false,
+          "receivedAt": 1798517861102,
+          "delayMs": 15000,
+          "completedAt": 1798517876103,
+          "abortedAt": null
+        },
+        {
+          "path": "/api/products/popular/",
+          "method": "GET",
+          "hasAuthorization": false,
+          "receivedAt": 1798517861102,
+          "delayMs": 15000,
+          "completedAt": 1798517876103,
+          "abortedAt": null
+        }
+      ],
+      "apiStartWaitMs": 17092,
+      "afterApiStart": {
+        "cards": 20,
+        "productImagesInHTML": 20,
+        "loadedVisibleProductImages": 18,
+        "firstProductButtonDisabled": true,
+        "homeLink": "/",
+        "homeLinkCurrent": null,
+        "lcp": 1004,
+        "cls": 0.00037801543812692904
+      },
+      "apiResponseElapsedMs": 15001,
+      "uiUpdateWaitMs": 71,
+      "afterApiResponse": {
+        "cards": 20,
+        "productImagesInHTML": 20,
+        "loadedVisibleProductImages": 18,
+        "enabledAddButtons": 20,
+        "firstPrice": "$48.00",
+        "firstVisibleProductImage": 745.9000000059605,
+        "lcp": 1004,
+        "cls": 0.00037801543812692904,
+        "errorBanner": false
+      },
+      "networkCacheHits": 0,
+      "screenshot": null,
+      "cards": 20,
+      "firstProductButtonDisabled": true,
+      "errorBanner": false,
+      "productImagesInHTML": 20,
+      "loadedProductImages": 18,
+      "visibleProductImageCount": 18,
+      "loadedVisibleProductImages": 18,
+      "eagerImageCount": 6,
+      "lazyImageCount": 14,
+      "belowFoldImageIndexes": [
+        18,
+        19
+      ],
+      "firstVisibleProductImage": 745.9000000059605,
+      "lcp": 1004,
+      "cls": 0.00037801543812692904,
+      "heroCurrentSrc": null,
+      "homeLink": "/",
+      "homeLinkCurrent": null,
+      "documentWidth": 1440,
+      "viewportWidth": 1440,
+      "responseStart": 151,
+      "domContentLoaded": 747.5,
+      "productRequests": 0,
+      "authRequests": 0,
+      "debugResources": [
+        "http://127.0.0.1:3000/_next/static/chunks/272k7g7d9bhdd.css",
+        "http://127.0.0.1:3000/_next/static/chunks/3b2e2hlmp0878.js"
+      ],
+      "readyState": "interactive",
+      "documentScripts": 15,
+      "networkProgress": [
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/shop"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/shopflow-olive-sprig.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/272k7g7d9bhdd.css"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/3b2e2hlmp0878.js"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/2mq-pu4_mzyzw.js"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/1ib9wa53olj9k.js"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/1w998bag4a2ul.js"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/turbopack-2lihmh2pdnr2x.js"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/2dnjs0s3ix1w5.js"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/33-91ppexniqg.js"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/1shntrtbng6q7.js"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/products/lifestyle/olive-stoneware-vase-320.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/products/lifestyle/arc-table-lamp-320.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/products/lifestyle/everyday-linen-throw-320.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/products/lifestyle/maple-desk-tray-320.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/products/lifestyle/ridge-glass-set-320.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/products/lifestyle/field-notes-journal-320.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/shopflow-olive-sprig.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/shopflow-olive-sprig.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/shopflow-olive-sprig.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/shopflow-olive-sprig.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/shopflow-olive-sprig.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/shopflow-olive-sprig.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/shopflow-olive-sprig.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/shopflow-olive-sprig.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/shopflow-olive-sprig.webp"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "7B505A651B774A9165BD1406BAD4CA75"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/products/lifestyle/olive-stoneware-vase-320.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/products/lifestyle/arc-table-lamp-320.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/products/lifestyle/everyday-linen-throw-320.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/products/lifestyle/maple-desk-tray-320.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/products/lifestyle/ridge-glass-set-320.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/products/lifestyle/field-notes-journal-320.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/shopflow-olive-sprig.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.3"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.13"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.12"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.15"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.81"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "https://fonts.gstatic.com/s/playfairdisplay/v40/nuFiD-vYSZviVYUb_rj3ij__anPXDTzYgEM86xQ.woff2"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "https://fonts.gstatic.com/s/playfairdisplay/v40/nuFiD-vYSZviVYUb_rj3ij__anPXDTzYgEM86xQ.woff2"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "https://fonts.gstatic.com/s/dmsans/v17/rP2Yp2ywxg089UriI5-g4vlH9VoD8Cmcqbu0-K6z9mXg.woff2"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/products/lifestyle/brass-click-pen-320.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/products/lifestyle/brass-wall-sconce-320.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/products/lifestyle/hand-glazed-mug-pair-320.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/products/lifestyle/hand-thrown-planter-320.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/products/lifestyle/lantern-bedside-light-320.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/products/lifestyle/maple-serving-board-320.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/products/lifestyle/oak-keepsake-box-320.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/products/lifestyle/olive-stripe-table-runner-320.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/products/lifestyle/petal-candle-holder-320.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/products/lifestyle/sculpted-bud-vase-320.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/products/lifestyle/stoneware-breakfast-bowl-320.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/products/lifestyle/waffle-cotton-cushion-cover-320.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/products/lifestyle/weekly-desk-planner-320.webp"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/products/lifestyle/woven-market-basket-320.webp"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.14"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.73"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.74"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.17"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.75"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.76"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.16"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.77"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.99"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.100"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.107"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.103"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.109"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.2"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.45"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.85"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.83"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.89"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.87"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.97"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.93"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.102"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.101"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.106"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.78"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.44"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.104"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.98"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.108"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.105"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.51"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.4"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.5"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.50"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.8"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.9"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.11"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.10"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.46"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.47"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.6"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.48"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.7"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://localhost:8000/api/products/"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://localhost:8000/api/products/popular/"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/?_rsc=XyVmYtFX6zHDMoh_"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/shop?_rsc=XyVmYtFX6zHDMoh_"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/new?_rsc=XyVmYtFX6zHDMoh_"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/popular?_rsc=XyVmYtFX6zHDMoh_"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.110"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.49"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.111"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.115"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/help?_rsc=XyVmYtFX6zHDMoh_"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.116"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/orders?_rsc=XyVmYtFX6zHDMoh_"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.58"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.117"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/about?_rsc=XyVmYtFX6zHDMoh_"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.118"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/sign-in?_rsc=XyVmYtFX6zHDMoh_"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.119"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/cart?_rsc=XyVmYtFX6zHDMoh_"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.120"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/?_rsc=tPicLh69xz952R5N"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.79"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/icon.svg?icon.40j9btx08mv4l.svg"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.121"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/shopflow-about-story.jpg"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/shop?_rsc=TC8uGWGfU30FoWJM"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/new?_rsc=KFanvROeRa9Sh1xi"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.122"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.123"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/popular?_rsc=bKR-cFkZI9f2BsHd"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.124"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/0v7811lexkqu2.js"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/help?_rsc=c0PzF67xw2OMwXEq"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.125"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.127"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/orders?_rsc=iLZXkNgFyLiLKjhm"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.128"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/about?_rsc=AuqY_y8VCPW9Y2IS"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.129"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/sign-in?_rsc=4CEEjZVs8gMj_MrP"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.130"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.131"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/cart?_rsc=hGam0ZCMxgO8sALW"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.132"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/3zz0zffgw5wi5.js"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.134"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.133"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.135"
+        },
+        {
+          "event": "requestWillBeSent",
+          "url": "http://127.0.0.1:3000/_next/static/chunks/18ejx09q4b-sn.js"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.136"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.137"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.126"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.113"
+        },
+        {
+          "event": "loadingFinished",
+          "url": "46525.114"
+        }
+      ]
+    }
+  ]
+}

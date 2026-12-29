@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { useShop } from "../../components/ShopProvider";
 import { api } from "../../lib/api";
@@ -13,6 +13,10 @@ export function ProductManagement() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const session = auth.session;
+
+  useEffect(() => {
+    if (session?.user.is_staff) void refreshProducts(true);
+  }, [session?.token, session?.user.is_staff, refreshProducts]);
 
   async function submit(event: FormEvent<HTMLFormElement>, action: "add" | "stock") {
     event.preventDefault();
@@ -37,7 +41,7 @@ export function ProductManagement() {
       }, session.token);
       form.reset();
       setMessage(adding ? "Product added to the catalog." : "Stock updated.");
-      await refreshProducts();
+      await refreshProducts(true);
     } catch (error) {
       setError(error instanceof Error ? error.message : "We couldn’t save your changes.");
     } finally {
@@ -93,7 +97,7 @@ export function ProductManagement() {
           </label>
           <label className="form-field"><span>New quantity</span><input name="stock" type="number" min="0" required /></label>
           {catalog.status === "error" && (
-            <button type="button" className="text-button" onClick={() => void refreshProducts()}>Reload products</button>
+            <button type="button" className="text-button" onClick={() => void refreshProducts(true)}>Reload products</button>
           )}
           <button className="button button-dark" disabled={busy || catalog.status !== "ready"}>Save stock</button>
         </form>

@@ -1,0 +1,37 @@
+import { readdir } from "node:fs/promises";
+import path from "node:path";
+import sharp from "sharp";
+
+const publicDir = path.resolve("public");
+const productDir = path.join(publicDir, "products/lifestyle");
+const productFiles = (await readdir(productDir))
+  .filter(file => /\.(?:jpe?g|webp)$/i.test(file) && !/\-\d+\.webp$/i.test(file));
+
+for (const file of productFiles) {
+  const source = path.join(productDir, file);
+  const stem = path.basename(file, path.extname(file));
+  for (const width of [320, 640, 800]) {
+    await sharp(source)
+      .resize({ width, withoutEnlargement: true })
+      .webp({ quality: 82, effort: 5 })
+      .toFile(path.join(productDir, `${stem}-${width}.webp`));
+  }
+}
+
+const heroSource = path.join(publicDir, "shopflow-hero-market.jpg");
+for (const width of [640, 1024, 1672]) {
+  await sharp(heroSource)
+    .resize({ width, withoutEnlargement: true })
+    .webp({ quality: 84, effort: 5 })
+    .toFile(path.join(publicDir, `shopflow-hero-market-${width}.webp`));
+}
+
+await sharp(path.join(publicDir, "shopflow-hero-paper.jpg"))
+  .webp({ quality: 82, effort: 5 })
+  .toFile(path.join(publicDir, "shopflow-hero-paper.webp"));
+
+await sharp(path.join(publicDir, "shopflow-olive-sprig.png"))
+  .webp({ quality: 90, effort: 6 })
+  .toFile(path.join(publicDir, "shopflow-olive-sprig.webp"));
+
+console.log(`Generated responsive WebP images from ${productFiles.length} product photos and the storefront hero.`);

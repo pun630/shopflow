@@ -1,0 +1,345 @@
+{
+  "createdAt": "2026-12-29T06:22:08.589Z",
+  "source": "Next.js production HTML before browser JavaScript runs",
+  "routes": [
+    {
+      "route": "/",
+      "productCount": 6,
+      "allCardsHaveNamePriceAndImageBeforeJavaScript": true,
+      "products": [
+        {
+          "name": "Arc Table Lamp",
+          "price": "$125.00",
+          "imageUrl": "/products/lifestyle/arc-table-lamp.jpg",
+          "srcSet": "/products/lifestyle/arc-table-lamp-320.webp 320w, /products/lifestyle/arc-table-lamp-640.webp 640w, /products/lifestyle/arc-table-lamp-800.webp 800w",
+          "sizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px"
+        },
+        {
+          "name": "Brass Click Pen",
+          "price": "$24.00",
+          "imageUrl": "/products/lifestyle/brass-click-pen.webp",
+          "srcSet": "/products/lifestyle/brass-click-pen-320.webp 320w, /products/lifestyle/brass-click-pen-640.webp 640w, /products/lifestyle/brass-click-pen-800.webp 800w",
+          "sizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px"
+        },
+        {
+          "name": "Olive Stoneware Vase",
+          "price": "$48.00",
+          "imageUrl": "/products/lifestyle/olive-stoneware-vase.jpg",
+          "srcSet": "/products/lifestyle/olive-stoneware-vase-320.webp 320w, /products/lifestyle/olive-stoneware-vase-640.webp 640w, /products/lifestyle/olive-stoneware-vase-800.webp 800w",
+          "sizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px"
+        },
+        {
+          "name": "Everyday Linen Throw",
+          "price": "$86.00",
+          "imageUrl": "/products/lifestyle/everyday-linen-throw.jpg",
+          "srcSet": "/products/lifestyle/everyday-linen-throw-320.webp 320w, /products/lifestyle/everyday-linen-throw-640.webp 640w, /products/lifestyle/everyday-linen-throw-800.webp 800w",
+          "sizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px"
+        },
+        {
+          "name": "Maple Desk Tray",
+          "price": "$34.00",
+          "imageUrl": "/products/lifestyle/maple-desk-tray.jpg",
+          "srcSet": "/products/lifestyle/maple-desk-tray-320.webp 320w, /products/lifestyle/maple-desk-tray-640.webp 640w, /products/lifestyle/maple-desk-tray-800.webp 800w",
+          "sizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px"
+        },
+        {
+          "name": "Ridge Glass Set",
+          "price": "$42.00",
+          "imageUrl": "/products/lifestyle/ridge-glass-set.jpg",
+          "srcSet": "/products/lifestyle/ridge-glass-set-320.webp 320w, /products/lifestyle/ridge-glass-set-640.webp 640w, /products/lifestyle/ridge-glass-set-800.webp 800w",
+          "sizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px"
+        }
+      ],
+      "heroImageUrl": "/shopflow-hero-market.jpg",
+      "responsiveFirstRowPreloadCandidates": {
+        "mobile": 2,
+        "tablet": 3,
+        "desktop": 6
+      }
+    },
+    {
+      "route": "/shop",
+      "productCount": 20,
+      "allCardsHaveNamePriceAndImageBeforeJavaScript": true,
+      "products": [
+        {
+          "name": "Olive Stoneware Vase",
+          "price": "$48.00",
+          "imageUrl": "/products/lifestyle/olive-stoneware-vase.jpg",
+          "srcSet": "/products/lifestyle/olive-stoneware-vase-320.webp 320w, /products/lifestyle/olive-stoneware-vase-640.webp 640w, /products/lifestyle/olive-stoneware-vase-800.webp 800w",
+          "sizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px"
+        },
+        {
+          "name": "Arc Table Lamp",
+          "price": "$125.00",
+          "imageUrl": "/products/lifestyle/arc-table-lamp.jpg",
+          "srcSet": "/products/lifestyle/arc-table-lamp-320.webp 320w, /products/lifestyle/arc-table-lamp-640.webp 640w, /products/lifestyle/arc-table-lamp-800.webp 800w",
+          "sizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px"
+        },
+        {
+          "name": "Everyday Linen Throw",
+          "price": "$86.00",
+          "imageUrl": "/products/lifestyle/everyday-linen-throw.jpg",
+          "srcSet": "/products/lifestyle/everyday-linen-throw-320.webp 320w, /products/lifestyle/everyday-linen-throw-640.webp 640w, /products/lifestyle/everyday-linen-throw-800.webp 800w",
+          "sizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px"
+        },
+        {
+          "name": "Maple Desk Tray",
+          "price": "$34.00",
+          "imageUrl": "/products/lifestyle/maple-desk-tray.jpg",
+          "srcSet": "/products/lifestyle/maple-desk-tray-320.webp 320w, /products/lifestyle/maple-desk-tray-640.webp 640w, /products/lifestyle/maple-desk-tray-800.webp 800w",
+          "sizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px"
+        },
+        {
+          "name": "Ridge Glass Set",
+          "price": "$42.00",
+          "imageUrl": "/products/lifestyle/ridge-glass-set.jpg",
+          "srcSet": "/products/lifestyle/ridge-glass-set-320.webp 320w, /products/lifestyle/ridge-glass-set-640.webp 640w, /products/lifestyle/ridge-glass-set-800.webp 800w",
+          "sizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px"
+        },
+        {
+          "name": "Field Notes Journal",
+          "price": "$22.00",
+          "imageUrl": "/products/lifestyle/field-notes-journal.jpg",
+          "srcSet": "/products/lifestyle/field-notes-journal-320.webp 320w, /products/lifestyle/field-notes-journal-640.webp 640w, /products/lifestyle/field-notes-journal-800.webp 800w",
+          "sizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px"
+        },
+        {
+          "name": "Brass Click Pen",
+          "price": "$24.00",
+          "imageUrl": "/products/lifestyle/brass-click-pen.webp",
+          "srcSet": "/products/lifestyle/brass-click-pen-320.webp 320w, /products/lifestyle/brass-click-pen-640.webp 640w, /products/lifestyle/brass-click-pen-800.webp 800w",
+          "sizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px"
+        },
+        {
+          "name": "Brass Wall Sconce",
+          "price": "$112.00",
+          "imageUrl": "/products/lifestyle/brass-wall-sconce.webp",
+          "srcSet": "/products/lifestyle/brass-wall-sconce-320.webp 320w, /products/lifestyle/brass-wall-sconce-640.webp 640w, /products/lifestyle/brass-wall-sconce-800.webp 800w",
+          "sizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px"
+        },
+        {
+          "name": "Hand-glazed Mug Pair",
+          "price": "$36.00",
+          "imageUrl": "/products/lifestyle/hand-glazed-mug-pair.webp",
+          "srcSet": "/products/lifestyle/hand-glazed-mug-pair-320.webp 320w, /products/lifestyle/hand-glazed-mug-pair-640.webp 640w, /products/lifestyle/hand-glazed-mug-pair-800.webp 800w",
+          "sizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px"
+        },
+        {
+          "name": "Hand-thrown Planter",
+          "price": "$44.00",
+          "imageUrl": "/products/lifestyle/hand-thrown-planter.webp",
+          "srcSet": "/products/lifestyle/hand-thrown-planter-320.webp 320w, /products/lifestyle/hand-thrown-planter-640.webp 640w, /products/lifestyle/hand-thrown-planter-800.webp 800w",
+          "sizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px"
+        },
+        {
+          "name": "Lantern Bedside Light",
+          "price": "$89.00",
+          "imageUrl": "/products/lifestyle/lantern-bedside-light.webp",
+          "srcSet": "/products/lifestyle/lantern-bedside-light-320.webp 320w, /products/lifestyle/lantern-bedside-light-640.webp 640w, /products/lifestyle/lantern-bedside-light-800.webp 800w",
+          "sizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px"
+        },
+        {
+          "name": "Maple Serving Board",
+          "price": "$49.00",
+          "imageUrl": "/products/lifestyle/maple-serving-board.webp",
+          "srcSet": "/products/lifestyle/maple-serving-board-320.webp 320w, /products/lifestyle/maple-serving-board-640.webp 640w, /products/lifestyle/maple-serving-board-800.webp 800w",
+          "sizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px"
+        },
+        {
+          "name": "Oak Keepsake Box",
+          "price": "$52.00",
+          "imageUrl": "/products/lifestyle/oak-keepsake-box.webp",
+          "srcSet": "/products/lifestyle/oak-keepsake-box-320.webp 320w, /products/lifestyle/oak-keepsake-box-640.webp 640w, /products/lifestyle/oak-keepsake-box-800.webp 800w",
+          "sizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px"
+        },
+        {
+          "name": "Olive Stripe Table Runner",
+          "price": "$46.00",
+          "imageUrl": "/products/lifestyle/olive-stripe-table-runner.webp",
+          "srcSet": "/products/lifestyle/olive-stripe-table-runner-320.webp 320w, /products/lifestyle/olive-stripe-table-runner-640.webp 640w, /products/lifestyle/olive-stripe-table-runner-800.webp 800w",
+          "sizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px"
+        },
+        {
+          "name": "Petal Candle Holder",
+          "price": "$26.00",
+          "imageUrl": "/products/lifestyle/petal-candle-holder.webp",
+          "srcSet": "/products/lifestyle/petal-candle-holder-320.webp 320w, /products/lifestyle/petal-candle-holder-640.webp 640w, /products/lifestyle/petal-candle-holder-800.webp 800w",
+          "sizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px"
+        },
+        {
+          "name": "Sculpted Bud Vase",
+          "price": "$32.00",
+          "imageUrl": "/products/lifestyle/sculpted-bud-vase.webp",
+          "srcSet": "/products/lifestyle/sculpted-bud-vase-320.webp 320w, /products/lifestyle/sculpted-bud-vase-640.webp 640w, /products/lifestyle/sculpted-bud-vase-800.webp 800w",
+          "sizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px"
+        },
+        {
+          "name": "Stoneware Breakfast Bowl",
+          "price": "$28.00",
+          "imageUrl": "/products/lifestyle/stoneware-breakfast-bowl.webp",
+          "srcSet": "/products/lifestyle/stoneware-breakfast-bowl-320.webp 320w, /products/lifestyle/stoneware-breakfast-bowl-640.webp 640w, /products/lifestyle/stoneware-breakfast-bowl-800.webp 800w",
+          "sizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px"
+        },
+        {
+          "name": "Waffle Cotton Cushion Cover",
+          "price": "$38.00",
+          "imageUrl": "/products/lifestyle/waffle-cotton-cushion-cover.webp",
+          "srcSet": "/products/lifestyle/waffle-cotton-cushion-cover-320.webp 320w, /products/lifestyle/waffle-cotton-cushion-cover-640.webp 640w, /products/lifestyle/waffle-cotton-cushion-cover-800.webp 800w",
+          "sizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px"
+        },
+        {
+          "name": "Weekly Desk Planner",
+          "price": "$18.00",
+          "imageUrl": "/products/lifestyle/weekly-desk-planner.webp",
+          "srcSet": "/products/lifestyle/weekly-desk-planner-320.webp 320w, /products/lifestyle/weekly-desk-planner-640.webp 640w, /products/lifestyle/weekly-desk-planner-800.webp 800w",
+          "sizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px"
+        },
+        {
+          "name": "Woven Market Basket",
+          "price": "$58.00",
+          "imageUrl": "/products/lifestyle/woven-market-basket.webp",
+          "srcSet": "/products/lifestyle/woven-market-basket-320.webp 320w, /products/lifestyle/woven-market-basket-640.webp 640w, /products/lifestyle/woven-market-basket-800.webp 800w",
+          "sizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px"
+        }
+      ],
+      "heroImageUrl": null,
+      "responsiveFirstRowPreloadCandidates": {
+        "mobile": 2,
+        "tablet": 3,
+        "desktop": 6
+      }
+    },
+    {
+      "route": "/new",
+      "productCount": 10,
+      "allCardsHaveNamePriceAndImageBeforeJavaScript": true,
+      "products": [
+        {
+          "name": "Brass Click Pen",
+          "price": "$24.00",
+          "imageUrl": "/products/lifestyle/brass-click-pen.webp",
+          "srcSet": "/products/lifestyle/brass-click-pen-320.webp 320w, /products/lifestyle/brass-click-pen-640.webp 640w, /products/lifestyle/brass-click-pen-800.webp 800w",
+          "sizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px"
+        },
+        {
+          "name": "Weekly Desk Planner",
+          "price": "$18.00",
+          "imageUrl": "/products/lifestyle/weekly-desk-planner.webp",
+          "srcSet": "/products/lifestyle/weekly-desk-planner-320.webp 320w, /products/lifestyle/weekly-desk-planner-640.webp 640w, /products/lifestyle/weekly-desk-planner-800.webp 800w",
+          "sizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px"
+        },
+        {
+          "name": "Field Notes Journal",
+          "price": "$22.00",
+          "imageUrl": "/products/lifestyle/field-notes-journal.jpg",
+          "srcSet": "/products/lifestyle/field-notes-journal-320.webp 320w, /products/lifestyle/field-notes-journal-640.webp 640w, /products/lifestyle/field-notes-journal-800.webp 800w",
+          "sizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px"
+        },
+        {
+          "name": "Stoneware Breakfast Bowl",
+          "price": "$28.00",
+          "imageUrl": "/products/lifestyle/stoneware-breakfast-bowl.webp",
+          "srcSet": "/products/lifestyle/stoneware-breakfast-bowl-320.webp 320w, /products/lifestyle/stoneware-breakfast-bowl-640.webp 640w, /products/lifestyle/stoneware-breakfast-bowl-800.webp 800w",
+          "sizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px"
+        },
+        {
+          "name": "Maple Serving Board",
+          "price": "$49.00",
+          "imageUrl": "/products/lifestyle/maple-serving-board.webp",
+          "srcSet": "/products/lifestyle/maple-serving-board-320.webp 320w, /products/lifestyle/maple-serving-board-640.webp 640w, /products/lifestyle/maple-serving-board-800.webp 800w",
+          "sizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px"
+        },
+        {
+          "name": "Hand-glazed Mug Pair",
+          "price": "$36.00",
+          "imageUrl": "/products/lifestyle/hand-glazed-mug-pair.webp",
+          "srcSet": "/products/lifestyle/hand-glazed-mug-pair-320.webp 320w, /products/lifestyle/hand-glazed-mug-pair-640.webp 640w, /products/lifestyle/hand-glazed-mug-pair-800.webp 800w",
+          "sizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px"
+        },
+        {
+          "name": "Ridge Glass Set",
+          "price": "$42.00",
+          "imageUrl": "/products/lifestyle/ridge-glass-set.jpg",
+          "srcSet": "/products/lifestyle/ridge-glass-set-320.webp 320w, /products/lifestyle/ridge-glass-set-640.webp 640w, /products/lifestyle/ridge-glass-set-800.webp 800w",
+          "sizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px"
+        },
+        {
+          "name": "Oak Keepsake Box",
+          "price": "$52.00",
+          "imageUrl": "/products/lifestyle/oak-keepsake-box.webp",
+          "srcSet": "/products/lifestyle/oak-keepsake-box-320.webp 320w, /products/lifestyle/oak-keepsake-box-640.webp 640w, /products/lifestyle/oak-keepsake-box-800.webp 800w",
+          "sizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px"
+        },
+        {
+          "name": "Woven Market Basket",
+          "price": "$58.00",
+          "imageUrl": "/products/lifestyle/woven-market-basket.webp",
+          "srcSet": "/products/lifestyle/woven-market-basket-320.webp 320w, /products/lifestyle/woven-market-basket-640.webp 640w, /products/lifestyle/woven-market-basket-800.webp 800w",
+          "sizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px"
+        },
+        {
+          "name": "Maple Desk Tray",
+          "price": "$34.00",
+          "imageUrl": "/products/lifestyle/maple-desk-tray.jpg",
+          "srcSet": "/products/lifestyle/maple-desk-tray-320.webp 320w, /products/lifestyle/maple-desk-tray-640.webp 640w, /products/lifestyle/maple-desk-tray-800.webp 800w",
+          "sizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px"
+        }
+      ],
+      "heroImageUrl": null,
+      "responsiveFirstRowPreloadCandidates": {
+        "mobile": 2,
+        "tablet": 3,
+        "desktop": 6
+      }
+    },
+    {
+      "route": "/popular",
+      "productCount": 5,
+      "allCardsHaveNamePriceAndImageBeforeJavaScript": true,
+      "products": [
+        {
+          "name": "Arc Table Lamp",
+          "price": "$125.00",
+          "imageUrl": "/products/lifestyle/arc-table-lamp.jpg",
+          "srcSet": "/products/lifestyle/arc-table-lamp-320.webp 320w, /products/lifestyle/arc-table-lamp-640.webp 640w, /products/lifestyle/arc-table-lamp-800.webp 800w",
+          "sizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px"
+        },
+        {
+          "name": "Brass Click Pen",
+          "price": "$24.00",
+          "imageUrl": "/products/lifestyle/brass-click-pen.webp",
+          "srcSet": "/products/lifestyle/brass-click-pen-320.webp 320w, /products/lifestyle/brass-click-pen-640.webp 640w, /products/lifestyle/brass-click-pen-800.webp 800w",
+          "sizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px"
+        },
+        {
+          "name": "Olive Stoneware Vase",
+          "price": "$48.00",
+          "imageUrl": "/products/lifestyle/olive-stoneware-vase.jpg",
+          "srcSet": "/products/lifestyle/olive-stoneware-vase-320.webp 320w, /products/lifestyle/olive-stoneware-vase-640.webp 640w, /products/lifestyle/olive-stoneware-vase-800.webp 800w",
+          "sizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px"
+        },
+        {
+          "name": "Everyday Linen Throw",
+          "price": "$86.00",
+          "imageUrl": "/products/lifestyle/everyday-linen-throw.jpg",
+          "srcSet": "/products/lifestyle/everyday-linen-throw-320.webp 320w, /products/lifestyle/everyday-linen-throw-640.webp 640w, /products/lifestyle/everyday-linen-throw-800.webp 800w",
+          "sizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px"
+        },
+        {
+          "name": "Maple Desk Tray",
+          "price": "$34.00",
+          "imageUrl": "/products/lifestyle/maple-desk-tray.jpg",
+          "srcSet": "/products/lifestyle/maple-desk-tray-320.webp 320w, /products/lifestyle/maple-desk-tray-640.webp 640w, /products/lifestyle/maple-desk-tray-800.webp 800w",
+          "sizes": "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px"
+        }
+      ],
+      "heroImageUrl": null,
+      "responsiveFirstRowPreloadCandidates": {
+        "mobile": 2,
+        "tablet": 3,
+        "desktop": 5
+      }
+    }
+  ]
+}
