@@ -263,7 +263,7 @@ async function runOne(route, device, run) {
   let warmup = null;
   const onRequest = event => {
     allRequests.set(event.requestId, { url: event.request.url, method: event.request.method });
-    if (/shopflow-hero-market-(?:\d+|mobile)\.webp/.test(event.request.url)) heroNetwork.set(event.requestId, { requestId: event.requestId, url: event.request.url, method: event.request.method, requestStartedAt: event.timestamp, initiator: event.initiator, finished: false });
+    if (/shopflow-hero-market-(?:\d+|mobile)\.webp/.test(event.request.url)) heroNetwork.set(event.requestId, { requestId: event.requestId, url: event.request.url, method: event.request.method, loaderId: event.loaderId, requestStartedAt: event.timestamp, initiator: event.initiator, finished: false });
     if (new URL(event.request.url).origin === new URL(baseUrl).origin && /\/products\/.+\.(?:webp|jpe?g|png)(?:\?|$)/i.test(event.request.url)) {
       productImageNetwork.set(event.requestId, { url: event.request.url, method: event.request.method, requestStartedAt: event.timestamp });
     }
@@ -359,7 +359,8 @@ async function runOne(route, device, run) {
   }
 
   const pageUrl = `${baseUrl}${route}`;
-  await cdp.call("Page.navigate", { url: pageUrl });
+  const navigation = await cdp.call("Page.navigate", { url: pageUrl });
+  const measuredLoaderId = navigation.loaderId || null;
   const navigationTimeOrigin = await waitFor(cdp, `location.href === ${JSON.stringify(pageUrl)} && performance.timeOrigin`, `navigation to ${route}`);
   const at2500 = await evaluate(cdp, `new Promise(resolve => setTimeout(() => resolve((() => {
     const nav = performance.getEntriesByType('navigation')[0];
@@ -583,7 +584,7 @@ async function runOne(route, device, run) {
     heroNetworkSettled = [...heroNetwork.values()].every(request => request.finished);
   }
   // Snapshot the measured viewport before width checks trigger responsive image changes.
-  const measuredHeroNetwork = [...heroNetwork.values()];
+  const measuredHeroNetwork = [...heroNetwork.values()].filter(request => request.loaderId === measuredLoaderId);
   const completedHeroRequests = measuredHeroNetwork.filter(request => request.finished && !request.failure && request.response?.status >= 200 && request.response.status < 400);
   const heroOneCompletedTransfer = route !== "/" || (
     completedHeroRequests.length === 1 &&
@@ -634,6 +635,7 @@ async function runOne(route, device, run) {
       heroRequestCount: measuredHeroNetwork.length,
       completedHeroRequestCount: completedHeroRequests.length,
       unsettledHeroRequestCount: measuredHeroNetwork.filter(request => !request.finished).length,
+      measuredLoaderId,
       noConsoleErrors: errors.length === 0,
       noFailedRequests: failedRequests.length === 0,
     },
