@@ -24,9 +24,14 @@ export function ProductCollection({ mode = "all" }: { mode?: CollectionMode }) {
       : cachedProducts;
   const displayProducts = hasLiveCatalog ? currentProducts : cachedProducts;
   const popularity = new Map(catalog.popularProducts.map(product => [product.id, product.sales_count ?? 0]));
+  const previewPopularity = new Map(catalogPreviewProducts.map(product => [product.id, product.sales_count ?? 0]));
   const sortedProducts = storefrontProducts(currentProducts.map(product => ({
     ...product,
-    sales_count: (product.id === undefined ? undefined : popularity.get(product.id)) ?? product.sales_count ?? 0,
+    sales_count: product.id === undefined
+      ? product.sales_count
+      : catalog.popularStatus === "ready"
+        ? popularity.get(product.id) ?? product.sales_count ?? 0
+        : previewPopularity.get(product.id) ?? product.sales_count ?? 0,
   })), mode);
   const products = mode === "all" && selectedCategory !== "All"
     ? sortedProducts.filter(product => product.category === selectedCategory)

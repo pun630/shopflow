@@ -4,17 +4,19 @@ import path from "node:path";
 import { setTimeout as pause } from "node:timers/promises";
 
 const baseUrl = (process.env.PRODUCTION_URL || "https://shopflow-silk.vercel.app").replace(/\/+$/, "");
-const apiBase = "https://shopflow-api-15fd.onrender.com/api";
+const apiBase = (process.env.API_BASE_URL || "https://shopflow-api-15fd.onrender.com/api").replace(/\/+$/, "");
 const cacheMode = process.env.CACHE_MODE || "cold";
 const runs = Number(process.env.RUNS || 3);
 const apiDelayMs = Number(process.env.API_DELAY_MS || 0);
 const outputPath = path.resolve(process.env.OUTPUT_PATH || `performance/production-${cacheMode}${apiDelayMs ? `-api-${apiDelayMs}` : ""}.json`);
 const screenshotDir = path.resolve(process.env.SCREENSHOT_DIR || "performance/screenshots");
 const routes = (process.env.ROUTES || "/,/shop,/new,/popular").split(",");
-const devices = [
+const allDevices = [
   { name: "mobile", width: 390, height: 844, scale: 2, mobile: true },
   { name: "desktop", width: 1440, height: 900, scale: 1, mobile: false },
 ];
+const requestedDevices = (process.env.DEVICES || "mobile,desktop").split(",");
+const devices = allDevices.filter(device => requestedDevices.includes(device.name));
 const widths = [320, 390, 565, 566, 768, 980, 981, 1440];
 const chromePath = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const debugPort = 9300 + (process.pid % 1000);
@@ -75,13 +77,29 @@ async function evaluate(cdp, expression, awaitPromise = false) {
 }
 
 const pageScript = `(() => {
-  window.__shopflowProductionPerf = { firstVisibleProductImage: null, lcp: null, cls: 0 };
+  window.__shopflowProductionPerf = { firstVisibleProductImage: null, lcp: null, lcpInfo: null, cls: 0, shifts: [] };
   try {
     new PerformanceObserver(list => {
-      for (const entry of list.getEntries()) window.__shopflowProductionPerf.lcp = entry.renderTime || entry.loadTime || entry.startTime;
+      for (const entry of list.getEntries()) {
+        window.__shopflowProductionPerf.lcp = entry.renderTime || entry.loadTime || entry.startTime;
+        window.__shopflowProductionPerf.lcpInfo = {
+          url: entry.url, size: entry.size,
+          element: entry.element?.outerHTML?.slice(0, 240) || null,
+        };
+      }
     }).observe({ type: 'largest-contentful-paint', buffered: true });
     new PerformanceObserver(list => {
-      for (const entry of list.getEntries()) if (!entry.hadRecentInput) window.__shopflowProductionPerf.cls += entry.value;
+      for (const entry of list.getEntries()) if (!entry.hadRecentInput) {
+        window.__shopflowProductionPerf.cls += entry.value;
+        window.__shopflowProductionPerf.shifts.push({
+          value: entry.value, startTime: entry.startTime,
+          sources: (entry.sources || []).map(source => ({
+            node: source.node?.outerHTML?.slice(0, 180) || null,
+            previousRect: { x: source.previousRect.x, y: source.previousRect.y, width: source.previousRect.width, height: source.previousRect.height },
+            currentRect: { x: source.currentRect.x, y: source.currentRect.y, width: source.currentRect.width, height: source.currentRect.height },
+          })),
+        });
+      }
     }).observe({ type: 'layout-shift', buffered: true });
   } catch {}
   const check = () => {
@@ -220,7 +238,9 @@ async function runOne(route, device, run) {
       visibleImageDetails: visible.map(image => ({ src: image.getAttribute('src'), currentSrc: image.currentSrc, loading: image.loading, complete: image.complete, naturalWidth: image.naturalWidth, fetchPriority: image.fetchPriority })),
       firstVisibleProductImage: window.__shopflowProductionPerf?.firstVisibleProductImage ?? null,
       lcp: window.__shopflowProductionPerf?.lcp ?? null,
+      lcpInfo: window.__shopflowProductionPerf?.lcpInfo ?? null,
       cls: window.__shopflowProductionPerf?.cls ?? 0,
+      layoutShifts: window.__shopflowProductionPerf?.shifts ?? [],
       heroLoaded: Boolean(document.querySelector('.hero-image')?.complete && document.querySelector('.hero-image')?.naturalWidth),
       homeHref: [...document.querySelectorAll('.topbar nav a')].find(link => link.textContent.trim() === 'Home')?.getAttribute('href') ?? null,
       homeCurrent: [...document.querySelectorAll('.topbar nav a')].find(link => link.textContent.trim() === 'Home')?.getAttribute('aria-current') ?? null,
@@ -252,7 +272,10 @@ async function runOne(route, device, run) {
     cards: document.querySelectorAll('.product').length,
     loadedProductImages: [...document.querySelectorAll('.product-image')].filter(image => image.complete && image.naturalWidth > 0).length,
     cls: window.__shopflowProductionPerf?.cls ?? 0,
-    apiUpdateAt: performance.now(),
+    layoutShifts: window.__shopflowProductionPerf?.shifts ?? [],
+    uiStableAtMs: performance.now(),
+    lcp: window.__shopflowProductionPerf?.lcp ?? null,
+    lcpInfo: window.__shopflowProductionPerf?.lcpInfo ?? null,
     localCatalogCached: Boolean(localStorage.getItem('shopflow-public-products-v1') && localStorage.getItem('shopflow-public-popular-v1')),
   }))()`);
   const widthChecks = [];

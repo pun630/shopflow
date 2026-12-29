@@ -31,8 +31,11 @@ for (const route of routes) {
     media: markup.match(/\smedia="([^"]+)"/)?.[1] ?? null,
   }));
   const heroImageUrl = html.match(/<img class="hero-image"[^>]*\ssrc="([^"]+)"/)?.[1] ?? null;
+  const heroWebpPreload = [...html.matchAll(/<link rel="preload" as="image" type="image\/webp"[^>]*>/g)]
+    .some(([markup]) => markup.includes("shopflow-hero-market-") && markup.includes("imageSrcSet"));
   const complete = cards.length === route.expectedProducts && cards.every(card => card.name && card.price && card.imageUrl && card.srcSet);
   if (!complete) throw new Error(`Static HTML is missing product content for ${route.route}.`);
+  if (route.route === "/" && !heroWebpPreload) throw new Error("The responsive WebP hero preload is missing from the home page.");
   if (cards.some(card => card.sizes !== expectedSizes)) throw new Error(`Product image sizes do not match the storefront grid on ${route.route}.`);
   const responsiveAboveFoldPreloadCandidates = {
     mobile: preloadLinks.filter(link => link.media === '(max-width: 565px)').length,
@@ -53,6 +56,7 @@ for (const route of routes) {
     allCardsHaveNamePriceAndImageBeforeJavaScript: complete,
     products: cards,
     heroImageUrl,
+    heroWebpPreload,
     responsiveAboveFoldPreloadCandidates,
   });
 }
