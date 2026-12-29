@@ -80,7 +80,7 @@ export function ProductCollection({ mode = "all" }: { mode?: CollectionMode }) {
       {aboveFoldPreloads.map(image => (
         <link key={image.key} rel="preload" as="image" type="image/webp" href={image.href}
           imageSrcSet={image.imageSrcSet} imageSizes={image.imageSizes} media={image.media}
-          fetchPriority={mode === "home" ? "low" : "high"} />
+          fetchPriority={mode === "home" && image.media === "(max-width: 565px)" ? "low" : "high"} />
       ))}
       <section className={`catalog${mode === "home" ? " catalog-featured" : ""}`} aria-labelledby="catalog-heading">
       <div className="catalog-foliage" aria-hidden="true">
@@ -136,7 +136,7 @@ export function ProductCollection({ mode = "all" }: { mode?: CollectionMode }) {
                       <source type="image/webp" srcSet={image.srcSet} sizes={image.sizes} />
                       <img className="product-image" src={image.src} alt={product.name} width={800} height={800}
                         loading={index < eagerImageCount ? "eager" : "lazy"} decoding="async"
-                        fetchPriority={index < 6 ? mode === "home" ? "low" : "high" : "auto"} />
+                        fetchPriority={index < 6 ? mode === "home" && viewportBand === "mobile" ? "low" : "high" : "auto"} />
                     </picture>
                   ) : (
                     <div className="product-placeholder"><OliveSprig className="product-placeholder-sprig" /></div>
