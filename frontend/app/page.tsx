@@ -7,15 +7,6 @@ export default function Home() {
   return (
     <>
       <link rel="preload" as="image" type="image/webp" href="/shopflow-hero-paper.webp" fetchPriority="high" />
-      <link rel="preload" as="image" type="image/webp" href="/shopflow-hero-market-mobile.webp"
-        media="(max-width: 450px) and (min-resolution: 1.5dppx) and (max-resolution: 2.5dppx)" fetchPriority="high" />
-      <link rel="preload" as="image" type="image/webp" href="/shopflow-hero-market-780.webp"
-        media="(min-width: 1200px) and (max-width: 1560px) and (max-resolution: 1.5dppx)" fetchPriority="high" />
-      <link rel="preload" as="image" type="image/webp" href="/shopflow-hero-market-640.webp"
-        media="(max-width: 450px) and (max-resolution: 1.5dppx)" fetchPriority="high" />
-      <link rel="preload" as="image" type="image/webp" href="/shopflow-hero-market-780.webp"
-        imageSrcSet="/shopflow-hero-market-640.webp 640w, /shopflow-hero-market-780.webp 780w, /shopflow-hero-market-1024.webp 1024w, /shopflow-hero-market-1672.webp 1672w"
-        imageSizes="(max-width: 720px) 100vw, 54vw" media="(min-width: 451px)" fetchPriority="high" />
       <section className="hero" aria-labelledby="hero-heading">
         <div className="hero-art">
           <picture>
@@ -23,11 +14,15 @@ export default function Home() {
               media="(max-width: 450px) and (min-resolution: 1.5dppx) and (max-resolution: 2.5dppx)"
               srcSet="/shopflow-hero-market-mobile.webp 640w" sizes="100vw" />
             <source type="image/webp"
+              media="(max-width: 450px) and (max-resolution: 1.5dppx)"
+              srcSet="/shopflow-hero-market-640.webp 640w" sizes="100vw" />
+            <source type="image/webp"
+              media="(min-width: 451px)"
               srcSet="/shopflow-hero-market-640.webp 640w, /shopflow-hero-market-780.webp 780w, /shopflow-hero-market-1024.webp 1024w, /shopflow-hero-market-1672.webp 1672w"
               sizes="(max-width: 720px) 100vw, 54vw" />
             <img className="hero-image" src="/shopflow-hero-market.jpg" width={1672} height={941}
               alt="A plush woodland shopkeeper holding up a ceramic mug in a sunlit shop"
-              loading="eager" fetchPriority="high" decoding="async" />
+              decoding="async" />
           </picture>
         </div>
         <HeroMotion />

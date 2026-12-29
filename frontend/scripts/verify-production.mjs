@@ -263,7 +263,7 @@ async function runOne(route, device, run) {
   let warmup = null;
   const onRequest = event => {
     allRequests.set(event.requestId, { url: event.request.url, method: event.request.method });
-    if (/shopflow-hero-market-(?:\d+|mobile)\.webp/.test(event.request.url)) heroNetwork.set(event.requestId, { url: event.request.url, method: event.request.method, requestStartedAt: event.timestamp });
+    if (/shopflow-hero-market-(?:\d+|mobile)\.webp/.test(event.request.url)) heroNetwork.set(event.requestId, { requestId: event.requestId, url: event.request.url, method: event.request.method, requestStartedAt: event.timestamp, initiator: event.initiator, finished: false });
     if (new URL(event.request.url).origin === new URL(baseUrl).origin && /\/products\/.+\.(?:webp|jpe?g|png)(?:\?|$)/i.test(event.request.url)) {
       productImageNetwork.set(event.requestId, { url: event.request.url, method: event.request.method, requestStartedAt: event.timestamp });
     }
@@ -271,11 +271,18 @@ async function runOne(route, device, run) {
   };
   const onFinished = event => {
     if (apiRequests.has(event.requestId)) completedApi.add(event.requestId);
-    if (heroNetwork.has(event.requestId)) heroNetwork.get(event.requestId).encodedDataLength = event.encodedDataLength;
+    if (heroNetwork.has(event.requestId)) {
+      heroNetwork.get(event.requestId).encodedDataLength = event.encodedDataLength;
+      heroNetwork.get(event.requestId).finished = true;
+    }
     if (productImageNetwork.has(event.requestId)) productImageNetwork.get(event.requestId).encodedDataLength = event.encodedDataLength;
   };
   const onFailed = event => {
     if (apiRequests.has(event.requestId)) completedApi.add(event.requestId);
+    if (heroNetwork.has(event.requestId)) {
+      heroNetwork.get(event.requestId).failure = { error: event.errorText, canceled: event.canceled, blockedReason: event.blockedReason };
+      heroNetwork.get(event.requestId).finished = true;
+    }
     const failure = { url: allRequests.get(event.requestId)?.url || apiRequests.get(event.requestId) || event.requestId, error: event.errorText, type: event.type };
     if (event.errorText === "net::ERR_ABORTED") abortedRequests.push(failure);
     else failedRequests.push(failure);
@@ -329,6 +336,19 @@ async function runOne(route, device, run) {
     productImageNetwork.clear();
   }
   await configureDevice(device, true);
+  // Changing the viewport can request a different responsive image on the previous document.
+  // Clear those events so every capture measures only the navigation started below.
+  allRequests.clear();
+  apiRequests.clear();
+  apiResponseStatuses.length = 0;
+  completedApi.clear();
+  cachedResponses.length = 0;
+  cacheServedRequestIds.clear();
+  heroNetwork.clear();
+  productImageNetwork.clear();
+  failedRequests.length = 0;
+  abortedRequests.length = 0;
+  errors.length = 0;
   if (apiDelayMs > 0) {
     removeListeners.push(cdp.on("Fetch.requestPaused", event => {
       const continuation = pause(apiDelayMs).then(() => cdp.call("Fetch.continueRequest", { requestId: event.requestId })).catch(() => {});
@@ -465,16 +485,34 @@ async function runOne(route, device, run) {
   let latestApis = [];
   let latestApiProducts = null;
   let latestApiPopular = null;
-  try {
-    const responses = await Promise.all([fetch(`${apiBase}/products/`), fetch(`${apiBase}/products/popular/`)]);
-    latestApis = await Promise.all(responses.map(async response => ({
-      url: response.url,
-      status: response.status,
-      products: response.ok ? await response.json() : null,
-    })));
-    latestApiProducts = latestApis[0].products;
-    latestApiPopular = latestApis[1].products;
-  } catch {}
+  async function fetchLatestCatalog(url) {
+    let result = { url, status: 0, products: null, attempts: 0, error: null };
+    for (let attempt = 1; attempt <= 3; attempt += 1) {
+      result.attempts = attempt;
+      try {
+        const response = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(12000) });
+        result = {
+          url: response.url || url,
+          status: response.status,
+          products: response.ok ? await response.json() : null,
+          attempts: attempt,
+          error: null,
+        };
+        if (response.ok && Array.isArray(result.products)) return result;
+        result.error = response.ok ? "Response was not a product array." : `HTTP ${response.status}`;
+      } catch (error) {
+        result.error = error instanceof Error ? error.message : String(error);
+      }
+      if (attempt < 3) await pause(500 * attempt);
+    }
+    return result;
+  }
+  latestApis = await Promise.all([
+    fetchLatestCatalog(`${apiBase}/products/`),
+    fetchLatestCatalog(`${apiBase}/products/popular/`),
+  ]);
+  latestApiProducts = latestApis[0]?.products ?? null;
+  latestApiPopular = latestApis[1]?.products ?? null;
   const afterApi = await evaluate(cdp, `(() => ({
     cards: document.querySelectorAll('.product').length,
     uiProductNames: [...document.querySelectorAll('.product h3')].map(node => node.textContent.trim()),
@@ -522,7 +560,7 @@ async function runOne(route, device, run) {
     stableSnapshot: stableUI,
     stableSamples,
     stableElapsedMs,
-    latestApis: latestApis.map(({ url, status, products }) => ({ url, status, productCount: Array.isArray(products) ? products.length : null })),
+    latestApis: latestApis.map(({ url, status, products, attempts, error }) => ({ url, status, productCount: Array.isArray(products) ? products.length : null, attempts, error })),
     latestActiveApiProductCount: latestApiProducts?.filter(product => product.active).length ?? null,
     expectedRows,
     cacheMatchesLatestApi,
@@ -537,6 +575,20 @@ async function runOne(route, device, run) {
     const image = await cdp.call("Page.captureScreenshot", { format: "png", fromSurface: true });
     await writeFile(heroReadyScreenshot, Buffer.from(image.data, "base64"));
   }
+
+  let heroNetworkSettled = true;
+  if (route === "/") {
+    const heroDeadline = Date.now() + 10000;
+    while (Date.now() < heroDeadline && [...heroNetwork.values()].some(request => !request.finished)) await pause(50);
+    heroNetworkSettled = [...heroNetwork.values()].every(request => request.finished);
+  }
+  // Snapshot the measured viewport before width checks trigger responsive image changes.
+  const measuredHeroNetwork = [...heroNetwork.values()];
+  const completedHeroRequests = measuredHeroNetwork.filter(request => request.finished && !request.failure && request.response?.status >= 200 && request.response.status < 400);
+  const heroOneCompletedTransfer = route !== "/" || (
+    completedHeroRequests.length === 1 &&
+    completedHeroRequests[0].url === at2500.hero?.currentSrc
+  );
   const widthChecks = [];
   if (route === "/" && run === 1) {
     for (const width of widths) {
@@ -566,7 +618,7 @@ async function runOne(route, device, run) {
     navigationStartedAt: new Date(navigationTimeOrigin).toISOString(),
     elapsedTo2500CaptureMs: at2500.captureElapsedMs,
     at2500, api: { requests: apiRequests.size, completed: completedApi.size, successfulResponses: apiResponseStatuses.filter(response => response.status >= 200 && response.status < 300).length, responseStatuses: apiResponseStatuses, responsesWithCacheEvidence: cachedResponses },
-    heroNetwork: [...heroNetwork.values()], heroReadyScreenshot,
+    heroNetwork: measuredHeroNetwork, heroReadyScreenshot,
     warmup, afterApi, widthChecks, failedRequests, abortedRequests, consoleErrors: errors, screenshot,
     productImageNetwork: [...productImageNetwork.values()],
     validation: {
@@ -577,6 +629,11 @@ async function runOne(route, device, run) {
       latestDataMatchesUi,
       visibleImagesAt2500: at2500.loadedVisibleProductImages === at2500.visibleProductImages && at2500.visibleProductImages > 0,
       heroAt2500: route === "/" ? at2500.heroLoaded : null,
+      heroOneCompletedTransfer,
+      heroNetworkSettled,
+      heroRequestCount: measuredHeroNetwork.length,
+      completedHeroRequestCount: completedHeroRequests.length,
+      unsettledHeroRequestCount: measuredHeroNetwork.filter(request => !request.finished).length,
       noConsoleErrors: errors.length === 0,
       noFailedRequests: failedRequests.length === 0,
     },
@@ -591,7 +648,7 @@ try {
   await cdp.call("Network.setCacheDisabled", { cacheDisabled: false });
   for (const route of routes) for (const device of devices) for (let run = 1; run <= runs; run++) {
     const result = await runOne(route, device, run);
-    console.log(JSON.stringify({ route, device: device.name, run, lcp: result.at2500.lcp, firstImage: result.at2500.firstVisibleProductImage, visible: `${result.at2500.loadedVisibleProductImages}/${result.at2500.visibleProductImages}`, api: `${result.api.completed}/${result.api.requests}`, errors: result.consoleErrors.length }));
+    console.log(JSON.stringify({ route, device: device.name, run, lcp: result.at2500.lcp, firstImage: result.at2500.firstVisibleProductImage, visible: `${result.at2500.loadedVisibleProductImages}/${result.at2500.visibleProductImages}`, heroRequests: result.heroNetwork.length, heroCompleted: result.validation.completedHeroRequestCount, api: `${result.api.completed}/${result.api.requests}`, errors: result.consoleErrors.length }));
   }
   const report = {
     createdAt: new Date().toISOString(), baseUrl, apiBase, cacheMode,
@@ -606,6 +663,7 @@ try {
   const invalid = results.filter(result => !result.validation.uiStable || !result.validation.twoCatalogApisSucceeded ||
     !result.validation.cacheMatchesLatestApi || !result.validation.uiMatchesLatestApi || !result.validation.latestDataMatchesUi ||
     !result.validation.visibleImagesAt2500 || result.validation.heroAt2500 === false || !result.validation.noConsoleErrors || !result.validation.noFailedRequests ||
+    !result.validation.heroOneCompletedTransfer ||
     (result.cacheMode === "warm" && (!result.warmup?.cachedCatalog || result.warmup?.loadedImages !== result.warmup?.imageCount)));
   if (invalid.length) throw new Error(`${invalid.length}/${results.length} production checks failed acceptance; inspect ${outputPath}.`);
 } finally {
