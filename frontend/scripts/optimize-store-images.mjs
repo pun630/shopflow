@@ -19,10 +19,10 @@ for (const file of productFiles) {
 }
 
 const heroSource = path.join(publicDir, "shopflow-hero-market.jpg");
-for (const width of [640, 1024, 1672]) {
+for (const width of [640, 780, 1024, 1672]) {
   await sharp(heroSource)
     .resize({ width, withoutEnlargement: true })
-    .webp({ quality: 84, effort: 5 })
+    .webp({ quality: width === 780 ? 76 : 84, effort: 5 })
     .toFile(path.join(publicDir, `shopflow-hero-market-${width}.webp`));
 }
 

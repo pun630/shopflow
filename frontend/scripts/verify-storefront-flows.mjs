@@ -5,6 +5,7 @@ import path from 'node:path';
 import { setTimeout as pause } from 'node:timers/promises';
 
 const root = process.cwd();
+const baseUrl = (process.env.FLOW_BASE_URL || "http://127.0.0.1:3000").replace(/\/+$/, "");
 const catalog = JSON.parse(await readFile(path.join(root, 'lib/catalog-preview.json'), 'utf8'));
 const chrome = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', [
   '--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check',
@@ -15,6 +16,7 @@ const requests = [];
 const results = [];
 let config = {};
 const reportPath = process.env.FLOW_REPORT || path.resolve('performance/storefront-flows.json');
+const apiPort = Number(process.env.FLOW_API_PORT || 8000);
 
 function reply(res, status, value, entry) {
   entry.status = status;
@@ -34,6 +36,7 @@ const api = createServer((req, res) => {
     if (req.method === 'OPTIONS') { res.writeHead(204); res.end(); entry.completedAt = Date.now(); return; }
     let body = {};
     try { body = entry.body ? JSON.parse(entry.body) : {}; } catch {}
+    if (req.url?.startsWith('/api/auth/')) entry.body = '[redacted]';
     const isStaff = entry.authorization === 'Token flow-test-token' && config.staff;
     const isMain = req.url === '/api/products/';
     const isPopular = req.url === '/api/products/popular/';
@@ -41,8 +44,25 @@ const api = createServer((req, res) => {
     if (req.method === 'PATCH') delayMs = config.mutationDelayMs ?? 10;
     if (req.method === 'POST') delayMs = config.orderDelayMs ?? 10;
     setTimeout(() => {
-      if (req.url === '/api/auth/me/') {
-        reply(res, 200, { id: 7, username: 'flow-test', email: 'flow@example.test', is_staff: Boolean(config.staff) }, entry);
+      if (req.url === '/api/auth/register/' && req.method === 'POST') {
+        if (config.accounts.some(account => account.username === body.username)) reply(res, 400, { username: ['A user with that username already exists.'] }, entry);
+        else {
+          const account = { id: 8, username: body.username, email: body.email, password: body.password, is_staff: false };
+          config.accounts.push(account);
+          reply(res, 201, { id: account.id, username: account.username, email: account.email }, entry);
+        }
+      } else if (req.url === '/api/auth/login/' && req.method === 'POST') {
+        const account = config.accounts.find(item => item.username === body.username && item.password === body.password);
+        if (!account) reply(res, 400, { non_field_errors: ['Invalid credentials.'] }, entry);
+        else {
+          config.authenticatedAccount = account;
+          reply(res, 200, { token: 'flow-auth-token' }, entry);
+        }
+      } else if (req.url === '/api/auth/me/') {
+        const account = entry.authorization === 'Token flow-auth-token' ? config.authenticatedAccount : null;
+        reply(res, 200, account
+          ? { id: account.id, username: account.username, email: account.email, is_staff: account.is_staff }
+          : { id: 7, username: 'flow-test', email: 'flow@example.test', is_staff: Boolean(config.staff) }, entry);
       } else if (req.method === 'GET' && isMain) {
         if (config.mainFail) reply(res, 503, { detail: 'Unavailable' }, entry);
         else reply(res, 200, config.empty ? [] : isStaff ? config.staffProducts : config.products, entry);
@@ -72,7 +92,7 @@ const api = createServer((req, res) => {
   });
 });
 
-await new Promise(resolve => api.listen(8000, resolve));
+await new Promise(resolve => api.listen(apiPort, resolve));
 const debugBase = 'http://127.0.0.1:9224';
 for (let attempt = 0; attempt < 60; attempt++) {
   try { await (await fetch(debugBase + '/json/version')).json(); break; }
@@ -125,13 +145,19 @@ async function openPage(route, { token = false, cachedProducts, cachedPopular } 
     '}',
   ].join('\n');
   await cdp.call('Page.addScriptToEvaluateOnNewDocument', { source: seed });
-  await cdp.call('Page.navigate', { url: 'http://127.0.0.1:3000' + route });
+  await cdp.call('Page.navigate', { url: baseUrl + route });
   await waitFor(cdp, "document.readyState === 'complete' && Boolean(document.querySelector('.topbar nav'))", 12000);
   return { cdp, target };
 }
 
 async function evaluate(cdp, expression) {
-  return (await cdp.call('Runtime.evaluate', { expression, returnByValue: true })).result.value;
+  try {
+    const response = await cdp.call('Runtime.evaluate', { expression, returnByValue: true });
+    if (response.exceptionDetails) throw new Error(response.exceptionDetails.text || 'Browser expression threw an exception.');
+    return response.result.value;
+  } catch (error) {
+    throw new Error(`Browser evaluation failed for ${expression.slice(0, 120)}: ${error instanceof Error ? error.message : String(error)}`);
+  }
 }
 
 async function waitFor(cdp, expression, timeoutMs = 5000) {
@@ -158,6 +184,16 @@ async function closePage(page) {
   await fetch(debugBase + '/json/close/' + page.target.id);
 }
 
+async function fillInput(cdp, selector, value) {
+  await cdp.call('Runtime.evaluate', { returnByValue: true, expression: `(() => {
+    const node = document.querySelector(${JSON.stringify(selector)});
+    const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
+    setter.call(node, ${JSON.stringify(value)});
+    node.dispatchEvent(new Event('input', { bubbles: true }));
+    node.dispatchEvent(new Event('change', { bubbles: true }));
+  })()` });
+}
+
 function resetConfig(options = {}) {
   config = {
     mainDelayMs: 100,
@@ -175,11 +211,59 @@ function resetConfig(options = {}) {
     empty: false,
     racePriceOnce: false,
     orders: [],
+    accounts: [],
+    authenticatedAccount: null,
     ...options,
   };
 }
 
 async function runTests() {
+  resetConfig();
+  const accountRequestStart = requests.length;
+  let accountPage = await openPage('/sign-in');
+  await evaluate(accountPage.cdp, "[...document.querySelectorAll('.auth-head button')].find(button => button.textContent.trim() === 'Sign up')?.click()");
+  await waitFor(accountPage.cdp, "Boolean(document.querySelector('.authform input[type=email]'))", 3000);
+  await fillInput(accountPage.cdp, '.authform input[type=email]', 'local-shopper@example.test');
+  await fillInput(accountPage.cdp, '.authform input[type=password]', 'local-test-pass-1');
+  await evaluate(accountPage.cdp, "document.querySelector('.authform .button-dark')?.click()");
+  await waitFor(accountPage.cdp, "document.querySelector('.auth-profile b')?.textContent === 'local-shopper@example.test'", 7000);
+  const accountAfterSignup = await evaluate(accountPage.cdp, "(() => ({ username: document.querySelector('.auth-profile b')?.textContent, tokenStored: Boolean(localStorage.getItem('shopflow-token')), links: [...document.querySelectorAll('.account-links a')].map(link => link.getAttribute('href')) }))()");
+  assert(accountAfterSignup.username === 'local-shopper@example.test' && accountAfterSignup.tokenStored, 'Signup did not establish the local mock session.');
+  const accountRequests = requests.slice(accountRequestStart).filter(item => ['/api/auth/register/', '/api/auth/login/', '/api/auth/me/'].includes(item.path));
+  assert(accountRequests.some(item => item.path === '/api/auth/register/' && item.method === 'POST' && item.status === 201 && item.body === '[redacted]'), 'Signup did not POST through the form or its request body was not redacted.');
+  assert(accountRequests.some(item => item.path === '/api/auth/login/' && item.method === 'POST' && item.status === 200 && item.body === '[redacted]'), 'Signup did not establish a session through login.');
+  assert(accountRequests.some(item => item.path === '/api/auth/me/' && item.authorization === 'Token flow-auth-token' && item.status === 200), 'Signup did not verify the authenticated profile.');
+
+  const accountHomeRoutes = [];
+  for (const device of [{ name: 'mobile', width: 390, height: 844, scale: 2, mobile: true }, { name: 'desktop', width: 1440, height: 900, scale: 1, mobile: false }]) {
+    await accountPage.cdp.call('Emulation.setDeviceMetricsOverride', { width: device.width, height: device.height, deviceScaleFactor: device.scale, mobile: device.mobile });
+    for (const route of ['/help', '/orders', '/cart', '/sign-in']) {
+      await accountPage.cdp.call('Page.navigate', { url: baseUrl + route });
+      await waitFor(accountPage.cdp, "Boolean(document.querySelector('.topbar nav a[href=\"/\"]'))", 5000);
+      const opened = await evaluate(accountPage.cdp, 'location.pathname');
+      const homeVisible = await evaluate(accountPage.cdp, "(() => { const link = document.querySelector('.topbar nav a[href=\"/\"]'); const rect = link?.getBoundingClientRect(); return Boolean(link && getComputedStyle(link).display !== 'none' && rect.left >= 0 && rect.right <= innerWidth); })()");
+      assert(homeVisible, `Home was hidden or clipped on ${device.name} from ${route}.`);
+      await evaluate(accountPage.cdp, "document.querySelector('.topbar nav a[href=\"/\"]')?.click()");
+      await waitFor(accountPage.cdp, "location.pathname === '/'", 5000);
+      accountHomeRoutes.push({ device: device.name, requested: route, opened, homeVisible, homeReturned: true });
+    }
+  }
+  await accountPage.cdp.call('Page.navigate', { url: baseUrl + '/sign-in' });
+  await waitFor(accountPage.cdp, "document.querySelector('.auth-profile b')?.textContent === 'local-shopper@example.test'", 5000);
+  await evaluate(accountPage.cdp, "[...document.querySelectorAll('.auth-profile button')].find(button => button.textContent.trim() === 'Sign out')?.click()");
+  await waitFor(accountPage.cdp, "localStorage.getItem('shopflow-token') === null && Boolean(document.querySelector('.authform'))", 3000);
+  await evaluate(accountPage.cdp, "[...document.querySelectorAll('.auth-head button')].find(button => button.textContent.trim() === 'Sign in')?.click()");
+  await fillInput(accountPage.cdp, '.authform input', 'local-shopper@example.test');
+  await fillInput(accountPage.cdp, '.authform input[type=password]', 'local-test-pass-1');
+  await evaluate(accountPage.cdp, "document.querySelector('.authform .button-dark')?.click()");
+  await waitFor(accountPage.cdp, "document.querySelector('.auth-profile b')?.textContent === 'local-shopper@example.test'", 5000);
+  await accountPage.cdp.call('Page.navigate', { url: baseUrl + '/sign-in' });
+  await waitFor(accountPage.cdp, "document.querySelector('.auth-profile b')?.textContent === 'local-shopper@example.test'", 5000);
+  const accountRefresh = await evaluate(accountPage.cdp, "(() => ({ profile: document.querySelector('.auth-profile b')?.textContent, tokenStored: localStorage.getItem('shopflow-token') !== null }))()");
+  assert(accountRefresh.profile === 'local-shopper@example.test' && accountRefresh.tokenStored, 'The local mock session did not survive a refresh.');
+  results.push({ test: 'signup, sign out, sign in again, refresh, and Home navigation from Help/Orders/Cart/Sign in', accountAfterSignup, accountRefresh, accountHomeRoutes, authRequests: accountRequests.map(item => ({ path: item.path, method: item.method, status: item.status, hasAuthorization: Boolean(item.authorization), body: item.body })) });
+  await closePage(accountPage);
+
   resetConfig({ mainDelayMs: 15000, popularDelayMs: 15000, authDelayMs: 15000 });
   const slowRequestStartIndex = requests.length;
   let page = await openPage('/shop', { token: true });
@@ -190,6 +274,7 @@ async function runTests() {
   const initialSlowGets = requests.slice(slowRequestStartIndex).filter(item => item.method === 'GET');
   assert(['/api/auth/me/', '/api/products/', '/api/products/popular/'].every(path => initialSlowGets.some(item => item.path === path)), 'The 15 second delay case did not issue auth, products, and popular API GET requests before sampling.');
   assert(!initialSlowGets.some(item => item.completedAt), 'A delayed GET completed before its configured 15 second response time.');
+  await page.cdp.call('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
   await evaluate(page.cdp, "(() => { const button = [...document.querySelectorAll('.category-filter')].find(node => node.textContent.trim().startsWith('Lighting')); window.__shopflowFilterStart = performance.now(); button?.click(); return Boolean(button); })()");
   await waitFor(page.cdp, "[...document.querySelectorAll('.category-filter')].find(node => node.textContent.trim().startsWith('Lighting'))?.getAttribute('aria-pressed') === 'true'", 1500);
   const filterInteractionMs = await evaluate(page.cdp, "performance.now() - window.__shopflowFilterStart");
@@ -199,10 +284,10 @@ async function runTests() {
   await waitFor(page.cdp, "document.querySelector('.product .add-button') && !document.querySelector('.product .add-button').disabled", 22000);
   const slowAfter = await evaluate(page.cdp, "(() => ({ cards: document.querySelectorAll('.product').length, selected: [...document.querySelectorAll('.category-filter')].find(node => node.textContent.trim().startsWith('Lighting'))?.getAttribute('aria-pressed'), categories: [...document.querySelectorAll('.product-category')].map(node => node.textContent.trim()), names: [...document.querySelectorAll('.product h3')].map(node => node.textContent.trim()), apiUrl: document.querySelector('.product-image')?.currentSrc ?? null }))()");
   assert(slowAfter.cards > 0 && slowAfter.categories.every(category => category === 'Lighting'), 'The category filter was not preserved after live product data arrived.');
-  const slowTimeline = requests.slice(slowRequestStartIndex).filter(item => item.method === 'GET' && ['/api/auth/me/', '/api/products/', '/api/products/popular/'].includes(item.path)).map(item => ({ path: item.path, method: item.method, authorization: item.authorization, delayMs: 15000, elapsedMs: item.completedAt ? item.completedAt - item.receivedAt : null }));
-  assert(slowTimeline.some(item => item.path === '/api/auth/me/' && item.authorization === 'Token flow-test-token'), 'The delayed authenticated /auth/me request was missing.');
-  assert(slowTimeline.some(item => item.path === '/api/products/' && item.authorization === null), 'The public products request inherited the session token.');
-  assert(slowTimeline.some(item => item.path === '/api/products/popular/' && item.authorization === null), 'The public popular request inherited the session token.');
+  const slowTimeline = requests.slice(slowRequestStartIndex).filter(item => item.method === 'GET' && ['/api/auth/me/', '/api/products/', '/api/products/popular/'].includes(item.path)).map(item => ({ path: item.path, method: item.method, hasAuthorization: Boolean(item.authorization), delayMs: 15000, elapsedMs: item.completedAt ? item.completedAt - item.receivedAt : null }));
+  assert(slowTimeline.some(item => item.path === '/api/auth/me/' && item.hasAuthorization), 'The delayed authenticated /auth/me request was missing.');
+  assert(slowTimeline.some(item => item.path === '/api/products/' && !item.hasAuthorization), 'The public products request inherited the session token.');
+  assert(slowTimeline.some(item => item.path === '/api/products/popular/' && !item.hasAuthorization), 'The public popular request inherited the session token.');
   assert(slowTimeline.every(item => item.elapsedMs !== null && item.elapsedMs >= 15000), 'An API in the 15 second delay case returned early or was still pending when sampled.');
   await evaluate(page.cdp, "document.querySelector('.product .add-button')?.click()");
   await waitFor(page.cdp, "document.querySelector('.cart-link')?.getAttribute('aria-label') === 'Cart, 1 item'", 3000);
@@ -239,7 +324,7 @@ async function runTests() {
   config.mainDelayMs = 10;
   config.popularDelayMs = 10;
   config.authDelayMs = 10;
-  await page.cdp.call('Page.navigate', { url: 'http://127.0.0.1:3000/cart' });
+  await page.cdp.call('Page.navigate', { url: baseUrl + '/cart' });
   await pause(6000);
   const cartAfterReload = await evaluate(page.cdp, "(() => ({ count: document.querySelector('.cart-link')?.getAttribute('aria-label'), product: document.querySelector('.cart-product strong')?.textContent ?? null, price: document.querySelector('.cart-product .muted')?.textContent ?? null, body: document.body.innerText.slice(0, 260), cart: localStorage.getItem('shopflow-cart') }))()");
   assert(cartStorageBeforeReload.cart?.includes('1') && cartAfterReload.count === 'Cart, 1 item' && cartAfterReload.product === selectedProductName, 'Cart refresh state was not retained: ' + JSON.stringify({ cartStorageBeforeReload, cartAfterReload }));
@@ -270,12 +355,12 @@ async function runTests() {
   config.mainDelayMs = 15000;
   config.popularDelayMs = 15000;
   const returnStartIndex = requests.length;
-  await page.cdp.call('Page.navigate', { url: 'http://127.0.0.1:3000/shop' });
+  await page.cdp.call('Page.navigate', { url: baseUrl + '/shop' });
   await pause(5000);
   const warmReturn = await evaluate(page.cdp, "(() => { const card = [...document.querySelectorAll('.product')].find(node => node.querySelector('h3')?.textContent.trim() === " + JSON.stringify(selectedProductName) + "); return { cards: document.querySelectorAll('.product').length, price: card?.querySelector('.product-purchase-row strong')?.textContent, addDisabled: card?.querySelector('.add-button')?.disabled ?? null, cart: document.querySelector('.cart-link')?.getAttribute('aria-label') }; })()");
   assert(cachedPriceBeforeReturn === '88.88' && warmReturn.cards === 20 && warmReturn.price === '$88.88' && warmReturn.addDisabled, 'A warm return did not show the latest cached product while waiting for fresh API data.');
   assert(!requests.slice(returnStartIndex).some(item => item.method === 'GET' && ['/api/products/', '/api/products/popular/'].includes(item.path) && item.completedAt), 'A warm return received its delayed catalog response before the five second sample.');
-  results.push({ test: '15 second API and auth delay, live add, filter retention, Home navigation, cart persistence, price review and price race, confirmed order quote', beforeResponse: slowBefore, filterAfterResponse: slowAfter, apiTimeline: slowTimeline, interactionMs: { lightingFilter: filterInteractionMs, homeFromShop: homeNavigationMs, aboutFromHome: aboutNavigationMs, homeFromCart: homeFromCartMs }, cartPreserved: preservedCart, navHome, navFromCart, cartHome, viewportWidths, changedPrice, priceChangedDuringPost, orderQuote: config.orders[0].items[0].expected_unit_price, duplicateClickSuppressed: finalOrderPostCount === 1, successfulOrderRequests: finalOrderPostCount, elapsedMs: Date.now() - slowRequestStart });
+  results.push({ test: '15 second API and auth delay, mobile filter retention, Home navigation, cart persistence, price review and price race, confirmed order quote', interactionViewport: { name: 'mobile', width: 390, height: 844, scale: 2 }, beforeResponse: slowBefore, filterAfterResponse: slowAfter, apiTimeline: slowTimeline, interactionMs: { lightingFilter: filterInteractionMs, homeFromShop: homeNavigationMs, aboutFromHome: aboutNavigationMs, homeFromCart: homeFromCartMs }, cartPreserved: preservedCart, navHome, navFromCart, cartHome, viewportWidths, changedPrice, priceChangedDuringPost, orderQuote: config.orders[0].items[0].expected_unit_price, duplicateClickSuppressed: finalOrderPostCount === 1, successfulOrderRequests: finalOrderPostCount, elapsedMs: Date.now() - slowRequestStart });
   results.push({ test: 'return visit with cached current catalog while API refresh is delayed', cachedPriceBeforeReturn, view: warmReturn, pendingApiGets: requests.slice(returnStartIndex).filter(item => item.method === 'GET').map(item => ({ path: item.path, completed: item.completedAt !== null })) });
   await closePage(page);
 
@@ -285,10 +370,10 @@ async function runTests() {
   await pause(5000);
   const popularSlow = await evaluate(page.cdp, "(() => ({ cards: document.querySelectorAll('.product').length, enabled: [...document.querySelectorAll('.product .add-button')].filter(button => !button.disabled).length, firstPrice: document.querySelector('.product .product-purchase-row strong')?.textContent }))()");
   assert(popularSlow.cards === 5 && popularSlow.enabled > 0, 'A slow popular endpoint blocked the fresh main product catalog.');
-  const popularTimeline = requests.slice(popularRequestStartIndex).filter(item => item.method === 'GET').map(item => ({ path: item.path, authorization: item.authorization, completed: item.completedAt !== null }));
-  assert(popularTimeline.some(item => item.path === '/api/products/' && item.completed && item.authorization === null), 'The main public catalog did not complete independently of popular data.');
-  assert(popularTimeline.some(item => item.path === '/api/products/popular/' && !item.completed && item.authorization === null), 'The popular request did not remain independently delayed.');
-  assert(popularTimeline.some(item => item.path === '/api/auth/me/' && !item.completed && item.authorization === 'Token flow-test-token'), 'The auth request did not remain independent of the product catalog.');
+  const popularTimeline = requests.slice(popularRequestStartIndex).filter(item => item.method === 'GET').map(item => ({ path: item.path, hasAuthorization: Boolean(item.authorization), completed: item.completedAt !== null }));
+  assert(popularTimeline.some(item => item.path === '/api/products/' && item.completed && !item.hasAuthorization), 'The main public catalog did not complete independently of popular data.');
+  assert(popularTimeline.some(item => item.path === '/api/products/popular/' && !item.completed && !item.hasAuthorization), 'The popular request did not remain independently delayed.');
+  assert(popularTimeline.some(item => item.path === '/api/auth/me/' && !item.completed && item.hasAuthorization), 'The auth request did not remain independent of the product catalog.');
   results.push({ test: 'popular API delayed 15 seconds while main products and auth request independently', view: popularSlow, requestTimeline: popularTimeline });
   await closePage(page);
 
@@ -341,18 +426,32 @@ async function runTests() {
   page = await openPage('/manage', { token: true });
   await waitFor(page.cdp, "[...document.querySelectorAll('select[name=product] option')].some(option => option.textContent.includes('Staff-only inactive sample'))", 7000);
   const staffInitial = await evaluate(page.cdp, "(() => ({ inactiveVisible: [...document.querySelectorAll('select[name=product] option')].some(option => option.textContent.includes('Staff-only inactive sample')), publicCacheHasInactive: JSON.parse(localStorage.getItem('shopflow-public-products-v1') || '{\"products\":[]}').products.some(product => product.id === 9001) }))()");
+  const staffHomeNav = [];
+  for (const device of [{ name: 'mobile', width: 390, height: 844, scale: 2, mobile: true }, { name: 'desktop', width: 1440, height: 900, scale: 1, mobile: false }]) {
+    await page.cdp.call('Emulation.setDeviceMetricsOverride', { width: device.width, height: device.height, deviceScaleFactor: device.scale, mobile: device.mobile });
+    await page.cdp.call('Page.navigate', { url: baseUrl + '/manage' });
+    await waitFor(page.cdp, "[...document.querySelectorAll('select[name=product] option')].some(option => option.textContent.includes('Staff-only inactive sample'))", 7000);
+    const homeVisible = await evaluate(page.cdp, "(() => { const link = document.querySelector('.topbar nav a[href=\"/\"]'); const rect = link?.getBoundingClientRect(); return Boolean(link && getComputedStyle(link).display !== 'none' && rect.left >= 0 && rect.right <= innerWidth); })()");
+    assert(homeVisible, `Home was hidden or clipped on ${device.name} from Manage.`);
+    await evaluate(page.cdp, "document.querySelector('.topbar nav a[href=\"/\"]')?.click()");
+    await waitFor(page.cdp, "location.pathname === '/'", 5000);
+    staffHomeNav.push({ device: device.name, homeVisible, homeReturned: true });
+  }
+  await page.cdp.call('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+  await page.cdp.call('Page.navigate', { url: baseUrl + '/manage' });
+  await waitFor(page.cdp, "[...document.querySelectorAll('select[name=product] option')].some(option => option.textContent.includes('Staff-only inactive sample'))", 7000);
   const staffSelectId = 9001;
   await evaluate(page.cdp, "(() => { const form = document.querySelectorAll('.staff-form')[1]; const select = form.querySelector('select[name=product]'); const stock = form.querySelector('input[name=stock]'); select.value = '" + staffSelectId + "'; stock.value = '7'; form.requestSubmit(); return true; })()");
   await waitFor(page.cdp, "document.body.innerText.includes('Stock updated.')", 5000);
   const staffRequests = requests.filter(item => item.path === '/api/products/' && item.authorization === 'Token flow-test-token');
   const staffUpdated = { inactiveListed: staffInitial.inactiveVisible, leakedToPublicCache: staffInitial.publicCacheHasInactive, updatedStock: config.staffProducts.find(product => product.id === 9001)?.stock, staffAuthorizedProductGets: staffRequests.length };
   assert(staffUpdated.inactiveListed && !staffUpdated.leakedToPublicCache && staffUpdated.updatedStock === 7 && staffUpdated.staffAuthorizedProductGets >= 2, 'Staff reload or update lost access to inactive products or wrote staff data into the public cache.');
-  results.push({ test: 'staff catalog shows inactive products and preserves staff scope after product update', view: staffUpdated });
+  results.push({ test: 'staff catalog shows inactive products and preserves staff scope after product update; Home returns from Manage', view: staffUpdated, homeFromManage: staffHomeNav });
 
   config.mainDelayMs = 15000;
   config.popularDelayMs = 15000;
   const staffRequestStartIndex = requests.length;
-  await page.cdp.call('Page.navigate', { url: 'http://127.0.0.1:3000/manage' });
+  await page.cdp.call('Page.navigate', { url: baseUrl + '/manage' });
   await waitForApiRequest(item => requests.indexOf(item) >= staffRequestStartIndex && item.method === 'GET' && item.path === '/api/products/' && item.authorization === 'Token flow-test-token' && item.completedAt === null, 8000);
   await evaluate(page.cdp, "document.querySelector('.topbar .header-actions a[href=\"/sign-in\"]')?.click()");
   await waitFor(page.cdp, "location.pathname === '/sign-in' && document.querySelector('button.text-button')?.textContent.trim() === 'Sign out'", 5000);
@@ -369,7 +468,8 @@ async function runTests() {
   results.push({ test: 'staff catalog request racing logout is ignored and does not enter public cache', view: logoutRace, publicGetsAfterLogout: postLogoutGets.length });
   await closePage(page);
 
-  const report = { createdAt: new Date().toISOString(), apiBase: 'http://127.0.0.1:8000/api', tests: results, requestCount: requests.length, requests };
+  const report = { createdAt: new Date().toISOString(), baseUrl, apiBase: `http://127.0.0.1:${apiPort}/api`, tests: results, requestCount: requests.length,
+    requests: requests.map(({ authorization, ...request }) => ({ ...request, hasAuthorization: Boolean(authorization) })) };
   await mkdir(path.dirname(reportPath), { recursive: true });
   await writeFile(reportPath, JSON.stringify(report, null, 2) + '\n');
   console.log(JSON.stringify({ reportPath, tests: results }, null, 2));
@@ -378,7 +478,7 @@ async function runTests() {
 try {
   await runTests();
 } catch (error) {
-  console.error(JSON.stringify({ failure: error instanceof Error ? error.message : String(error), requests }, null, 2));
+  console.error(JSON.stringify({ failure: error instanceof Error ? error.message : String(error), requestCount: requests.length }));
   throw error;
 } finally {
   api.close();

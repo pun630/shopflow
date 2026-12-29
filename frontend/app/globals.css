@@ -547,6 +547,32 @@ button:disabled {
   outline-color: #eee1bb;
 }
 
+@media (min-width: 1201px) {
+  .topbar {
+    gap: clamp(14px, 1.5vw, 22px);
+    min-height: clamp(54px, 3.8vw, 58px);
+    padding-inline: clamp(32px, 4vw, 72px);
+  }
+
+  .topbar nav,
+  .header-actions {
+    font-size: clamp(15px, 1.05vw, 16px);
+  }
+
+  .topbar nav {
+    gap: clamp(24px, 2vw, 36px);
+  }
+
+  .header-actions {
+    gap: clamp(14px, 1.3vw, 22px);
+  }
+
+  .cart-link .cart-icon {
+    width: clamp(20px, 1.45vw, 22px);
+    height: clamp(20px, 1.45vw, 22px);
+  }
+}
+
 @media (max-width: 1200px) {
   .topbar {
     padding-inline: clamp(21px, 4vw, 48px);

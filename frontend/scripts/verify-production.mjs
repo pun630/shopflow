@@ -19,7 +19,7 @@ const requestedDevices = (process.env.DEVICES || "mobile,desktop").split(",");
 const devices = allDevices.filter(device => requestedDevices.includes(device.name));
 const widths = [320, 390, 565, 566, 768, 980, 981, 1440];
 const chromePath = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-const debugPort = 9300 + (process.pid % 1000);
+const debugPort = Number(process.env.DEBUG_PORT || 9300 + (process.pid % 1000));
 const chromeArgs = [
   "--headless=new", "--disable-gpu", "--no-first-run", "--no-default-browser-check",
   `--remote-debugging-port=${debugPort}`, `--user-data-dir=/tmp/shopflow-production-${process.pid}`,
@@ -77,7 +77,7 @@ function connect(url) {
 
 async function evaluate(cdp, expression, awaitPromise = false) {
   const result = await cdp.call("Runtime.evaluate", { expression, returnByValue: true, awaitPromise });
-  if (result.exceptionDetails) throw new Error(result.exceptionDetails.text || "Browser evaluation failed.");
+  if (result.exceptionDetails) throw new Error(`${result.exceptionDetails.text || "Browser evaluation failed."} ${result.exceptionDetails.exception?.description || ""}`.trim());
   return result.result.value;
 }
 
@@ -94,7 +94,7 @@ async function waitFor(cdp, expression, description, timeoutMs = 20000) {
 }
 
 const pageScript = `(() => {
-  window.__shopflowProductionPerf = { firstVisibleProductImage: null, lcp: null, lcpInfo: null, cls: 0, shifts: [] };
+  window.__shopflowProductionPerf = { firstVisibleProductImage: null, heroLoadedAtMs: null, heroErrorAtMs: null, lcp: null, lcpInfo: null, cls: 0, shifts: [] };
   try {
     new PerformanceObserver(list => {
       for (const entry of list.getEntries()) {
@@ -120,6 +120,16 @@ const pageScript = `(() => {
     }).observe({ type: 'layout-shift', buffered: true });
   } catch {}
   const check = () => {
+    const hero = document.querySelector('.hero-image');
+    if (hero && !hero.dataset.perfObserved) {
+      hero.dataset.perfObserved = 'yes';
+      const loaded = () => {
+        if (hero.naturalWidth > 0) window.__shopflowProductionPerf.heroLoadedAtMs ??= performance.now();
+      };
+      hero.addEventListener('load', loaded, { once: true });
+      hero.addEventListener('error', () => { window.__shopflowProductionPerf.heroErrorAtMs ??= performance.now(); }, { once: true });
+      if (hero.complete) loaded();
+    }
     if (window.__shopflowProductionPerf.firstVisibleProductImage !== null) return;
     const image = [...document.querySelectorAll('.product-image')].find(node => {
       const rect = node.getBoundingClientRect();
@@ -171,14 +181,17 @@ async function warmRoute(route, device) {
   await configureDevice(device, false);
   await cdp.call("Page.navigate", { url: `${baseUrl}${route}` });
   const deadline = Date.now() + 90000;
+  let apiReady = false;
   while (Date.now() < deadline) {
-    const ready = await evaluate(cdp, `(() => {
+    apiReady = await evaluate(cdp, `(() => {
       const entries = performance.getEntriesByType('resource').filter(item => item.name.startsWith('${apiBase}/products'));
-      return entries.length >= 2 && entries.every(item => item.responseEnd > 0);
+      const paths = new Set(entries.filter(item => item.responseEnd > 0).map(item => new URL(item.name).pathname));
+      return paths.has('/api/products/') && paths.has('/api/products/popular/');
     })()`);
-    if (ready) break;
+    if (apiReady) break;
     await pause(100);
   }
+  if (!apiReady) throw new Error(`Warmup APIs did not both finish on ${route} (${device.name}).`);
   const imageResult = await evaluate(cdp, `Promise.all([...document.querySelectorAll('.product-image')].map(image => {
     image.loading = 'eager';
     return image.complete && image.naturalWidth ? Promise.resolve(true) : new Promise(resolve => {
@@ -187,7 +200,50 @@ async function warmRoute(route, device) {
       setTimeout(() => resolve(false), 15000);
     });
   }))`, true);
-  return { cachedCatalog: await evaluate(cdp, "Boolean(localStorage.getItem('shopflow-public-products-v1') && localStorage.getItem('shopflow-public-popular-v1'))"), loadedImages: imageResult.filter(Boolean).length, imageCount: imageResult.length };
+  const cache = await evaluate(cdp, `(() => {
+    const products = JSON.parse(localStorage.getItem('shopflow-public-products-v1') || 'null');
+    const popular = JSON.parse(localStorage.getItem('shopflow-public-popular-v1') || 'null');
+    return {
+      products: Array.isArray(products?.products) ? products.products.length : 0,
+      popular: Array.isArray(popular?.products) ? popular.products.length : 0,
+      savedAtProducts: products?.savedAt ?? null,
+      savedAtPopular: popular?.savedAt ?? null,
+    };
+  })()`);
+  if (!imageResult.length || imageResult.some(loaded => !loaded)) {
+    throw new Error(`Warmup product images were not all verified on ${route} (${device.name}): ${imageResult.filter(Boolean).length}/${imageResult.length}.`);
+  }
+  if (!cache.products || !cache.popular) {
+    throw new Error(`Warmup browser catalog cache was not populated on ${route} (${device.name}).`);
+  }
+  return { cachedCatalog: cache.products > 0 && cache.popular > 0, cache, loadedImages: imageResult.filter(Boolean).length, imageCount: imageResult.length };
+}
+
+const featuredNames = ["Olive Stoneware Vase", "Arc Table Lamp", "Everyday Linen Throw", "Maple Desk Tray", "Ridge Glass Set", "Field Notes Journal"];
+function expectedCollection(products, popularProducts, route) {
+  const mode = route === "/" ? "home" : route === "/new" ? "new" : route === "/popular" ? "popular" : "all";
+  const popularity = new Map(popularProducts.map(product => [product.id, product.sales_count ?? 0]));
+  const merged = products.map(product => ({ ...product, sales_count: popularity.get(product.id) ?? product.sales_count ?? 0 })).filter(product => product.active);
+  const rank = product => {
+    const index = featuredNames.indexOf(product.name);
+    return index < 0 ? featuredNames.length : index;
+  };
+  if (mode === "new") return merged.sort((a, b) => b.created_at.localeCompare(a.created_at) || a.name.localeCompare(b.name)).slice(0, 10);
+  if (mode === "home" || mode === "popular") {
+    const mostOrdered = merged.filter(product => product.sales_count > 0)
+      .sort((a, b) => b.sales_count - a.sales_count || rank(a) - rank(b));
+    const orderedIds = new Set(mostOrdered.map(product => product.id));
+    const rest = merged.filter(product => !orderedIds.has(product.id)).sort((a, b) => rank(a) - rank(b));
+    const ordered = mostOrdered.length ? [...mostOrdered, ...rest] : [...merged].sort((a, b) => rank(a) - rank(b));
+    return ordered.slice(0, mode === "home" ? 6 : 5);
+  }
+  return merged.sort((a, b) => rank(a) - rank(b));
+}
+
+function stableJson(value) {
+  if (Array.isArray(value)) return `[${value.map(stableJson).join(",")}]`;
+  if (value && typeof value === "object") return `{${Object.keys(value).sort().map(key => `${JSON.stringify(key)}:${stableJson(value[key])}`).join(",")}}`;
+  return JSON.stringify(value);
 }
 
 async function runOne(route, device, run) {
@@ -196,18 +252,27 @@ async function runOne(route, device, run) {
   const abortedRequests = [];
   const allRequests = new Map();
   const apiRequests = new Map();
+  const apiResponseStatuses = [];
   const completedApi = new Set();
   const cachedResponses = [];
   const cacheServedRequestIds = new Set();
+  const heroNetwork = new Map();
+  const productImageNetwork = new Map();
   const pendingDelays = new Set();
   const removeListeners = [];
   let warmup = null;
   const onRequest = event => {
     allRequests.set(event.requestId, { url: event.request.url, method: event.request.method });
+    if (/shopflow-hero-market-\d+\.webp/.test(event.request.url)) heroNetwork.set(event.requestId, { url: event.request.url, method: event.request.method, requestStartedAt: event.timestamp });
+    if (new URL(event.request.url).origin === new URL(baseUrl).origin && /\/products\/.+\.(?:webp|jpe?g|png)(?:\?|$)/i.test(event.request.url)) {
+      productImageNetwork.set(event.requestId, { url: event.request.url, method: event.request.method, requestStartedAt: event.timestamp });
+    }
     if (event.request.url.startsWith(`${apiBase}/products`)) apiRequests.set(event.requestId, event.request.url);
   };
   const onFinished = event => {
     if (apiRequests.has(event.requestId)) completedApi.add(event.requestId);
+    if (heroNetwork.has(event.requestId)) heroNetwork.get(event.requestId).encodedDataLength = event.encodedDataLength;
+    if (productImageNetwork.has(event.requestId)) productImageNetwork.get(event.requestId).encodedDataLength = event.encodedDataLength;
   };
   const onFailed = event => {
     if (apiRequests.has(event.requestId)) completedApi.add(event.requestId);
@@ -216,15 +281,36 @@ async function runOne(route, device, run) {
     else failedRequests.push(failure);
   };
   const onResponse = event => {
+    if (heroNetwork.has(event.requestId)) {
+      const headers = event.response.headers || {};
+      heroNetwork.get(event.requestId).response = {
+        status: event.response.status,
+        mimeType: event.response.mimeType,
+        fromDiskCache: event.response.fromDiskCache,
+        fromServiceWorker: event.response.fromServiceWorker,
+        headers: Object.fromEntries(Object.entries(headers).filter(([key]) => ['x-vercel-cache', 'age', 'cache-control', 'content-length', 'content-type', 'etag'].includes(key.toLowerCase()))),
+      };
+    }
+    if (productImageNetwork.has(event.requestId)) {
+      const headers = event.response.headers || {};
+      productImageNetwork.get(event.requestId).response = {
+        status: event.response.status,
+        mimeType: event.response.mimeType,
+        fromDiskCache: event.response.fromDiskCache,
+        fromServiceWorker: event.response.fromServiceWorker,
+        headers: Object.fromEntries(Object.entries(headers).filter(([key]) => ['x-vercel-cache', 'age', 'cache-control', 'content-length', 'content-type', 'etag'].includes(key.toLowerCase()))),
+      };
+    }
     if (apiRequests.has(event.requestId) || cacheServedRequestIds.has(event.requestId) || event.response.fromDiskCache || event.response.fromServiceWorker) {
       cachedResponses.push({ url: event.response.url, fromDiskCache: event.response.fromDiskCache, fromServiceWorker: event.response.fromServiceWorker, requestServedFromCache: cacheServedRequestIds.has(event.requestId), status: event.response.status });
     }
+    if (apiRequests.has(event.requestId)) apiResponseStatuses.push({ url: event.response.url, status: event.response.status });
   };
   removeListeners.push(cdp.on("Network.requestWillBeSent", onRequest));
   removeListeners.push(cdp.on("Network.loadingFinished", onFinished));
   removeListeners.push(cdp.on("Network.loadingFailed", onFailed));
-  removeListeners.push(cdp.on("Network.requestServedFromCache", event => cacheServedRequestIds.add(event.requestId)));
   removeListeners.push(cdp.on("Network.responseReceived", onResponse));
+  removeListeners.push(cdp.on("Network.requestServedFromCache", event => cacheServedRequestIds.add(event.requestId)));
   removeListeners.push(cdp.on("Runtime.exceptionThrown", event => errors.push(event.exceptionDetails?.text || "Runtime exception")));
   removeListeners.push(cdp.on("Log.entryAdded", event => { if (event.entry.level === "error") errors.push(event.entry.text); }));
 
@@ -232,6 +318,15 @@ async function runOne(route, device, run) {
   if (cacheMode === "warm") {
     warmup = await warmRoute(route, device);
     if (warmup.imageCount && warmup.loadedImages !== warmup.imageCount) throw new Error(`Warmup image load incomplete on ${route} (${device.name}).`);
+    // Warmup network activity is stored separately from the navigation being measured.
+    allRequests.clear();
+    apiRequests.clear();
+    apiResponseStatuses.length = 0;
+    completedApi.clear();
+    cachedResponses.length = 0;
+    cacheServedRequestIds.clear();
+    heroNetwork.clear();
+    productImageNetwork.clear();
   }
   await configureDevice(device, true);
   if (apiDelayMs > 0) {
@@ -253,20 +348,53 @@ async function runOne(route, device, run) {
       return rect.bottom > 0 && rect.top < innerHeight;
     });
     const loaded = visible.filter(image => image.complete && image.naturalWidth > 0);
+    const visibleImageDetails = visible.map(image => {
+      const resource = performance.getEntriesByType('resource').filter(item => item.name === image.currentSrc).at(-1);
+      return {
+        name: image.alt,
+        src: image.getAttribute('src'), currentSrc: image.currentSrc,
+        loading: image.loading, complete: image.complete, naturalWidth: image.naturalWidth,
+        fetchPriority: image.fetchPriority,
+        resource: resource ? {
+          startTime: resource.startTime, responseStart: resource.responseStart, responseEnd: resource.responseEnd,
+          transferSize: resource.transferSize, encodedBodySize: resource.encodedBodySize, decodedBodySize: resource.decodedBodySize,
+        } : null,
+      };
+    });
+    const slowestVisibleImage = visibleImageDetails.filter(image => image.resource)
+      .sort((left, right) => right.resource.responseEnd - left.resource.responseEnd)[0] || null;
     return {
       captureElapsedMs: performance.now(),
       title: document.title,
       cards: document.querySelectorAll('.product').length,
       productImagesInHTML: document.querySelectorAll('.product-image').length,
+      uiProductNames: [...document.querySelectorAll('.product h3')].map(node => node.textContent.trim()),
+      productImageRects: [...document.querySelectorAll('.product-image')].map(image => {
+        const rect = image.getBoundingClientRect();
+        return { name: image.alt, top: rect.top, bottom: rect.bottom, complete: image.complete, naturalWidth: image.naturalWidth };
+      }),
       visibleProductImages: visible.length,
       loadedVisibleProductImages: loaded.length,
-      visibleImageDetails: visible.map(image => ({ src: image.getAttribute('src'), currentSrc: image.currentSrc, loading: image.loading, complete: image.complete, naturalWidth: image.naturalWidth, fetchPriority: image.fetchPriority })),
+      visibleImageDetails,
+      slowestVisibleImage,
       firstVisibleProductImage: window.__shopflowProductionPerf?.firstVisibleProductImage ?? null,
       lcp: window.__shopflowProductionPerf?.lcp ?? null,
       lcpInfo: window.__shopflowProductionPerf?.lcpInfo ?? null,
       cls: window.__shopflowProductionPerf?.cls ?? 0,
       layoutShifts: window.__shopflowProductionPerf?.shifts ?? [],
       heroLoaded: Boolean(document.querySelector('.hero-image')?.complete && document.querySelector('.hero-image')?.naturalWidth),
+      hero: (() => {
+        const image = document.querySelector('.hero-image');
+        const src = image?.currentSrc || '';
+        const resource = performance.getEntriesByType('resource').find(item => item.name === src);
+        return image ? {
+          src: image.getAttribute('src'), currentSrc: src, loading: image.loading,
+          naturalWidth: image.naturalWidth, naturalHeight: image.naturalHeight,
+          loadedAtMs: window.__shopflowProductionPerf?.heroLoadedAtMs ?? null,
+          errorAtMs: window.__shopflowProductionPerf?.heroErrorAtMs ?? null,
+          resource: resource ? { startTime: resource.startTime, responseStart: resource.responseStart, responseEnd: resource.responseEnd, transferSize: resource.transferSize, encodedBodySize: resource.encodedBodySize, decodedBodySize: resource.decodedBodySize } : null,
+        } : null;
+      })(),
       homeHref: [...document.querySelectorAll('.topbar nav a')].find(link => link.textContent.trim() === 'Home')?.getAttribute('href') ?? null,
       homeCurrent: [...document.querySelectorAll('.topbar nav a')].find(link => link.textContent.trim() === 'Home')?.getAttribute('aria-current') ?? null,
       logoLinks: [...document.querySelectorAll('a')].filter(link => link.querySelector('img,svg') && (link.getAttribute('href') === '/' || link.getAttribute('aria-label')?.toLowerCase().includes('home'))).length,
@@ -277,10 +405,11 @@ async function runOne(route, device, run) {
       productRequestCount: performance.getEntriesByType('resource').filter(item => item.name.startsWith('${apiBase}/products')).length,
     };
   })()), Math.max(0, 2500 - performance.now())))`, true);
+  at2500.apiResponsesAtCapture = [...apiResponseStatuses];
   let screenshot = null;
-  if (route === "/" && run === 1) {
+  if ((route === "/" || route === "/shop") && run === 1) {
     await mkdir(screenshotDir, { recursive: true });
-    screenshot = path.join(screenshotDir, `production-${cacheMode}${apiDelayMs ? `-api-${apiDelayMs}` : ""}-${device.name}.png`);
+    screenshot = path.join(screenshotDir, `production-${cacheMode}${apiDelayMs ? `-api-${apiDelayMs}` : ""}-${route === "/" ? "home" : route.slice(1)}-${device.name}.png`);
     const image = await cdp.call("Page.captureScreenshot", { format: "png", fromSurface: true });
     await writeFile(screenshot, Buffer.from(image.data, "base64"));
   }
@@ -292,17 +421,115 @@ async function runOne(route, device, run) {
     await pause(100);
   }
   if (apiDelayMs > 0) await Promise.all([...pendingDelays]);
-  await pause(300);
+  let stableSnapshot = null;
+  let stableSamples = 0;
+  let stableSince = null;
+  let stableElapsedMs = 0;
+  const stabilityStartedAt = Date.now();
+  while (Date.now() - stabilityStartedAt < 5000) {
+    const snapshot = await evaluate(cdp, `JSON.stringify({
+      cards: document.querySelectorAll('.product').length,
+      names: [...document.querySelectorAll('.product h3')].map(node => node.textContent.trim()),
+      productRows: [...document.querySelectorAll('.product')].map(card => ({
+        name: card.querySelector('h3')?.textContent.trim() ?? null,
+        price: card.querySelector('.product-purchase-row strong')?.textContent.trim() ?? null,
+        category: card.querySelector('.product-category')?.textContent.trim() ?? null,
+        soldOut: Boolean(card.querySelector('.product-unavailable')),
+        addDisabled: card.querySelector('.add-button')?.disabled ?? false,
+      })),
+      selectedFilter: document.querySelector('.category-filter[aria-pressed="true"]')?.textContent.trim() || null,
+      statusText: [...document.querySelectorAll('[role="status"],[role="alert"]')].map(node => node.textContent.trim()).filter(Boolean),
+      imageState: [...document.querySelectorAll('.product-image')].filter(image => { const rect=image.getBoundingClientRect(); return rect.bottom > 0 && rect.top < innerHeight; }).map(image => ({src:image.currentSrc,complete:image.complete,naturalWidth:image.naturalWidth})),
+    })`);
+    if (snapshot === stableSnapshot) {
+      stableSamples += 1;
+      stableElapsedMs = Date.now() - stableSince;
+    } else {
+      stableSnapshot = snapshot;
+      stableSamples = 1;
+      stableSince = Date.now();
+      stableElapsedMs = 0;
+    }
+    if (stableSamples >= 4 && stableElapsedMs >= 300) break;
+    await pause(100);
+  }
+  const uiStable = stableSamples >= 4 && stableElapsedMs >= 300;
+  const stableUI = stableSnapshot ? JSON.parse(stableSnapshot) : null;
+  let latestApis = [];
+  let latestApiProducts = null;
+  let latestApiPopular = null;
+  try {
+    const responses = await Promise.all([fetch(`${apiBase}/products/`), fetch(`${apiBase}/products/popular/`)]);
+    latestApis = await Promise.all(responses.map(async response => ({
+      url: response.url,
+      status: response.status,
+      products: response.ok ? await response.json() : null,
+    })));
+    latestApiProducts = latestApis[0].products;
+    latestApiPopular = latestApis[1].products;
+  } catch {}
   const afterApi = await evaluate(cdp, `(() => ({
     cards: document.querySelectorAll('.product').length,
+    uiProductNames: [...document.querySelectorAll('.product h3')].map(node => node.textContent.trim()),
+    productRows: [...document.querySelectorAll('.product')].map(card => ({
+      name: card.querySelector('h3')?.textContent.trim() ?? null,
+      price: card.querySelector('.product-purchase-row strong')?.textContent.trim() ?? null,
+      category: card.querySelector('.product-category')?.textContent.trim() ?? null,
+      soldOut: Boolean(card.querySelector('.product-unavailable')),
+      addDisabled: card.querySelector('.add-button')?.disabled ?? false,
+    })),
+    selectedFilter: document.querySelector('.category-filter[aria-pressed="true"]')?.textContent.trim() || null,
     loadedProductImages: [...document.querySelectorAll('.product-image')].filter(image => image.complete && image.naturalWidth > 0).length,
     cls: window.__shopflowProductionPerf?.cls ?? 0,
     layoutShifts: window.__shopflowProductionPerf?.shifts ?? [],
     uiStableAtMs: performance.now(),
     lcp: window.__shopflowProductionPerf?.lcp ?? null,
     lcpInfo: window.__shopflowProductionPerf?.lcpInfo ?? null,
-    localCatalogCached: Boolean(localStorage.getItem('shopflow-public-products-v1') && localStorage.getItem('shopflow-public-popular-v1')),
+    hero: (() => { const image = document.querySelector('.hero-image'); const src = image?.currentSrc || ''; const resource = performance.getEntriesByType('resource').find(item => item.name === src); return image ? { src: image.getAttribute('src'), currentSrc: src, loading: image.loading, complete: image.complete, naturalWidth: image.naturalWidth, naturalHeight: image.naturalHeight, loadedAtMs: window.__shopflowProductionPerf?.heroLoadedAtMs ?? null, errorAtMs: window.__shopflowProductionPerf?.heroErrorAtMs ?? null, resource: resource ? { startTime: resource.startTime, responseStart: resource.responseStart, responseEnd: resource.responseEnd, transferSize: resource.transferSize, encodedBodySize: resource.encodedBodySize, decodedBodySize: resource.decodedBodySize } : null } : null; })(),
+    cache: (() => {
+      try {
+        const products = JSON.parse(localStorage.getItem('shopflow-public-products-v1') || 'null');
+        const popular = JSON.parse(localStorage.getItem('shopflow-public-popular-v1') || 'null');
+        return { products: products?.products ?? null, popular: popular?.products ?? null, savedAtProducts: products?.savedAt ?? null, savedAtPopular: popular?.savedAt ?? null };
+      } catch { return null; }
+    })(),
   }))()`);
+  const expectedProducts = Array.isArray(latestApiProducts) && Array.isArray(latestApiPopular)
+    ? expectedCollection(latestApiProducts, latestApiPopular, route)
+    : [];
+  const expectedRows = expectedProducts.map(product => ({
+    name: product.name,
+    price: new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(Number(product.price)),
+    category: route === "/shop" ? product.category : null,
+    soldOut: product.stock === 0,
+    addDisabled: product.stock === 0,
+  }));
+  const cacheMatchesLatestApi = Boolean(afterApi.cache &&
+    stableJson(afterApi.cache.products) === stableJson(latestApiProducts) &&
+    stableJson(afterApi.cache.popular) === stableJson(latestApiPopular));
+  const uiMatchesLatestApi = stableJson(afterApi.productRows) === stableJson(expectedRows);
+  const latestDataMatchesUi = latestApis.length === 2 && latestApis.every(api => api.status >= 200 && api.status < 300) &&
+    Boolean(afterApi.productRows?.length) && uiMatchesLatestApi && cacheMatchesLatestApi;
+  Object.assign(afterApi, {
+    uiStable,
+    stableSnapshot: stableUI,
+    stableSamples,
+    stableElapsedMs,
+    latestApis: latestApis.map(({ url, status, products }) => ({ url, status, productCount: Array.isArray(products) ? products.length : null })),
+    latestActiveApiProductCount: latestApiProducts?.filter(product => product.active).length ?? null,
+    expectedRows,
+    cacheMatchesLatestApi,
+    uiMatchesLatestApi,
+    latestDataMatchesUi,
+  });
+  let heroReadyScreenshot = null;
+  if (route === "/" && run === 1) {
+    await waitFor(cdp, "Boolean(document.querySelector('.hero-image')?.complete && document.querySelector('.hero-image')?.naturalWidth)", "Hero image load", 30000);
+    await pause(100);
+    heroReadyScreenshot = path.join(screenshotDir, `production-${cacheMode}${apiDelayMs ? `-api-${apiDelayMs}` : ""}-${device.name}-hero-ready.png`);
+    const image = await cdp.call("Page.captureScreenshot", { format: "png", fromSurface: true });
+    await writeFile(heroReadyScreenshot, Buffer.from(image.data, "base64"));
+  }
   const widthChecks = [];
   if (route === "/" && run === 1) {
     for (const width of widths) {
@@ -331,8 +558,21 @@ async function runOne(route, device, run) {
     route, device: device.name, run, cacheMode, apiDelayMs,
     navigationStartedAt: new Date(navigationTimeOrigin).toISOString(),
     elapsedTo2500CaptureMs: at2500.captureElapsedMs,
-    at2500, api: { requests: apiRequests.size, completed: completedApi.size, responsesWithCacheEvidence: cachedResponses },
+    at2500, api: { requests: apiRequests.size, completed: completedApi.size, successfulResponses: apiResponseStatuses.filter(response => response.status >= 200 && response.status < 300).length, responseStatuses: apiResponseStatuses, responsesWithCacheEvidence: cachedResponses },
+    heroNetwork: [...heroNetwork.values()], heroReadyScreenshot,
     warmup, afterApi, widthChecks, failedRequests, abortedRequests, consoleErrors: errors, screenshot,
+    productImageNetwork: [...productImageNetwork.values()],
+    validation: {
+      uiStable,
+      twoCatalogApisSucceeded: latestApis.length === 2 && latestApis.every(api => api.status >= 200 && api.status < 300),
+      cacheMatchesLatestApi,
+      uiMatchesLatestApi,
+      latestDataMatchesUi,
+      visibleImagesAt2500: at2500.loadedVisibleProductImages === at2500.visibleProductImages && at2500.visibleProductImages > 0,
+      heroAt2500: route === "/" ? at2500.heroLoaded : null,
+      noConsoleErrors: errors.length === 0,
+      noFailedRequests: failedRequests.length === 0,
+    },
   };
   for (const remove of removeListeners) remove();
   results.push(result);
@@ -356,6 +596,11 @@ try {
   await mkdir(path.dirname(outputPath), { recursive: true });
   await writeFile(outputPath, JSON.stringify(report, null, 2) + "\n");
   console.log(`Saved ${results.length} production checks to ${outputPath}.`);
+  const invalid = results.filter(result => !result.validation.uiStable || !result.validation.twoCatalogApisSucceeded ||
+    !result.validation.cacheMatchesLatestApi || !result.validation.uiMatchesLatestApi || !result.validation.latestDataMatchesUi ||
+    !result.validation.visibleImagesAt2500 || result.validation.heroAt2500 === false || !result.validation.noConsoleErrors || !result.validation.noFailedRequests ||
+    (result.cacheMode === "warm" && (!result.warmup?.cachedCatalog || result.warmup?.loadedImages !== result.warmup?.imageCount)));
+  if (invalid.length) throw new Error(`${invalid.length}/${results.length} production checks failed acceptance; inspect ${outputPath}.`);
 } finally {
   cdp?.ws.close();
   if (targetId) await fetch(`${debugBase}/json/close/${targetId}`).catch(() => {});
