@@ -27,7 +27,8 @@ for (const width of [640, 780, 1024, 1672]) {
 }
 
 await sharp(path.join(publicDir, "shopflow-hero-paper.jpg"))
-  .webp({ quality: 82, effort: 5 })
+  .resize({ width: 768, withoutEnlargement: true })
+  .webp({ quality: 70, effort: 5 })
   .toFile(path.join(publicDir, "shopflow-hero-paper.webp"));
 
 await sharp(path.join(publicDir, "shopflow-olive-sprig.png"))
