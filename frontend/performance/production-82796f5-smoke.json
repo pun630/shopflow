@@ -1,0 +1,1452 @@
+{
+  "createdAt": "2026-12-29T06:39:26.752Z",
+  "baseUrl": "https://shopflow-silk.vercel.app",
+  "apiBase": "https://shopflow-api-15fd.onrender.com/api",
+  "cacheMode": "cold",
+  "browserIncognito": false,
+  "runs": 1,
+  "apiDelayMs": 0,
+  "network": "4G emulation: 150 ms latency, 200000 B/s download, 93750 B/s upload",
+  "routes": [
+    "/",
+    "/shop",
+    "/new",
+    "/popular"
+  ],
+  "devices": [
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "scale": 2
+    },
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "scale": 1
+    }
+  ],
+  "viewportWidths": [
+    320,
+    390,
+    565,
+    566,
+    768,
+    980,
+    981,
+    1440
+  ],
+  "tests": [
+    {
+      "route": "/",
+      "device": "mobile",
+      "run": 1,
+      "cacheMode": "cold",
+      "apiDelayMs": 0,
+      "navigationStartedAt": "2026-12-29T06:38:47.698Z",
+      "elapsedTo2500CaptureMs": 3435,
+      "at2500": {
+        "title": "ShopFlow | Thoughtful goods for everyday living",
+        "cards": 6,
+        "productImagesInHTML": 6,
+        "visibleProductImages": 2,
+        "loadedVisibleProductImages": 2,
+        "visibleImageDetails": [
+          {
+            "src": "/products/lifestyle/arc-table-lamp.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/arc-table-lamp-480.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 179,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/brass-click-pen.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/brass-click-pen-480.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 179,
+            "fetchPriority": "high"
+          }
+        ],
+        "firstVisibleProductImage": 2280.9000000059605,
+        "lcp": 2312,
+        "cls": 0,
+        "heroLoaded": false,
+        "homeHref": "/",
+        "homeCurrent": "page",
+        "logoLinks": 2,
+        "viewportWidth": 390,
+        "documentWidth": 390,
+        "responseStart": 274.69999998807907,
+        "domContentLoaded": 1467.5999999940395,
+        "productRequestCount": 0
+      },
+      "api": {
+        "requests": 2,
+        "completed": 2,
+        "responsesWithCacheEvidence": [
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          }
+        ]
+      },
+      "warmup": null,
+      "afterApi": {
+        "cards": 6,
+        "loadedProductImages": 6,
+        "cls": 0.08568517493941205,
+        "apiUpdateAt": 6321.299999982119,
+        "localCatalogCached": true
+      },
+      "widthChecks": [
+        {
+          "width": 320,
+          "documentWidth": 320,
+          "horizontalOverflow": false,
+          "homeVisible": true,
+          "logoVisible": true,
+          "navOverlap": false
+        },
+        {
+          "width": 390,
+          "documentWidth": 390,
+          "horizontalOverflow": false,
+          "homeVisible": true,
+          "logoVisible": true,
+          "navOverlap": false
+        },
+        {
+          "width": 565,
+          "documentWidth": 565,
+          "horizontalOverflow": false,
+          "homeVisible": true,
+          "logoVisible": true,
+          "navOverlap": false
+        },
+        {
+          "width": 566,
+          "documentWidth": 566,
+          "horizontalOverflow": false,
+          "homeVisible": true,
+          "logoVisible": true,
+          "navOverlap": false
+        },
+        {
+          "width": 768,
+          "documentWidth": 768,
+          "horizontalOverflow": false,
+          "homeVisible": true,
+          "logoVisible": true,
+          "navOverlap": false
+        },
+        {
+          "width": 980,
+          "documentWidth": 980,
+          "horizontalOverflow": false,
+          "homeVisible": true,
+          "logoVisible": true,
+          "navOverlap": false
+        },
+        {
+          "width": 981,
+          "documentWidth": 981,
+          "horizontalOverflow": false,
+          "homeVisible": true,
+          "logoVisible": true,
+          "navOverlap": false
+        },
+        {
+          "width": 1440,
+          "documentWidth": 1440,
+          "horizontalOverflow": false,
+          "homeVisible": true,
+          "logoVisible": true,
+          "navOverlap": false
+        }
+      ],
+      "failedRequests": [],
+      "consoleErrors": [],
+      "screenshot": "screenshots/production-82796f5-mobile.png"
+    },
+    {
+      "route": "/",
+      "device": "desktop",
+      "run": 1,
+      "cacheMode": "cold",
+      "apiDelayMs": 0,
+      "navigationStartedAt": "2026-12-29T06:38:54.117Z",
+      "elapsedTo2500CaptureMs": 2677,
+      "at2500": {
+        "title": "ShopFlow | Thoughtful goods for everyday living",
+        "cards": 6,
+        "productImagesInHTML": 6,
+        "visibleProductImages": 6,
+        "loadedVisibleProductImages": 6,
+        "visibleImageDetails": [
+          {
+            "src": "/products/lifestyle/arc-table-lamp.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/arc-table-lamp-320.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/brass-click-pen.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/brass-click-pen-320.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/olive-stoneware-vase.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/olive-stoneware-vase-320.webp",
+            "loading": "lazy",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/everyday-linen-throw.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/everyday-linen-throw-320.webp",
+            "loading": "lazy",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/maple-desk-tray.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/maple-desk-tray-320.webp",
+            "loading": "lazy",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/ridge-glass-set.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/ridge-glass-set-320.webp",
+            "loading": "lazy",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          }
+        ],
+        "firstVisibleProductImage": 810.9000000059605,
+        "lcp": 2212,
+        "cls": 0.0008210490327476638,
+        "heroLoaded": false,
+        "homeHref": "/",
+        "homeCurrent": "page",
+        "logoLinks": 2,
+        "viewportWidth": 1440,
+        "documentWidth": 1440,
+        "responseStart": 151,
+        "domContentLoaded": 690.3000000119209,
+        "productRequestCount": 0
+      },
+      "api": {
+        "requests": 2,
+        "completed": 2,
+        "responsesWithCacheEvidence": [
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          }
+        ]
+      },
+      "warmup": null,
+      "afterApi": {
+        "cards": 6,
+        "loadedProductImages": 6,
+        "cls": 0.12891424912189753,
+        "apiUpdateAt": 4702.600000023842,
+        "localCatalogCached": true
+      },
+      "widthChecks": [
+        {
+          "width": 320,
+          "documentWidth": 320,
+          "horizontalOverflow": false,
+          "homeVisible": true,
+          "logoVisible": true,
+          "navOverlap": false
+        },
+        {
+          "width": 390,
+          "documentWidth": 390,
+          "horizontalOverflow": false,
+          "homeVisible": true,
+          "logoVisible": true,
+          "navOverlap": false
+        },
+        {
+          "width": 565,
+          "documentWidth": 565,
+          "horizontalOverflow": false,
+          "homeVisible": true,
+          "logoVisible": true,
+          "navOverlap": false
+        },
+        {
+          "width": 566,
+          "documentWidth": 566,
+          "horizontalOverflow": false,
+          "homeVisible": true,
+          "logoVisible": true,
+          "navOverlap": false
+        },
+        {
+          "width": 768,
+          "documentWidth": 768,
+          "horizontalOverflow": false,
+          "homeVisible": true,
+          "logoVisible": true,
+          "navOverlap": false
+        },
+        {
+          "width": 980,
+          "documentWidth": 980,
+          "horizontalOverflow": false,
+          "homeVisible": true,
+          "logoVisible": true,
+          "navOverlap": false
+        },
+        {
+          "width": 981,
+          "documentWidth": 981,
+          "horizontalOverflow": false,
+          "homeVisible": true,
+          "logoVisible": true,
+          "navOverlap": false
+        },
+        {
+          "width": 1440,
+          "documentWidth": 1440,
+          "horizontalOverflow": false,
+          "homeVisible": true,
+          "logoVisible": true,
+          "navOverlap": false
+        }
+      ],
+      "failedRequests": [],
+      "consoleErrors": [],
+      "screenshot": "screenshots/production-82796f5-desktop.png"
+    },
+    {
+      "route": "/shop",
+      "device": "mobile",
+      "run": 1,
+      "cacheMode": "cold",
+      "apiDelayMs": 0,
+      "navigationStartedAt": "2026-12-29T06:38:58.912Z",
+      "elapsedTo2500CaptureMs": 3110,
+      "at2500": {
+        "title": "Shop | ShopFlow",
+        "cards": 20,
+        "productImagesInHTML": 20,
+        "visibleProductImages": 6,
+        "loadedVisibleProductImages": 6,
+        "visibleImageDetails": [
+          {
+            "src": "/products/lifestyle/olive-stoneware-vase.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/olive-stoneware-vase-480.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 179,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/arc-table-lamp.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/arc-table-lamp-480.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 179,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/everyday-linen-throw.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/everyday-linen-throw-480.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 179,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/maple-desk-tray.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/maple-desk-tray-480.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 179,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/ridge-glass-set.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/ridge-glass-set-480.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 179,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/field-notes-journal.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/field-notes-journal-480.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 179,
+            "fetchPriority": "high"
+          }
+        ],
+        "firstVisibleProductImage": 891.7000000178814,
+        "lcp": 1484,
+        "cls": 0.000131717227652292,
+        "heroLoaded": false,
+        "homeHref": "/",
+        "homeCurrent": null,
+        "logoLinks": 2,
+        "viewportWidth": 390,
+        "documentWidth": 390,
+        "responseStart": 151,
+        "domContentLoaded": 1457.5999999940395,
+        "productRequestCount": 0
+      },
+      "api": {
+        "requests": 2,
+        "completed": 2,
+        "responsesWithCacheEvidence": [
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          }
+        ]
+      },
+      "warmup": null,
+      "afterApi": {
+        "cards": 20,
+        "loadedProductImages": 14,
+        "cls": 0.000131717227652292,
+        "apiUpdateAt": 4716.5999999940395,
+        "localCatalogCached": true
+      },
+      "widthChecks": [],
+      "failedRequests": [],
+      "consoleErrors": [],
+      "screenshot": null
+    },
+    {
+      "route": "/shop",
+      "device": "desktop",
+      "run": 1,
+      "cacheMode": "cold",
+      "apiDelayMs": 0,
+      "navigationStartedAt": "2026-12-29T06:39:03.673Z",
+      "elapsedTo2500CaptureMs": 2668,
+      "at2500": {
+        "title": "Shop | ShopFlow",
+        "cards": 20,
+        "productImagesInHTML": 20,
+        "visibleProductImages": 18,
+        "loadedVisibleProductImages": 18,
+        "visibleImageDetails": [
+          {
+            "src": "/products/lifestyle/olive-stoneware-vase.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/olive-stoneware-vase-320.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/arc-table-lamp.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/arc-table-lamp-320.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/everyday-linen-throw.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/everyday-linen-throw-320.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/maple-desk-tray.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/maple-desk-tray-320.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/ridge-glass-set.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/ridge-glass-set-320.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/field-notes-journal.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/field-notes-journal-320.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/brass-click-pen.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/brass-click-pen-320.webp",
+            "loading": "lazy",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "auto"
+          },
+          {
+            "src": "/products/lifestyle/brass-wall-sconce.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/brass-wall-sconce-320.webp",
+            "loading": "lazy",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "auto"
+          },
+          {
+            "src": "/products/lifestyle/hand-glazed-mug-pair.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/hand-glazed-mug-pair-320.webp",
+            "loading": "lazy",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "auto"
+          },
+          {
+            "src": "/products/lifestyle/hand-thrown-planter.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/hand-thrown-planter-320.webp",
+            "loading": "lazy",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "auto"
+          },
+          {
+            "src": "/products/lifestyle/lantern-bedside-light.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/lantern-bedside-light-320.webp",
+            "loading": "lazy",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "auto"
+          },
+          {
+            "src": "/products/lifestyle/maple-serving-board.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/maple-serving-board-320.webp",
+            "loading": "lazy",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "auto"
+          },
+          {
+            "src": "/products/lifestyle/oak-keepsake-box.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/oak-keepsake-box-320.webp",
+            "loading": "lazy",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "auto"
+          },
+          {
+            "src": "/products/lifestyle/olive-stripe-table-runner.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/olive-stripe-table-runner-320.webp",
+            "loading": "lazy",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "auto"
+          },
+          {
+            "src": "/products/lifestyle/petal-candle-holder.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/petal-candle-holder-320.webp",
+            "loading": "lazy",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "auto"
+          },
+          {
+            "src": "/products/lifestyle/sculpted-bud-vase.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/sculpted-bud-vase-320.webp",
+            "loading": "lazy",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "auto"
+          },
+          {
+            "src": "/products/lifestyle/stoneware-breakfast-bowl.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/stoneware-breakfast-bowl-320.webp",
+            "loading": "lazy",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "auto"
+          },
+          {
+            "src": "/products/lifestyle/waffle-cotton-cushion-cover.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/waffle-cotton-cushion-cover-320.webp",
+            "loading": "lazy",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "auto"
+          }
+        ],
+        "firstVisibleProductImage": 1378.4000000059605,
+        "lcp": 1412,
+        "cls": 0,
+        "heroLoaded": false,
+        "homeHref": "/",
+        "homeCurrent": null,
+        "logoLinks": 2,
+        "viewportWidth": 1440,
+        "documentWidth": 1440,
+        "responseStart": 150.90000000596046,
+        "domContentLoaded": 1378.5999999940395,
+        "productRequestCount": 0
+      },
+      "api": {
+        "requests": 2,
+        "completed": 2,
+        "responsesWithCacheEvidence": [
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          }
+        ]
+      },
+      "warmup": null,
+      "afterApi": {
+        "cards": 20,
+        "loadedProductImages": 20,
+        "cls": 0.08583890829622665,
+        "apiUpdateAt": 4483.799999982119,
+        "localCatalogCached": true
+      },
+      "widthChecks": [],
+      "failedRequests": [],
+      "consoleErrors": [],
+      "screenshot": null
+    },
+    {
+      "route": "/new",
+      "device": "mobile",
+      "run": 1,
+      "cacheMode": "cold",
+      "apiDelayMs": 0,
+      "navigationStartedAt": "2026-12-29T06:39:08.197Z",
+      "elapsedTo2500CaptureMs": 2713,
+      "at2500": {
+        "title": "New arrivals | ShopFlow",
+        "cards": 10,
+        "productImagesInHTML": 10,
+        "visibleProductImages": 6,
+        "loadedVisibleProductImages": 6,
+        "visibleImageDetails": [
+          {
+            "src": "/products/lifestyle/brass-click-pen.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/brass-click-pen-480.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 179,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/weekly-desk-planner.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/weekly-desk-planner-480.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 179,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/field-notes-journal.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/field-notes-journal-480.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 179,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/stoneware-breakfast-bowl.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/stoneware-breakfast-bowl-480.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 179,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/maple-serving-board.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/maple-serving-board-480.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 179,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/hand-glazed-mug-pair.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/hand-glazed-mug-pair-480.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 179,
+            "fetchPriority": "high"
+          }
+        ],
+        "firstVisibleProductImage": 1588.7999999821186,
+        "lcp": 2316,
+        "cls": 0,
+        "heroLoaded": false,
+        "homeHref": "/",
+        "homeCurrent": null,
+        "logoLinks": 2,
+        "viewportWidth": 390,
+        "documentWidth": 390,
+        "responseStart": 150.69999998807907,
+        "domContentLoaded": 1254,
+        "productRequestCount": 0
+      },
+      "api": {
+        "requests": 2,
+        "completed": 2,
+        "responsesWithCacheEvidence": [
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          }
+        ]
+      },
+      "warmup": null,
+      "afterApi": {
+        "cards": 10,
+        "loadedProductImages": 10,
+        "cls": 0.000131717227652292,
+        "apiUpdateAt": 6240.699999988079,
+        "localCatalogCached": true
+      },
+      "widthChecks": [],
+      "failedRequests": [],
+      "consoleErrors": [],
+      "screenshot": null
+    },
+    {
+      "route": "/new",
+      "device": "desktop",
+      "run": 1,
+      "cacheMode": "cold",
+      "apiDelayMs": 0,
+      "navigationStartedAt": "2026-12-29T06:39:14.486Z",
+      "elapsedTo2500CaptureMs": 2740,
+      "at2500": {
+        "title": "New arrivals | ShopFlow",
+        "cards": 10,
+        "productImagesInHTML": 10,
+        "visibleProductImages": 10,
+        "loadedVisibleProductImages": 10,
+        "visibleImageDetails": [
+          {
+            "src": "/products/lifestyle/brass-click-pen.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/brass-click-pen-320.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/weekly-desk-planner.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/weekly-desk-planner-320.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/field-notes-journal.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/field-notes-journal-320.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/stoneware-breakfast-bowl.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/stoneware-breakfast-bowl-320.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/maple-serving-board.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/maple-serving-board-320.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/hand-glazed-mug-pair.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/hand-glazed-mug-pair-320.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/ridge-glass-set.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/ridge-glass-set-320.webp",
+            "loading": "lazy",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "auto"
+          },
+          {
+            "src": "/products/lifestyle/oak-keepsake-box.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/oak-keepsake-box-320.webp",
+            "loading": "lazy",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "auto"
+          },
+          {
+            "src": "/products/lifestyle/woven-market-basket.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/woven-market-basket-320.webp",
+            "loading": "lazy",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "auto"
+          },
+          {
+            "src": "/products/lifestyle/maple-desk-tray.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/maple-desk-tray-320.webp",
+            "loading": "lazy",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "auto"
+          }
+        ],
+        "firstVisibleProductImage": 1088.199999988079,
+        "lcp": 1256,
+        "cls": 0.0004069452649444874,
+        "heroLoaded": false,
+        "homeHref": "/",
+        "homeCurrent": null,
+        "logoLinks": 2,
+        "viewportWidth": 1440,
+        "documentWidth": 1440,
+        "responseStart": 151.5,
+        "domContentLoaded": 1088.9000000059605,
+        "productRequestCount": 0
+      },
+      "api": {
+        "requests": 2,
+        "completed": 2,
+        "responsesWithCacheEvidence": [
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          }
+        ]
+      },
+      "warmup": null,
+      "afterApi": {
+        "cards": 10,
+        "loadedProductImages": 10,
+        "cls": 0.0004069452649444874,
+        "apiUpdateAt": 3742.9000000059605,
+        "localCatalogCached": true
+      },
+      "widthChecks": [],
+      "failedRequests": [],
+      "consoleErrors": [],
+      "screenshot": null
+    },
+    {
+      "route": "/popular",
+      "device": "mobile",
+      "run": 1,
+      "cacheMode": "cold",
+      "apiDelayMs": 0,
+      "navigationStartedAt": "2026-12-29T06:39:18.270Z",
+      "elapsedTo2500CaptureMs": 3116,
+      "at2500": {
+        "title": "Bestsellers | ShopFlow",
+        "cards": 5,
+        "productImagesInHTML": 5,
+        "visibleProductImages": 5,
+        "loadedVisibleProductImages": 4,
+        "visibleImageDetails": [
+          {
+            "src": "/products/lifestyle/arc-table-lamp.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/arc-table-lamp-480.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 179,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/brass-click-pen.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/brass-click-pen-480.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 179,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/olive-stoneware-vase.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/olive-stoneware-vase-480.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 179,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/everyday-linen-throw.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/everyday-linen-throw-480.webp",
+            "loading": "eager",
+            "complete": false,
+            "naturalWidth": 179,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/maple-desk-tray.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/maple-desk-tray-480.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 179,
+            "fetchPriority": "high"
+          }
+        ],
+        "firstVisibleProductImage": 1601.4000000059605,
+        "lcp": 1612,
+        "cls": 0,
+        "heroLoaded": false,
+        "homeHref": "/",
+        "homeCurrent": null,
+        "logoLinks": 2,
+        "viewportWidth": 390,
+        "documentWidth": 390,
+        "responseStart": 151,
+        "domContentLoaded": 1601.800000011921,
+        "productRequestCount": 0
+      },
+      "api": {
+        "requests": 2,
+        "completed": 2,
+        "responsesWithCacheEvidence": [
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          }
+        ]
+      },
+      "warmup": null,
+      "afterApi": {
+        "cards": 5,
+        "loadedProductImages": 5,
+        "cls": 0.000131717227652292,
+        "apiUpdateAt": 5234.0999999940395,
+        "localCatalogCached": true
+      },
+      "widthChecks": [],
+      "failedRequests": [],
+      "consoleErrors": [],
+      "screenshot": null
+    },
+    {
+      "route": "/popular",
+      "device": "desktop",
+      "run": 1,
+      "cacheMode": "cold",
+      "apiDelayMs": 0,
+      "navigationStartedAt": "2026-12-29T06:39:23.549Z",
+      "elapsedTo2500CaptureMs": 2698,
+      "at2500": {
+        "title": "Bestsellers | ShopFlow",
+        "cards": 5,
+        "productImagesInHTML": 5,
+        "visibleProductImages": 5,
+        "loadedVisibleProductImages": 5,
+        "visibleImageDetails": [
+          {
+            "src": "/products/lifestyle/arc-table-lamp.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/arc-table-lamp-320.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/brass-click-pen.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/brass-click-pen-320.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/olive-stoneware-vase.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/olive-stoneware-vase-320.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/everyday-linen-throw.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/everyday-linen-throw-320.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/maple-desk-tray.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/maple-desk-tray-320.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          }
+        ],
+        "firstVisibleProductImage": 826.7000000178814,
+        "lcp": 844,
+        "cls": 0.00045812178665391375,
+        "heroLoaded": false,
+        "homeHref": "/",
+        "homeCurrent": null,
+        "logoLinks": 2,
+        "viewportWidth": 1440,
+        "documentWidth": 1440,
+        "responseStart": 151.90000000596046,
+        "domContentLoaded": 827.1000000238419,
+        "productRequestCount": 0
+      },
+      "api": {
+        "requests": 2,
+        "completed": 2,
+        "responsesWithCacheEvidence": [
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "status": 200
+          }
+        ]
+      },
+      "warmup": null,
+      "afterApi": {
+        "cards": 5,
+        "loadedProductImages": 5,
+        "cls": 0.00045812178665391375,
+        "apiUpdateAt": 3200,
+        "localCatalogCached": true
+      },
+      "widthChecks": [],
+      "failedRequests": [],
+      "consoleErrors": [],
+      "screenshot": null
+    }
+  ]
+}
