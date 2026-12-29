@@ -1,0 +1,1749 @@
+{
+  "createdAt": "2026-12-29T08:01:42.148Z",
+  "baseUrl": "https://shopflow-silk.vercel.app",
+  "apiBase": "https://shopflow-api-15fd.onrender.com/api",
+  "cacheMode": "cold",
+  "browserIncognito": false,
+  "runs": 3,
+  "apiDelayMs": 60000,
+  "network": "4G emulation: 150 ms latency, 200000 B/s download, 93750 B/s upload",
+  "routes": [
+    "/new"
+  ],
+  "devices": [
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "scale": 2
+    },
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "scale": 1
+    }
+  ],
+  "viewportWidths": [
+    320,
+    390,
+    565,
+    566,
+    768,
+    980,
+    981,
+    1440
+  ],
+  "tests": [
+    {
+      "route": "/new",
+      "device": "mobile",
+      "run": 1,
+      "cacheMode": "cold",
+      "apiDelayMs": 60000,
+      "navigationStartedAt": "2026-12-29T07:55:19.712Z",
+      "elapsedTo2500CaptureMs": 2501.300000011921,
+      "at2500": {
+        "captureElapsedMs": 2501.300000011921,
+        "title": "New arrivals | ShopFlow",
+        "cards": 10,
+        "productImagesInHTML": 10,
+        "visibleProductImages": 6,
+        "loadedVisibleProductImages": 6,
+        "visibleImageDetails": [
+          {
+            "src": "/products/lifestyle/brass-click-pen.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/brass-click-pen-400.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 179,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/weekly-desk-planner.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/weekly-desk-planner-400.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 179,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/field-notes-journal.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/field-notes-journal-400.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 179,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/stoneware-breakfast-bowl.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/stoneware-breakfast-bowl-400.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 179,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/maple-serving-board.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/maple-serving-board-400.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 179,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/hand-glazed-mug-pair.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/hand-glazed-mug-pair-400.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 179,
+            "fetchPriority": "high"
+          }
+        ],
+        "firstVisibleProductImage": 1386.800000011921,
+        "lcp": 1396,
+        "lcpInfo": {
+          "url": "https://shopflow-silk.vercel.app/products/lifestyle/weekly-desk-planner-400.webp",
+          "size": 26474,
+          "element": "<img class=\"product-image\" src=\"/products/lifestyle/weekly-desk-planner.webp\" alt=\"Weekly Desk Planner\" width=\"800\" height=\"800\" loading=\"eager\" decoding=\"async\" fetchpriority=\"high\">"
+        },
+        "cls": 0,
+        "layoutShifts": [],
+        "heroLoaded": false,
+        "homeHref": "/",
+        "homeCurrent": null,
+        "logoLinks": 2,
+        "viewportWidth": 390,
+        "documentWidth": 390,
+        "responseStart": 246.5,
+        "domContentLoaded": 1387.5999999940395,
+        "productRequestCount": 0
+      },
+      "api": {
+        "requests": 2,
+        "completed": 2,
+        "responsesWithCacheEvidence": [
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "requestServedFromCache": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "requestServedFromCache": false,
+            "status": 200
+          }
+        ]
+      },
+      "warmup": null,
+      "afterApi": {
+        "cards": 10,
+        "loadedProductImages": 10,
+        "cls": 0.000131717227652292,
+        "layoutShifts": [
+          {
+            "value": 0.000131717227652292,
+            "startTime": 2836.9000000059605,
+            "sources": [
+              {
+                "node": "<nav aria-label=\"Main navigation\"><a href=\"/\">Home</a><a href=\"/shop\">Shop</a><a aria-current=\"page\" href=\"/new\">New in</a><a href=\"/popular\">Bestsellers</a><a href=\"/help\">Help</a",
+                "previousRect": {
+                  "x": 33.515625,
+                  "y": 49,
+                  "width": 323.609375,
+                  "height": 17.390625
+                },
+                "currentRect": {
+                  "x": 27.109375,
+                  "y": 49,
+                  "width": 335.78125,
+                  "height": 17.390625
+                }
+              }
+            ]
+          }
+        ],
+        "uiStableAtMs": 63865.90000000596,
+        "lcp": 1396,
+        "lcpInfo": {
+          "url": "https://shopflow-silk.vercel.app/products/lifestyle/weekly-desk-planner-400.webp",
+          "size": 26474,
+          "element": "<img class=\"product-image\" src=\"/products/lifestyle/weekly-desk-planner.webp\" alt=\"Weekly Desk Planner\" width=\"800\" height=\"800\" loading=\"eager\" decoding=\"async\" fetchpriority=\"high\">"
+        },
+        "localCatalogCached": true
+      },
+      "widthChecks": [],
+      "failedRequests": [],
+      "abortedRequests": [],
+      "consoleErrors": [],
+      "screenshot": null
+    },
+    {
+      "route": "/new",
+      "device": "mobile",
+      "run": 2,
+      "cacheMode": "cold",
+      "apiDelayMs": 60000,
+      "navigationStartedAt": "2026-12-29T07:56:23.614Z",
+      "elapsedTo2500CaptureMs": 2500.4000000059605,
+      "at2500": {
+        "captureElapsedMs": 2500.4000000059605,
+        "title": "New arrivals | ShopFlow",
+        "cards": 10,
+        "productImagesInHTML": 10,
+        "visibleProductImages": 6,
+        "loadedVisibleProductImages": 6,
+        "visibleImageDetails": [
+          {
+            "src": "/products/lifestyle/brass-click-pen.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/brass-click-pen-400.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 179,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/weekly-desk-planner.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/weekly-desk-planner-400.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 179,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/field-notes-journal.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/field-notes-journal-400.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 179,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/stoneware-breakfast-bowl.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/stoneware-breakfast-bowl-400.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 179,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/maple-serving-board.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/maple-serving-board-400.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 179,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/hand-glazed-mug-pair.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/hand-glazed-mug-pair-400.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 179,
+            "fetchPriority": "high"
+          }
+        ],
+        "firstVisibleProductImage": 1261.699999988079,
+        "lcp": 1352,
+        "lcpInfo": {
+          "url": "https://shopflow-silk.vercel.app/products/lifestyle/weekly-desk-planner-400.webp",
+          "size": 26474,
+          "element": "<img class=\"product-image\" src=\"/products/lifestyle/weekly-desk-planner.webp\" alt=\"Weekly Desk Planner\" width=\"800\" height=\"800\" loading=\"eager\" decoding=\"async\" fetchpriority=\"high\">"
+        },
+        "cls": 0,
+        "layoutShifts": [],
+        "heroLoaded": false,
+        "homeHref": "/",
+        "homeCurrent": null,
+        "logoLinks": 2,
+        "viewportWidth": 390,
+        "documentWidth": 390,
+        "responseStart": 250.59999999403954,
+        "domContentLoaded": 1262.5999999940395,
+        "productRequestCount": 0
+      },
+      "api": {
+        "requests": 2,
+        "completed": 2,
+        "responsesWithCacheEvidence": [
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "requestServedFromCache": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "requestServedFromCache": false,
+            "status": 200
+          }
+        ]
+      },
+      "warmup": null,
+      "afterApi": {
+        "cards": 10,
+        "loadedProductImages": 10,
+        "cls": 0.000131717227652292,
+        "layoutShifts": [
+          {
+            "value": 0.000131717227652292,
+            "startTime": 2799.199999988079,
+            "sources": [
+              {
+                "node": "<nav aria-label=\"Main navigation\"><a href=\"/\">Home</a><a href=\"/shop\">Shop</a><a aria-current=\"page\" href=\"/new\">New in</a><a href=\"/popular\">Bestsellers</a><a href=\"/help\">Help</a",
+                "previousRect": {
+                  "x": 33.515625,
+                  "y": 49,
+                  "width": 323.609375,
+                  "height": 17.390625
+                },
+                "currentRect": {
+                  "x": 27.109375,
+                  "y": 49,
+                  "width": 335.78125,
+                  "height": 17.390625
+                }
+              }
+            ]
+          }
+        ],
+        "uiStableAtMs": 63920.90000000596,
+        "lcp": 1352,
+        "lcpInfo": {
+          "url": "https://shopflow-silk.vercel.app/products/lifestyle/weekly-desk-planner-400.webp",
+          "size": 26474,
+          "element": "<img class=\"product-image\" src=\"/products/lifestyle/weekly-desk-planner.webp\" alt=\"Weekly Desk Planner\" width=\"800\" height=\"800\" loading=\"eager\" decoding=\"async\" fetchpriority=\"high\">"
+        },
+        "localCatalogCached": true
+      },
+      "widthChecks": [],
+      "failedRequests": [],
+      "abortedRequests": [],
+      "consoleErrors": [],
+      "screenshot": null
+    },
+    {
+      "route": "/new",
+      "device": "mobile",
+      "run": 3,
+      "cacheMode": "cold",
+      "apiDelayMs": 60000,
+      "navigationStartedAt": "2026-12-29T07:57:27.563Z",
+      "elapsedTo2500CaptureMs": 2500.300000011921,
+      "at2500": {
+        "captureElapsedMs": 2500.300000011921,
+        "title": "New arrivals | ShopFlow",
+        "cards": 10,
+        "productImagesInHTML": 10,
+        "visibleProductImages": 6,
+        "loadedVisibleProductImages": 6,
+        "visibleImageDetails": [
+          {
+            "src": "/products/lifestyle/brass-click-pen.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/brass-click-pen-400.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 179,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/weekly-desk-planner.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/weekly-desk-planner-400.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 179,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/field-notes-journal.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/field-notes-journal-400.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 179,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/stoneware-breakfast-bowl.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/stoneware-breakfast-bowl-400.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 179,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/maple-serving-board.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/maple-serving-board-400.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 179,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/hand-glazed-mug-pair.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/hand-glazed-mug-pair-400.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 179,
+            "fetchPriority": "high"
+          }
+        ],
+        "firstVisibleProductImage": 1162.300000011921,
+        "lcp": 1252,
+        "lcpInfo": {
+          "url": "https://shopflow-silk.vercel.app/products/lifestyle/weekly-desk-planner-400.webp",
+          "size": 26474,
+          "element": "<img class=\"product-image\" src=\"/products/lifestyle/weekly-desk-planner.webp\" alt=\"Weekly Desk Planner\" width=\"800\" height=\"800\" loading=\"eager\" decoding=\"async\" fetchpriority=\"high\">"
+        },
+        "cls": 0,
+        "layoutShifts": [],
+        "heroLoaded": false,
+        "homeHref": "/",
+        "homeCurrent": null,
+        "logoLinks": 2,
+        "viewportWidth": 390,
+        "documentWidth": 390,
+        "responseStart": 229.69999998807907,
+        "domContentLoaded": 1162.699999988079,
+        "productRequestCount": 0
+      },
+      "api": {
+        "requests": 2,
+        "completed": 2,
+        "responsesWithCacheEvidence": [
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "requestServedFromCache": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "requestServedFromCache": false,
+            "status": 200
+          }
+        ]
+      },
+      "warmup": null,
+      "afterApi": {
+        "cards": 10,
+        "loadedProductImages": 10,
+        "cls": 0.000131717227652292,
+        "layoutShifts": [
+          {
+            "value": 0.000131717227652292,
+            "startTime": 2699.800000011921,
+            "sources": [
+              {
+                "node": "<nav aria-label=\"Main navigation\"><a href=\"/\">Home</a><a href=\"/shop\">Shop</a><a aria-current=\"page\" href=\"/new\">New in</a><a href=\"/popular\">Bestsellers</a><a href=\"/help\">Help</a",
+                "previousRect": {
+                  "x": 33.515625,
+                  "y": 49,
+                  "width": 323.609375,
+                  "height": 17.390625
+                },
+                "currentRect": {
+                  "x": 27.109375,
+                  "y": 49,
+                  "width": 335.78125,
+                  "height": 17.390625
+                }
+              }
+            ]
+          }
+        ],
+        "uiStableAtMs": 63817,
+        "lcp": 1252,
+        "lcpInfo": {
+          "url": "https://shopflow-silk.vercel.app/products/lifestyle/weekly-desk-planner-400.webp",
+          "size": 26474,
+          "element": "<img class=\"product-image\" src=\"/products/lifestyle/weekly-desk-planner.webp\" alt=\"Weekly Desk Planner\" width=\"800\" height=\"800\" loading=\"eager\" decoding=\"async\" fetchpriority=\"high\">"
+        },
+        "localCatalogCached": true
+      },
+      "widthChecks": [],
+      "failedRequests": [],
+      "abortedRequests": [],
+      "consoleErrors": [],
+      "screenshot": null
+    },
+    {
+      "route": "/new",
+      "device": "desktop",
+      "run": 1,
+      "cacheMode": "cold",
+      "apiDelayMs": 60000,
+      "navigationStartedAt": "2026-12-29T07:58:31.424Z",
+      "elapsedTo2500CaptureMs": 2500.800000011921,
+      "at2500": {
+        "captureElapsedMs": 2500.800000011921,
+        "title": "New arrivals | ShopFlow",
+        "cards": 10,
+        "productImagesInHTML": 10,
+        "visibleProductImages": 10,
+        "loadedVisibleProductImages": 10,
+        "visibleImageDetails": [
+          {
+            "src": "/products/lifestyle/brass-click-pen.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/brass-click-pen-256.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/weekly-desk-planner.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/weekly-desk-planner-256.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/field-notes-journal.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/field-notes-journal-256.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/stoneware-breakfast-bowl.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/stoneware-breakfast-bowl-256.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/maple-serving-board.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/maple-serving-board-256.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/hand-glazed-mug-pair.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/hand-glazed-mug-pair-256.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/ridge-glass-set.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/ridge-glass-set-256.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "auto"
+          },
+          {
+            "src": "/products/lifestyle/oak-keepsake-box.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/oak-keepsake-box-256.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "auto"
+          },
+          {
+            "src": "/products/lifestyle/woven-market-basket.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/woven-market-basket-256.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "auto"
+          },
+          {
+            "src": "/products/lifestyle/maple-desk-tray.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/maple-desk-tray-256.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "auto"
+          }
+        ],
+        "firstVisibleProductImage": 1021,
+        "lcp": 1056,
+        "lcpInfo": {
+          "url": "https://shopflow-silk.vercel.app/products/lifestyle/hand-glazed-mug-pair-256.webp",
+          "size": 40070,
+          "element": "<img class=\"product-image\" src=\"/products/lifestyle/hand-glazed-mug-pair.webp\" alt=\"Hand-glazed Mug Pair\" width=\"800\" height=\"800\" loading=\"eager\" decoding=\"async\" fetchpriority=\"high\">"
+        },
+        "cls": 0.0004069452649444874,
+        "layoutShifts": [
+          {
+            "value": 0.000212939252186214,
+            "startTime": 2186.699999988079,
+            "sources": [
+              {
+                "node": "<nav aria-label=\"Main navigation\"><a href=\"/\">Home</a><a href=\"/shop\">Shop</a><a aria-current=\"page\" href=\"/new\">New in</a><a href=\"/popular\">Bestsellers</a><a href=\"/help\">Help</a",
+                "previousRect": {
+                  "x": 366.359375,
+                  "y": 16.9375,
+                  "width": 744.75,
+                  "height": 26.734375
+                },
+                "currentRect": {
+                  "x": 354.59375,
+                  "y": 16.9375,
+                  "width": 763.578125,
+                  "height": 26.734375
+                }
+              },
+              {
+                "node": "<nav aria-label=\"Footer navigation\"><a href=\"/shop\">Shop</a><a href=\"/new\">New in</a><a href=\"/popular\">Bestsellers</a><a href=\"/help\">Help</a><a href=\"/orders\">Orders</a><a href=\"",
+                "previousRect": {
+                  "x": 919.828125,
+                  "y": 867.671875,
+                  "width": 400.96875,
+                  "height": 21.75
+                },
+                "currentRect": {
+                  "x": 911.03125,
+                  "y": 867.671875,
+                  "width": 408.96875,
+                  "height": 21.75
+                }
+              },
+              {
+                "node": "<div class=\"header-actions\"><a href=\"/sign-in\">Sign in</a><a class=\"cart-link\" aria-label=\"Cart, 0 items\" href=\"/cart\"><svg class=\"cart-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"",
+                "previousRect": {
+                  "x": 1150.75,
+                  "y": 16.625,
+                  "width": 155.34375,
+                  "height": 27.359375
+                },
+                "currentRect": {
+                  "x": 1146.859375,
+                  "y": 16.625,
+                  "width": 159.234375,
+                  "height": 27.359375
+                }
+              },
+              {
+                "node": null,
+                "previousRect": {
+                  "x": 1052.734375,
+                  "y": 869.671875,
+                  "width": 73.359375,
+                  "height": 20
+                },
+                "currentRect": {
+                  "x": 1044.890625,
+                  "y": 867.671875,
+                  "width": 75,
+                  "height": 20
+                }
+              },
+              {
+                "node": null,
+                "previousRect": {
+                  "x": 980.875,
+                  "y": 869.671875,
+                  "width": 45.859375,
+                  "height": 20
+                },
+                "currentRect": {
+                  "x": 972.65625,
+                  "y": 867.671875,
+                  "width": 46.234375,
+                  "height": 20
+                }
+              }
+            ]
+          },
+          {
+            "value": 0.00019400601275827335,
+            "startTime": 2204.5,
+            "sources": [
+              {
+                "node": "<nav aria-label=\"Main navigation\"><a href=\"/\">Home</a><a href=\"/shop\">Shop</a><a aria-current=\"page\" href=\"/new\">New in</a><a href=\"/popular\">Bestsellers</a><a href=\"/help\">Help</a",
+                "previousRect": {
+                  "x": 354.59375,
+                  "y": 16.9375,
+                  "width": 763.578125,
+                  "height": 26.734375
+                },
+                "currentRect": {
+                  "x": 345.796875,
+                  "y": 16.9375,
+                  "width": 763.578125,
+                  "height": 26.734375
+                }
+              },
+              {
+                "node": null,
+                "previousRect": {
+                  "x": 610.734375,
+                  "y": 133.125,
+                  "width": 218.53125,
+                  "height": 57
+                },
+                "currentRect": {
+                  "x": 609.3125,
+                  "y": 128.125,
+                  "width": 221.375,
+                  "height": 57
+                }
+              },
+              {
+                "node": null,
+                "previousRect": {
+                  "x": 184.5625,
+                  "y": 11.109375,
+                  "width": 144,
+                  "height": 43
+                },
+                "currentRect": {
+                  "x": 184.5625,
+                  "y": 8.109375,
+                  "width": 126,
+                  "height": 43
+                }
+              }
+            ]
+          }
+        ],
+        "heroLoaded": false,
+        "homeHref": "/",
+        "homeCurrent": null,
+        "logoLinks": 2,
+        "viewportWidth": 1440,
+        "documentWidth": 1440,
+        "responseStart": 153.59999999403954,
+        "domContentLoaded": 1021.1999999880791,
+        "productRequestCount": 0
+      },
+      "api": {
+        "requests": 2,
+        "completed": 2,
+        "responsesWithCacheEvidence": [
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "requestServedFromCache": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "requestServedFromCache": false,
+            "status": 200
+          }
+        ]
+      },
+      "warmup": null,
+      "afterApi": {
+        "cards": 10,
+        "loadedProductImages": 10,
+        "cls": 0.0004069452649444874,
+        "layoutShifts": [
+          {
+            "value": 0.000212939252186214,
+            "startTime": 2186.699999988079,
+            "sources": [
+              {
+                "node": "<nav aria-label=\"Main navigation\"><a href=\"/\">Home</a><a href=\"/shop\">Shop</a><a aria-current=\"page\" href=\"/new\">New in</a><a href=\"/popular\">Bestsellers</a><a href=\"/help\">Help</a",
+                "previousRect": {
+                  "x": 366.359375,
+                  "y": 16.9375,
+                  "width": 744.75,
+                  "height": 26.734375
+                },
+                "currentRect": {
+                  "x": 354.59375,
+                  "y": 16.9375,
+                  "width": 763.578125,
+                  "height": 26.734375
+                }
+              },
+              {
+                "node": "<nav aria-label=\"Footer navigation\"><a href=\"/shop\">Shop</a><a href=\"/new\">New in</a><a href=\"/popular\">Bestsellers</a><a href=\"/help\">Help</a><a href=\"/orders\">Orders</a><a href=\"",
+                "previousRect": {
+                  "x": 919.828125,
+                  "y": 867.671875,
+                  "width": 400.96875,
+                  "height": 21.75
+                },
+                "currentRect": {
+                  "x": 911.03125,
+                  "y": 867.671875,
+                  "width": 408.96875,
+                  "height": 21.75
+                }
+              },
+              {
+                "node": "<div class=\"header-actions\"><a href=\"/sign-in\">Sign in</a><a class=\"cart-link\" aria-label=\"Cart, 0 items\" href=\"/cart\"><svg class=\"cart-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"",
+                "previousRect": {
+                  "x": 1150.75,
+                  "y": 16.625,
+                  "width": 155.34375,
+                  "height": 27.359375
+                },
+                "currentRect": {
+                  "x": 1146.859375,
+                  "y": 16.625,
+                  "width": 159.234375,
+                  "height": 27.359375
+                }
+              },
+              {
+                "node": null,
+                "previousRect": {
+                  "x": 1052.734375,
+                  "y": 869.671875,
+                  "width": 73.359375,
+                  "height": 20
+                },
+                "currentRect": {
+                  "x": 1044.890625,
+                  "y": 867.671875,
+                  "width": 75,
+                  "height": 20
+                }
+              },
+              {
+                "node": null,
+                "previousRect": {
+                  "x": 980.875,
+                  "y": 869.671875,
+                  "width": 45.859375,
+                  "height": 20
+                },
+                "currentRect": {
+                  "x": 972.65625,
+                  "y": 867.671875,
+                  "width": 46.234375,
+                  "height": 20
+                }
+              }
+            ]
+          },
+          {
+            "value": 0.00019400601275827335,
+            "startTime": 2204.5,
+            "sources": [
+              {
+                "node": "<nav aria-label=\"Main navigation\"><a href=\"/\">Home</a><a href=\"/shop\">Shop</a><a aria-current=\"page\" href=\"/new\">New in</a><a href=\"/popular\">Bestsellers</a><a href=\"/help\">Help</a",
+                "previousRect": {
+                  "x": 354.59375,
+                  "y": 16.9375,
+                  "width": 763.578125,
+                  "height": 26.734375
+                },
+                "currentRect": {
+                  "x": 345.796875,
+                  "y": 16.9375,
+                  "width": 763.578125,
+                  "height": 26.734375
+                }
+              },
+              {
+                "node": null,
+                "previousRect": {
+                  "x": 610.734375,
+                  "y": 133.125,
+                  "width": 218.53125,
+                  "height": 57
+                },
+                "currentRect": {
+                  "x": 609.3125,
+                  "y": 128.125,
+                  "width": 221.375,
+                  "height": 57
+                }
+              },
+              {
+                "node": null,
+                "previousRect": {
+                  "x": 184.5625,
+                  "y": 11.109375,
+                  "width": 144,
+                  "height": 43
+                },
+                "currentRect": {
+                  "x": 184.5625,
+                  "y": 8.109375,
+                  "width": 126,
+                  "height": 43
+                }
+              }
+            ]
+          }
+        ],
+        "uiStableAtMs": 63396.5,
+        "lcp": 1056,
+        "lcpInfo": {
+          "url": "https://shopflow-silk.vercel.app/products/lifestyle/hand-glazed-mug-pair-256.webp",
+          "size": 40070,
+          "element": "<img class=\"product-image\" src=\"/products/lifestyle/hand-glazed-mug-pair.webp\" alt=\"Hand-glazed Mug Pair\" width=\"800\" height=\"800\" loading=\"eager\" decoding=\"async\" fetchpriority=\"high\">"
+        },
+        "localCatalogCached": true
+      },
+      "widthChecks": [],
+      "failedRequests": [],
+      "abortedRequests": [],
+      "consoleErrors": [],
+      "screenshot": null
+    },
+    {
+      "route": "/new",
+      "device": "desktop",
+      "run": 2,
+      "cacheMode": "cold",
+      "apiDelayMs": 60000,
+      "navigationStartedAt": "2026-12-29T07:59:34.849Z",
+      "elapsedTo2500CaptureMs": 2500.9000000059605,
+      "at2500": {
+        "captureElapsedMs": 2500.9000000059605,
+        "title": "New arrivals | ShopFlow",
+        "cards": 10,
+        "productImagesInHTML": 10,
+        "visibleProductImages": 10,
+        "loadedVisibleProductImages": 10,
+        "visibleImageDetails": [
+          {
+            "src": "/products/lifestyle/brass-click-pen.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/brass-click-pen-256.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/weekly-desk-planner.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/weekly-desk-planner-256.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/field-notes-journal.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/field-notes-journal-256.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/stoneware-breakfast-bowl.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/stoneware-breakfast-bowl-256.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/maple-serving-board.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/maple-serving-board-256.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/hand-glazed-mug-pair.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/hand-glazed-mug-pair-256.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/ridge-glass-set.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/ridge-glass-set-256.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "auto"
+          },
+          {
+            "src": "/products/lifestyle/oak-keepsake-box.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/oak-keepsake-box-256.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "auto"
+          },
+          {
+            "src": "/products/lifestyle/woven-market-basket.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/woven-market-basket-256.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "auto"
+          },
+          {
+            "src": "/products/lifestyle/maple-desk-tray.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/maple-desk-tray-256.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "auto"
+          }
+        ],
+        "firstVisibleProductImage": 1023.0999999940395,
+        "lcp": 1044,
+        "lcpInfo": {
+          "url": "https://shopflow-silk.vercel.app/products/lifestyle/hand-glazed-mug-pair-256.webp",
+          "size": 40070,
+          "element": "<img class=\"product-image\" src=\"/products/lifestyle/hand-glazed-mug-pair.webp\" alt=\"Hand-glazed Mug Pair\" width=\"800\" height=\"800\" loading=\"eager\" decoding=\"async\" fetchpriority=\"high\">"
+        },
+        "cls": 0.0004069452649444874,
+        "layoutShifts": [
+          {
+            "value": 0.000212939252186214,
+            "startTime": 2142.5,
+            "sources": [
+              {
+                "node": "<nav aria-label=\"Main navigation\"><a href=\"/\">Home</a><a href=\"/shop\">Shop</a><a aria-current=\"page\" href=\"/new\">New in</a><a href=\"/popular\">Bestsellers</a><a href=\"/help\">Help</a",
+                "previousRect": {
+                  "x": 366.359375,
+                  "y": 16.9375,
+                  "width": 744.75,
+                  "height": 26.734375
+                },
+                "currentRect": {
+                  "x": 354.59375,
+                  "y": 16.9375,
+                  "width": 763.578125,
+                  "height": 26.734375
+                }
+              },
+              {
+                "node": "<nav aria-label=\"Footer navigation\"><a href=\"/shop\">Shop</a><a href=\"/new\">New in</a><a href=\"/popular\">Bestsellers</a><a href=\"/help\">Help</a><a href=\"/orders\">Orders</a><a href=\"",
+                "previousRect": {
+                  "x": 919.828125,
+                  "y": 867.671875,
+                  "width": 400.96875,
+                  "height": 21.75
+                },
+                "currentRect": {
+                  "x": 911.03125,
+                  "y": 867.671875,
+                  "width": 408.96875,
+                  "height": 21.75
+                }
+              },
+              {
+                "node": "<div class=\"header-actions\"><a href=\"/sign-in\">Sign in</a><a class=\"cart-link\" aria-label=\"Cart, 0 items\" href=\"/cart\"><svg class=\"cart-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"",
+                "previousRect": {
+                  "x": 1150.75,
+                  "y": 16.625,
+                  "width": 155.34375,
+                  "height": 27.359375
+                },
+                "currentRect": {
+                  "x": 1146.859375,
+                  "y": 16.625,
+                  "width": 159.234375,
+                  "height": 27.359375
+                }
+              },
+              {
+                "node": null,
+                "previousRect": {
+                  "x": 1052.734375,
+                  "y": 869.671875,
+                  "width": 73.359375,
+                  "height": 20
+                },
+                "currentRect": {
+                  "x": 1044.890625,
+                  "y": 867.671875,
+                  "width": 75,
+                  "height": 20
+                }
+              },
+              {
+                "node": null,
+                "previousRect": {
+                  "x": 980.875,
+                  "y": 869.671875,
+                  "width": 45.859375,
+                  "height": 20
+                },
+                "currentRect": {
+                  "x": 972.65625,
+                  "y": 867.671875,
+                  "width": 46.234375,
+                  "height": 20
+                }
+              }
+            ]
+          },
+          {
+            "value": 0.00019400601275827335,
+            "startTime": 2172.0999999940395,
+            "sources": [
+              {
+                "node": "<nav aria-label=\"Main navigation\"><a href=\"/\">Home</a><a href=\"/shop\">Shop</a><a aria-current=\"page\" href=\"/new\">New in</a><a href=\"/popular\">Bestsellers</a><a href=\"/help\">Help</a",
+                "previousRect": {
+                  "x": 354.59375,
+                  "y": 16.9375,
+                  "width": 763.578125,
+                  "height": 26.734375
+                },
+                "currentRect": {
+                  "x": 345.796875,
+                  "y": 16.9375,
+                  "width": 763.578125,
+                  "height": 26.734375
+                }
+              },
+              {
+                "node": null,
+                "previousRect": {
+                  "x": 610.734375,
+                  "y": 133.125,
+                  "width": 218.53125,
+                  "height": 57
+                },
+                "currentRect": {
+                  "x": 609.3125,
+                  "y": 128.125,
+                  "width": 221.375,
+                  "height": 57
+                }
+              },
+              {
+                "node": null,
+                "previousRect": {
+                  "x": 184.5625,
+                  "y": 11.109375,
+                  "width": 144,
+                  "height": 43
+                },
+                "currentRect": {
+                  "x": 184.5625,
+                  "y": 8.109375,
+                  "width": 126,
+                  "height": 43
+                }
+              }
+            ]
+          }
+        ],
+        "heroLoaded": false,
+        "homeHref": "/",
+        "homeCurrent": null,
+        "logoLinks": 2,
+        "viewportWidth": 1440,
+        "documentWidth": 1440,
+        "responseStart": 152.40000000596046,
+        "domContentLoaded": 1023.5999999940395,
+        "productRequestCount": 0
+      },
+      "api": {
+        "requests": 2,
+        "completed": 2,
+        "responsesWithCacheEvidence": [
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "requestServedFromCache": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "requestServedFromCache": false,
+            "status": 200
+          }
+        ]
+      },
+      "warmup": null,
+      "afterApi": {
+        "cards": 10,
+        "loadedProductImages": 10,
+        "cls": 0.0004069452649444874,
+        "layoutShifts": [
+          {
+            "value": 0.000212939252186214,
+            "startTime": 2142.5,
+            "sources": [
+              {
+                "node": "<nav aria-label=\"Main navigation\"><a href=\"/\">Home</a><a href=\"/shop\">Shop</a><a aria-current=\"page\" href=\"/new\">New in</a><a href=\"/popular\">Bestsellers</a><a href=\"/help\">Help</a",
+                "previousRect": {
+                  "x": 366.359375,
+                  "y": 16.9375,
+                  "width": 744.75,
+                  "height": 26.734375
+                },
+                "currentRect": {
+                  "x": 354.59375,
+                  "y": 16.9375,
+                  "width": 763.578125,
+                  "height": 26.734375
+                }
+              },
+              {
+                "node": "<nav aria-label=\"Footer navigation\"><a href=\"/shop\">Shop</a><a href=\"/new\">New in</a><a href=\"/popular\">Bestsellers</a><a href=\"/help\">Help</a><a href=\"/orders\">Orders</a><a href=\"",
+                "previousRect": {
+                  "x": 919.828125,
+                  "y": 867.671875,
+                  "width": 400.96875,
+                  "height": 21.75
+                },
+                "currentRect": {
+                  "x": 911.03125,
+                  "y": 867.671875,
+                  "width": 408.96875,
+                  "height": 21.75
+                }
+              },
+              {
+                "node": "<div class=\"header-actions\"><a href=\"/sign-in\">Sign in</a><a class=\"cart-link\" aria-label=\"Cart, 0 items\" href=\"/cart\"><svg class=\"cart-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"",
+                "previousRect": {
+                  "x": 1150.75,
+                  "y": 16.625,
+                  "width": 155.34375,
+                  "height": 27.359375
+                },
+                "currentRect": {
+                  "x": 1146.859375,
+                  "y": 16.625,
+                  "width": 159.234375,
+                  "height": 27.359375
+                }
+              },
+              {
+                "node": null,
+                "previousRect": {
+                  "x": 1052.734375,
+                  "y": 869.671875,
+                  "width": 73.359375,
+                  "height": 20
+                },
+                "currentRect": {
+                  "x": 1044.890625,
+                  "y": 867.671875,
+                  "width": 75,
+                  "height": 20
+                }
+              },
+              {
+                "node": null,
+                "previousRect": {
+                  "x": 980.875,
+                  "y": 869.671875,
+                  "width": 45.859375,
+                  "height": 20
+                },
+                "currentRect": {
+                  "x": 972.65625,
+                  "y": 867.671875,
+                  "width": 46.234375,
+                  "height": 20
+                }
+              }
+            ]
+          },
+          {
+            "value": 0.00019400601275827335,
+            "startTime": 2172.0999999940395,
+            "sources": [
+              {
+                "node": "<nav aria-label=\"Main navigation\"><a href=\"/\">Home</a><a href=\"/shop\">Shop</a><a aria-current=\"page\" href=\"/new\">New in</a><a href=\"/popular\">Bestsellers</a><a href=\"/help\">Help</a",
+                "previousRect": {
+                  "x": 354.59375,
+                  "y": 16.9375,
+                  "width": 763.578125,
+                  "height": 26.734375
+                },
+                "currentRect": {
+                  "x": 345.796875,
+                  "y": 16.9375,
+                  "width": 763.578125,
+                  "height": 26.734375
+                }
+              },
+              {
+                "node": null,
+                "previousRect": {
+                  "x": 610.734375,
+                  "y": 133.125,
+                  "width": 218.53125,
+                  "height": 57
+                },
+                "currentRect": {
+                  "x": 609.3125,
+                  "y": 128.125,
+                  "width": 221.375,
+                  "height": 57
+                }
+              },
+              {
+                "node": null,
+                "previousRect": {
+                  "x": 184.5625,
+                  "y": 11.109375,
+                  "width": 144,
+                  "height": 43
+                },
+                "currentRect": {
+                  "x": 184.5625,
+                  "y": 8.109375,
+                  "width": 126,
+                  "height": 43
+                }
+              }
+            ]
+          }
+        ],
+        "uiStableAtMs": 63905.29999998212,
+        "lcp": 1044,
+        "lcpInfo": {
+          "url": "https://shopflow-silk.vercel.app/products/lifestyle/hand-glazed-mug-pair-256.webp",
+          "size": 40070,
+          "element": "<img class=\"product-image\" src=\"/products/lifestyle/hand-glazed-mug-pair.webp\" alt=\"Hand-glazed Mug Pair\" width=\"800\" height=\"800\" loading=\"eager\" decoding=\"async\" fetchpriority=\"high\">"
+        },
+        "localCatalogCached": true
+      },
+      "widthChecks": [],
+      "failedRequests": [],
+      "abortedRequests": [],
+      "consoleErrors": [],
+      "screenshot": null
+    },
+    {
+      "route": "/new",
+      "device": "desktop",
+      "run": 3,
+      "cacheMode": "cold",
+      "apiDelayMs": 60000,
+      "navigationStartedAt": "2026-12-29T08:00:38.780Z",
+      "elapsedTo2500CaptureMs": 2501.300000011921,
+      "at2500": {
+        "captureElapsedMs": 2501.300000011921,
+        "title": "New arrivals | ShopFlow",
+        "cards": 10,
+        "productImagesInHTML": 10,
+        "visibleProductImages": 10,
+        "loadedVisibleProductImages": 10,
+        "visibleImageDetails": [
+          {
+            "src": "/products/lifestyle/brass-click-pen.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/brass-click-pen-256.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/weekly-desk-planner.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/weekly-desk-planner-256.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/field-notes-journal.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/field-notes-journal-256.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/stoneware-breakfast-bowl.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/stoneware-breakfast-bowl-256.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/maple-serving-board.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/maple-serving-board-256.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/hand-glazed-mug-pair.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/hand-glazed-mug-pair-256.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/ridge-glass-set.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/ridge-glass-set-256.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "auto"
+          },
+          {
+            "src": "/products/lifestyle/oak-keepsake-box.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/oak-keepsake-box-256.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "auto"
+          },
+          {
+            "src": "/products/lifestyle/woven-market-basket.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/woven-market-basket-256.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "auto"
+          },
+          {
+            "src": "/products/lifestyle/maple-desk-tray.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/maple-desk-tray-256.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "auto"
+          }
+        ],
+        "firstVisibleProductImage": 1016.6999999880791,
+        "lcp": 1044,
+        "lcpInfo": {
+          "url": "https://shopflow-silk.vercel.app/products/lifestyle/hand-glazed-mug-pair-256.webp",
+          "size": 40070,
+          "element": "<img class=\"product-image\" src=\"/products/lifestyle/hand-glazed-mug-pair.webp\" alt=\"Hand-glazed Mug Pair\" width=\"800\" height=\"800\" loading=\"eager\" decoding=\"async\" fetchpriority=\"high\">"
+        },
+        "cls": 0.0004062560783982768,
+        "layoutShifts": [
+          {
+            "value": 0.000212939252186214,
+            "startTime": 1909,
+            "sources": [
+              {
+                "node": "<nav aria-label=\"Main navigation\"><a href=\"/\">Home</a><a href=\"/shop\">Shop</a><a aria-current=\"page\" href=\"/new\">New in</a><a href=\"/popular\">Bestsellers</a><a href=\"/help\">Help</a",
+                "previousRect": {
+                  "x": 366.359375,
+                  "y": 16.9375,
+                  "width": 744.75,
+                  "height": 26.734375
+                },
+                "currentRect": {
+                  "x": 354.59375,
+                  "y": 16.9375,
+                  "width": 763.5625,
+                  "height": 26.734375
+                }
+              },
+              {
+                "node": "<nav aria-label=\"Footer navigation\"><a href=\"/shop\">Shop</a><a href=\"/new\">New in</a><a href=\"/popular\">Bestsellers</a><a href=\"/help\">Help</a><a href=\"/orders\">Orders</a><a href=\"",
+                "previousRect": {
+                  "x": 919.828125,
+                  "y": 867.671875,
+                  "width": 400.96875,
+                  "height": 21.75
+                },
+                "currentRect": {
+                  "x": 911.03125,
+                  "y": 867.671875,
+                  "width": 408.96875,
+                  "height": 21.75
+                }
+              },
+              {
+                "node": "<div class=\"header-actions\"><a href=\"/sign-in\">Sign in</a><a class=\"cart-link\" aria-label=\"Cart, 0 items\" href=\"/cart\"><svg class=\"cart-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"",
+                "previousRect": {
+                  "x": 1150.75,
+                  "y": 16.625,
+                  "width": 155.34375,
+                  "height": 27.359375
+                },
+                "currentRect": {
+                  "x": 1146.859375,
+                  "y": 16.625,
+                  "width": 159.234375,
+                  "height": 27.359375
+                }
+              },
+              {
+                "node": null,
+                "previousRect": {
+                  "x": 1052.734375,
+                  "y": 869.671875,
+                  "width": 73.359375,
+                  "height": 20
+                },
+                "currentRect": {
+                  "x": 1044.890625,
+                  "y": 867.671875,
+                  "width": 75,
+                  "height": 20
+                }
+              },
+              {
+                "node": null,
+                "previousRect": {
+                  "x": 980.875,
+                  "y": 869.671875,
+                  "width": 45.859375,
+                  "height": 20
+                },
+                "currentRect": {
+                  "x": 972.65625,
+                  "y": 867.671875,
+                  "width": 46.234375,
+                  "height": 20
+                }
+              }
+            ]
+          },
+          {
+            "value": 0.00019331682621206279,
+            "startTime": 2091.4000000059605,
+            "sources": [
+              {
+                "node": "<nav aria-label=\"Main navigation\"><a href=\"/\">Home</a><a href=\"/shop\">Shop</a><a aria-current=\"page\" href=\"/new\">New in</a><a href=\"/popular\">Bestsellers</a><a href=\"/help\">Help</a",
+                "previousRect": {
+                  "x": 354.59375,
+                  "y": 16.9375,
+                  "width": 763.5625,
+                  "height": 26.734375
+                },
+                "currentRect": {
+                  "x": 345.828125,
+                  "y": 16.9375,
+                  "width": 763.5625,
+                  "height": 26.734375
+                }
+              },
+              {
+                "node": null,
+                "previousRect": {
+                  "x": 610.734375,
+                  "y": 133.125,
+                  "width": 218.53125,
+                  "height": 57
+                },
+                "currentRect": {
+                  "x": 609.328125,
+                  "y": 128.125,
+                  "width": 221.328125,
+                  "height": 57
+                }
+              },
+              {
+                "node": null,
+                "previousRect": {
+                  "x": 184.5625,
+                  "y": 11.109375,
+                  "width": 144,
+                  "height": 43
+                },
+                "currentRect": {
+                  "x": 184.5625,
+                  "y": 8.109375,
+                  "width": 126,
+                  "height": 43
+                }
+              }
+            ]
+          }
+        ],
+        "heroLoaded": false,
+        "homeHref": "/",
+        "homeCurrent": null,
+        "logoLinks": 2,
+        "viewportWidth": 1440,
+        "documentWidth": 1440,
+        "responseStart": 157.90000000596046,
+        "domContentLoaded": 1017,
+        "productRequestCount": 0
+      },
+      "api": {
+        "requests": 2,
+        "completed": 2,
+        "responsesWithCacheEvidence": [
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "requestServedFromCache": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "requestServedFromCache": false,
+            "status": 200
+          }
+        ]
+      },
+      "warmup": null,
+      "afterApi": {
+        "cards": 10,
+        "loadedProductImages": 10,
+        "cls": 0.0004062560783982768,
+        "layoutShifts": [
+          {
+            "value": 0.000212939252186214,
+            "startTime": 1909,
+            "sources": [
+              {
+                "node": "<nav aria-label=\"Main navigation\"><a href=\"/\">Home</a><a href=\"/shop\">Shop</a><a aria-current=\"page\" href=\"/new\">New in</a><a href=\"/popular\">Bestsellers</a><a href=\"/help\">Help</a",
+                "previousRect": {
+                  "x": 366.359375,
+                  "y": 16.9375,
+                  "width": 744.75,
+                  "height": 26.734375
+                },
+                "currentRect": {
+                  "x": 354.59375,
+                  "y": 16.9375,
+                  "width": 763.5625,
+                  "height": 26.734375
+                }
+              },
+              {
+                "node": "<nav aria-label=\"Footer navigation\"><a href=\"/shop\">Shop</a><a href=\"/new\">New in</a><a href=\"/popular\">Bestsellers</a><a href=\"/help\">Help</a><a href=\"/orders\">Orders</a><a href=\"",
+                "previousRect": {
+                  "x": 919.828125,
+                  "y": 867.671875,
+                  "width": 400.96875,
+                  "height": 21.75
+                },
+                "currentRect": {
+                  "x": 911.03125,
+                  "y": 867.671875,
+                  "width": 408.96875,
+                  "height": 21.75
+                }
+              },
+              {
+                "node": "<div class=\"header-actions\"><a href=\"/sign-in\">Sign in</a><a class=\"cart-link\" aria-label=\"Cart, 0 items\" href=\"/cart\"><svg class=\"cart-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"",
+                "previousRect": {
+                  "x": 1150.75,
+                  "y": 16.625,
+                  "width": 155.34375,
+                  "height": 27.359375
+                },
+                "currentRect": {
+                  "x": 1146.859375,
+                  "y": 16.625,
+                  "width": 159.234375,
+                  "height": 27.359375
+                }
+              },
+              {
+                "node": null,
+                "previousRect": {
+                  "x": 1052.734375,
+                  "y": 869.671875,
+                  "width": 73.359375,
+                  "height": 20
+                },
+                "currentRect": {
+                  "x": 1044.890625,
+                  "y": 867.671875,
+                  "width": 75,
+                  "height": 20
+                }
+              },
+              {
+                "node": null,
+                "previousRect": {
+                  "x": 980.875,
+                  "y": 869.671875,
+                  "width": 45.859375,
+                  "height": 20
+                },
+                "currentRect": {
+                  "x": 972.65625,
+                  "y": 867.671875,
+                  "width": 46.234375,
+                  "height": 20
+                }
+              }
+            ]
+          },
+          {
+            "value": 0.00019331682621206279,
+            "startTime": 2091.4000000059605,
+            "sources": [
+              {
+                "node": "<nav aria-label=\"Main navigation\"><a href=\"/\">Home</a><a href=\"/shop\">Shop</a><a aria-current=\"page\" href=\"/new\">New in</a><a href=\"/popular\">Bestsellers</a><a href=\"/help\">Help</a",
+                "previousRect": {
+                  "x": 354.59375,
+                  "y": 16.9375,
+                  "width": 763.5625,
+                  "height": 26.734375
+                },
+                "currentRect": {
+                  "x": 345.828125,
+                  "y": 16.9375,
+                  "width": 763.5625,
+                  "height": 26.734375
+                }
+              },
+              {
+                "node": null,
+                "previousRect": {
+                  "x": 610.734375,
+                  "y": 133.125,
+                  "width": 218.53125,
+                  "height": 57
+                },
+                "currentRect": {
+                  "x": 609.328125,
+                  "y": 128.125,
+                  "width": 221.328125,
+                  "height": 57
+                }
+              },
+              {
+                "node": null,
+                "previousRect": {
+                  "x": 184.5625,
+                  "y": 11.109375,
+                  "width": 144,
+                  "height": 43
+                },
+                "currentRect": {
+                  "x": 184.5625,
+                  "y": 8.109375,
+                  "width": 126,
+                  "height": 43
+                }
+              }
+            ]
+          }
+        ],
+        "uiStableAtMs": 63366.09999999404,
+        "lcp": 1044,
+        "lcpInfo": {
+          "url": "https://shopflow-silk.vercel.app/products/lifestyle/hand-glazed-mug-pair-256.webp",
+          "size": 40070,
+          "element": "<img class=\"product-image\" src=\"/products/lifestyle/hand-glazed-mug-pair.webp\" alt=\"Hand-glazed Mug Pair\" width=\"800\" height=\"800\" loading=\"eager\" decoding=\"async\" fetchpriority=\"high\">"
+        },
+        "localCatalogCached": true
+      },
+      "widthChecks": [],
+      "failedRequests": [],
+      "abortedRequests": [],
+      "consoleErrors": [],
+      "screenshot": null
+    }
+  ]
+}

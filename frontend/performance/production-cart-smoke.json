@@ -1,0 +1,149 @@
+{
+  "createdAt": "2026-12-29T08:02:25.448Z",
+  "baseUrl": "https://shopflow-silk.vercel.app",
+  "scope": "read-only live API requests; cart changes stayed in browser localStorage; checkout was not submitted",
+  "tests": {
+    "before": {
+      "cards": 20,
+      "productName": "Olive Stoneware Vase",
+      "unitPrice": "$48.00",
+      "cartLabel": "Cart, 0 items"
+    },
+    "afterAdd": {
+      "cartLabel": "Cart, 1 item",
+      "storedCart": "{\"1\":1}"
+    },
+    "afterPlus": {
+      "quantity": "2",
+      "storedCart": "{\"1\":2}"
+    },
+    "afterRefresh": {
+      "quantity": "2",
+      "cartLabel": "Cart, 2 items"
+    },
+    "cart": {
+      "name": "Olive Stoneware Vase",
+      "quantity": "2",
+      "rowTotal": "$96.00",
+      "subtotal": "$96.00",
+      "checkoutControl": "Sign in to check out"
+    },
+    "afterMinus": {
+      "quantity": "1",
+      "subtotal": "$48.00"
+    },
+    "afterRemove": {
+      "storedCart": "{}",
+      "emptyState": "Your cart is empty.Explore the collection",
+      "cartLabel": "Cart, 0 items"
+    },
+    "homeNavigation": [
+      {
+        "route": "/shop",
+        "homeHref": "/",
+        "returnedToHome": true
+      },
+      {
+        "route": "/new",
+        "homeHref": "/",
+        "returnedToHome": true
+      },
+      {
+        "route": "/popular",
+        "homeHref": "/",
+        "returnedToHome": true
+      },
+      {
+        "route": "/about",
+        "homeHref": "/",
+        "returnedToHome": true
+      }
+    ],
+    "logoReturnedToHome": true
+  },
+  "apiRequests": [
+    {
+      "requestId": "55394.114",
+      "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+      "method": "GET"
+    },
+    {
+      "requestId": "55394.115",
+      "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+      "method": "GET"
+    },
+    {
+      "requestId": "55394.263",
+      "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+      "method": "GET"
+    },
+    {
+      "requestId": "55394.264",
+      "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+      "method": "GET"
+    },
+    {
+      "requestId": "55394.328",
+      "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+      "method": "GET"
+    },
+    {
+      "requestId": "55394.329",
+      "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+      "method": "GET"
+    },
+    {
+      "requestId": "55394.474",
+      "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+      "method": "GET"
+    },
+    {
+      "requestId": "55394.475",
+      "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+      "method": "GET"
+    },
+    {
+      "requestId": "55394.626",
+      "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+      "method": "GET"
+    },
+    {
+      "requestId": "55394.627",
+      "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+      "method": "GET"
+    },
+    {
+      "requestId": "55394.762",
+      "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+      "method": "GET"
+    },
+    {
+      "requestId": "55394.763",
+      "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+      "method": "GET"
+    },
+    {
+      "requestId": "55394.880",
+      "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+      "method": "GET"
+    },
+    {
+      "requestId": "55394.881",
+      "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+      "method": "GET"
+    },
+    {
+      "requestId": "55394.1055",
+      "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+      "method": "GET"
+    },
+    {
+      "requestId": "55394.1056",
+      "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+      "method": "GET"
+    }
+  ],
+  "noOrderRequest": true,
+  "failedRequests": [],
+  "abortedRequests": []
+}

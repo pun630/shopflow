@@ -42,9 +42,9 @@
 
 รีเฟรช snapshot จาก Production API อีกครั้ง วันที่ `2026-12-29T06:22:45.525Z` แล้วตรวจเทียบ GET จริง: สินค้า 20/20 รายการและรายการขายดี 20/20 รายการตรงกัน (ชื่อ หมวด ราคา สต็อก สถานะ และวันที่สร้าง) ไม่มีความต่างในฟิลด์สินค้าหลัก; `sales_count` ของสินค้าทั่วไปถูกเติมจาก endpoint ขายดีตามการออกแบบ Build หลังรีเฟรชผ่าน และ Backend ผ่าน 8 tests
 
-โค้ดและ build พร้อมสำหรับขั้น Deploy ไม่มีการ Deploy, Push GitHub หรือสร้าง order จริงในการตรวจนี้ ไม่มี dependency หรือบริการเสียเงินเพิ่ม การปล่อย production ยังไม่ได้ทำ
+สถานะในรอบตรวจเดิมก่อน Deploy: build พร้อมแต่ยังไม่มีการ Deploy หรือ Push และไม่มี order จริง. ข้อความนี้เป็นประวัติของรอบนั้น; สถานะล่าสุดอยู่ในหัวข้อ “ผล Production หลัง Deploy” ด้านล่าง
 
-Build ที่เปิดให้ทดสอบในเครื่องใช้ API `http://localhost:8000/api` เพื่อเชื่อม Django local การตั้งค่า environment ใน Vercel ไม่ได้ตรวจในรอบนี้ เพราะไม่ได้ Deploy หรือ Push ดังนั้นก่อน build production ต้องให้ `NEXT_PUBLIC_API_URL` ชี้ไป `https://shopflow-api-15fd.onrender.com/api`
+ข้อจำกัดในรอบตรวจเดิม: local build ใช้ API `http://localhost:8000/api` และยังไม่ได้ตรวจ environment ของ Vercel. ในรอบล่าสุด Network requests จาก Production ไป `https://shopflow-api-15fd.onrender.com/api` ตามที่ระบุไว้ด้านล่าง
 
 ## ไฟล์หลักฐาน
 
@@ -54,3 +54,21 @@ Build ที่เปิดให้ทดสอบในเครื่อง�
 - `screenshots/storefront-mobile-home.png` และ `screenshots/storefront-desktop-home.png` แสดงหน้า Home และเมนู
 
 ทำซ้ำการรีเฟรช snapshot ด้วย `npm run snapshot:catalog` ใน `frontend/` โดยตั้ง `NEXT_PUBLIC_API_URL` ให้ชี้ API ที่ต้องการอ่าน แล้วรัน `npm run build`
+
+## ผล Production หลัง Deploy — 29 ธันวาคม 2026
+
+**Production source commit `0a9ad54` Deploy ผ่านที่ `https://shopflow-silk.vercel.app`.** ตารางก่อนหน้าด้านบนเป็นผล baseline/local production-build artifact ตามที่ระบุ ไม่ใช่ค่าจาก Production URL. ผลด้านล่างเป็นการวัด Production URL จริงด้วย Chrome/CDP บน 4G จำลองที่ latency 150 ms, download 200,000 B/s และ upload 93,750 B/s.
+
+| Cache mode | รอบ | LCP median / max | รูปสินค้าแรก median / max | รูปที่อยู่ในจอครบ | CLS max หลัง API |
+|---|---:|---:|---:|---:|---:|
+| Cold browser cache | 24 | 1,156 / 2,148 ms | 939 / 1,730 ms | 24/24 | 0.085839 |
+| Warm browser cache | 24 | 376 / 540 ms | 341 / 472 ms | 24/24 | 0.085461 |
+| Incognito cold | 24 | 1,024 / 2,008 ms | 862 / 1,389 ms | 24/24 | 0.085839 |
+| API delay 15 s | 24 | 1,316 / 2,100 ms | 1,001 / 1,639 ms | 24/24 | 0.085839 |
+| API delay 60 s | 24 | 1,264 / 1,780 ms | 1,060 / 1,428 ms | 24/24 | 0.000821 |
+
+จุดเก็บ 2,500 ms ใช้ `performance.timeOrigin` จาก navigation จริง และบันทึกอยู่ในช่วง 2,499.7–2,504.6 ms ในเมทริกซ์หลัก. Warm cache ยืนยันจาก CDP `requestServedFromCache` 705 ครั้ง และ prewarm รูปได้ 246/246. ใน API-delay 15 s UI stable median/max 18,908/19,858 ms; ใน API-delay 60 s 63,883/64,743 ms หลังปล่อย GET ไปยัง Render. ไม่มีการเขียนข้อมูล Production.
+
+Production snapshot ตรวจเทียบกับ API สด: main 20/20 และ popular 20/20 ตรงกัน. Django test database ผ่าน 8/8 tests, Local Mock flow ผ่าน 9 กรณีรวม duplicate checkout click, price race, staff scope, logout race และ 503/retry. Production cart smoke ใช้ GET เท่านั้นและไม่สร้าง order. Production checkout จริงยัง NOT TESTED ตามข้อห้ามสร้างออเดอร์.
+
+หลักฐานรอบล่าสุดอยู่ใน `production-final-cold.json`, `production-final-warm.json`, `production-final-incognito.json`, `production-final-delay15-*.json`, `production-final-delay60-*.json`, `production-cart-smoke.json` และ `storefront-flows.json`; ภาพคือ `screenshots/production-cold-mobile.png` และ `screenshots/production-cold-desktop.png`. รายงานฉบับเต็ม: `docs/PRODUCTION_ACCEPTANCE_REPORT.md`.

@@ -1,0 +1,1851 @@
+{
+  "createdAt": "2026-12-29T08:01:42.321Z",
+  "baseUrl": "https://shopflow-silk.vercel.app",
+  "apiBase": "https://shopflow-api-15fd.onrender.com/api",
+  "cacheMode": "cold",
+  "browserIncognito": false,
+  "runs": 3,
+  "apiDelayMs": 60000,
+  "network": "4G emulation: 150 ms latency, 200000 B/s download, 93750 B/s upload",
+  "routes": [
+    "/popular"
+  ],
+  "devices": [
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844,
+      "scale": 2
+    },
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900,
+      "scale": 1
+    }
+  ],
+  "viewportWidths": [
+    320,
+    390,
+    565,
+    566,
+    768,
+    980,
+    981,
+    1440
+  ],
+  "tests": [
+    {
+      "route": "/popular",
+      "device": "mobile",
+      "run": 1,
+      "cacheMode": "cold",
+      "apiDelayMs": 60000,
+      "navigationStartedAt": "2026-12-29T07:55:19.731Z",
+      "elapsedTo2500CaptureMs": 2501.7999999821186,
+      "at2500": {
+        "captureElapsedMs": 2501.7999999821186,
+        "title": "Bestsellers | ShopFlow",
+        "cards": 5,
+        "productImagesInHTML": 5,
+        "visibleProductImages": 5,
+        "loadedVisibleProductImages": 5,
+        "visibleImageDetails": [
+          {
+            "src": "/products/lifestyle/arc-table-lamp.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/arc-table-lamp-400.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 179,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/brass-click-pen.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/brass-click-pen-400.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 179,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/olive-stoneware-vase.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/olive-stoneware-vase-400.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 179,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/everyday-linen-throw.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/everyday-linen-throw-400.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 179,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/maple-desk-tray.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/maple-desk-tray-400.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 179,
+            "fetchPriority": "high"
+          }
+        ],
+        "firstVisibleProductImage": 1328,
+        "lcp": 1340,
+        "lcpInfo": {
+          "url": "https://shopflow-silk.vercel.app/products/lifestyle/arc-table-lamp-400.webp",
+          "size": 26474,
+          "element": "<img class=\"product-image\" src=\"/products/lifestyle/arc-table-lamp.jpg\" alt=\"Arc Table Lamp\" width=\"800\" height=\"800\" loading=\"eager\" decoding=\"async\" fetchpriority=\"high\">"
+        },
+        "cls": 0.000131717227652292,
+        "layoutShifts": [
+          {
+            "value": 0.000131717227652292,
+            "startTime": 2375.399999976158,
+            "sources": [
+              {
+                "node": "<nav aria-label=\"Main navigation\"><a href=\"/\">Home</a><a href=\"/shop\">Shop</a><a href=\"/new\">New in</a><a aria-current=\"page\" href=\"/popular\">Bestsellers</a><a href=\"/help\">Help</a",
+                "previousRect": {
+                  "x": 33.515625,
+                  "y": 49,
+                  "width": 323.609375,
+                  "height": 17.390625
+                },
+                "currentRect": {
+                  "x": 27.109375,
+                  "y": 49,
+                  "width": 335.78125,
+                  "height": 17.390625
+                }
+              }
+            ]
+          }
+        ],
+        "heroLoaded": false,
+        "homeHref": "/",
+        "homeCurrent": null,
+        "logoLinks": 2,
+        "viewportWidth": 390,
+        "documentWidth": 390,
+        "responseStart": 245.7999999821186,
+        "domContentLoaded": 1328.5,
+        "productRequestCount": 0
+      },
+      "api": {
+        "requests": 2,
+        "completed": 2,
+        "responsesWithCacheEvidence": [
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "requestServedFromCache": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "requestServedFromCache": false,
+            "status": 200
+          }
+        ]
+      },
+      "warmup": null,
+      "afterApi": {
+        "cards": 5,
+        "loadedProductImages": 5,
+        "cls": 0.000131717227652292,
+        "layoutShifts": [
+          {
+            "value": 0.000131717227652292,
+            "startTime": 2375.399999976158,
+            "sources": [
+              {
+                "node": "<nav aria-label=\"Main navigation\"><a href=\"/\">Home</a><a href=\"/shop\">Shop</a><a href=\"/new\">New in</a><a aria-current=\"page\" href=\"/popular\">Bestsellers</a><a href=\"/help\">Help</a",
+                "previousRect": {
+                  "x": 33.515625,
+                  "y": 49,
+                  "width": 323.609375,
+                  "height": 17.390625
+                },
+                "currentRect": {
+                  "x": 27.109375,
+                  "y": 49,
+                  "width": 335.78125,
+                  "height": 17.390625
+                }
+              }
+            ]
+          }
+        ],
+        "uiStableAtMs": 63422.39999997616,
+        "lcp": 1340,
+        "lcpInfo": {
+          "url": "https://shopflow-silk.vercel.app/products/lifestyle/arc-table-lamp-400.webp",
+          "size": 26474,
+          "element": "<img class=\"product-image\" src=\"/products/lifestyle/arc-table-lamp.jpg\" alt=\"Arc Table Lamp\" width=\"800\" height=\"800\" loading=\"eager\" decoding=\"async\" fetchpriority=\"high\">"
+        },
+        "localCatalogCached": true
+      },
+      "widthChecks": [],
+      "failedRequests": [],
+      "abortedRequests": [],
+      "consoleErrors": [],
+      "screenshot": null
+    },
+    {
+      "route": "/popular",
+      "device": "mobile",
+      "run": 2,
+      "cacheMode": "cold",
+      "apiDelayMs": 60000,
+      "navigationStartedAt": "2026-12-29T07:56:23.191Z",
+      "elapsedTo2500CaptureMs": 2501.7999999821186,
+      "at2500": {
+        "captureElapsedMs": 2501.7999999821186,
+        "title": "Bestsellers | ShopFlow",
+        "cards": 5,
+        "productImagesInHTML": 5,
+        "visibleProductImages": 5,
+        "loadedVisibleProductImages": 5,
+        "visibleImageDetails": [
+          {
+            "src": "/products/lifestyle/arc-table-lamp.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/arc-table-lamp-400.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 179,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/brass-click-pen.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/brass-click-pen-400.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 179,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/olive-stoneware-vase.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/olive-stoneware-vase-400.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 179,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/everyday-linen-throw.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/everyday-linen-throw-400.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 179,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/maple-desk-tray.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/maple-desk-tray-400.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 179,
+            "fetchPriority": "high"
+          }
+        ],
+        "firstVisibleProductImage": 1222.7999999821186,
+        "lcp": 1228,
+        "lcpInfo": {
+          "url": "https://shopflow-silk.vercel.app/products/lifestyle/arc-table-lamp-400.webp",
+          "size": 26474,
+          "element": "<img class=\"product-image\" src=\"/products/lifestyle/arc-table-lamp.jpg\" alt=\"Arc Table Lamp\" width=\"800\" height=\"800\" loading=\"eager\" decoding=\"async\" fetchpriority=\"high\">"
+        },
+        "cls": 0.000131717227652292,
+        "layoutShifts": [
+          {
+            "value": 0.000131717227652292,
+            "startTime": 2295.2999999821186,
+            "sources": [
+              {
+                "node": "<nav aria-label=\"Main navigation\"><a href=\"/\">Home</a><a href=\"/shop\">Shop</a><a href=\"/new\">New in</a><a aria-current=\"page\" href=\"/popular\">Bestsellers</a><a href=\"/help\">Help</a",
+                "previousRect": {
+                  "x": 33.515625,
+                  "y": 49,
+                  "width": 323.609375,
+                  "height": 17.390625
+                },
+                "currentRect": {
+                  "x": 27.109375,
+                  "y": 49,
+                  "width": 335.78125,
+                  "height": 17.390625
+                }
+              }
+            ]
+          }
+        ],
+        "heroLoaded": false,
+        "homeHref": "/",
+        "homeCurrent": null,
+        "logoLinks": 2,
+        "viewportWidth": 390,
+        "documentWidth": 390,
+        "responseStart": 235.2999999821186,
+        "domContentLoaded": 1223.0999999940395,
+        "productRequestCount": 0
+      },
+      "api": {
+        "requests": 2,
+        "completed": 2,
+        "responsesWithCacheEvidence": [
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "requestServedFromCache": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "requestServedFromCache": false,
+            "status": 200
+          }
+        ]
+      },
+      "warmup": null,
+      "afterApi": {
+        "cards": 5,
+        "loadedProductImages": 5,
+        "cls": 0.000131717227652292,
+        "layoutShifts": [
+          {
+            "value": 0.000131717227652292,
+            "startTime": 2295.2999999821186,
+            "sources": [
+              {
+                "node": "<nav aria-label=\"Main navigation\"><a href=\"/\">Home</a><a href=\"/shop\">Shop</a><a href=\"/new\">New in</a><a aria-current=\"page\" href=\"/popular\">Bestsellers</a><a href=\"/help\">Help</a",
+                "previousRect": {
+                  "x": 33.515625,
+                  "y": 49,
+                  "width": 323.609375,
+                  "height": 17.390625
+                },
+                "currentRect": {
+                  "x": 27.109375,
+                  "y": 49,
+                  "width": 335.78125,
+                  "height": 17.390625
+                }
+              }
+            ]
+          }
+        ],
+        "uiStableAtMs": 63392.29999998212,
+        "lcp": 1228,
+        "lcpInfo": {
+          "url": "https://shopflow-silk.vercel.app/products/lifestyle/arc-table-lamp-400.webp",
+          "size": 26474,
+          "element": "<img class=\"product-image\" src=\"/products/lifestyle/arc-table-lamp.jpg\" alt=\"Arc Table Lamp\" width=\"800\" height=\"800\" loading=\"eager\" decoding=\"async\" fetchpriority=\"high\">"
+        },
+        "localCatalogCached": true
+      },
+      "widthChecks": [],
+      "failedRequests": [],
+      "abortedRequests": [],
+      "consoleErrors": [],
+      "screenshot": null
+    },
+    {
+      "route": "/popular",
+      "device": "mobile",
+      "run": 3,
+      "cacheMode": "cold",
+      "apiDelayMs": 60000,
+      "navigationStartedAt": "2026-12-29T07:57:26.610Z",
+      "elapsedTo2500CaptureMs": 2501.4000000059605,
+      "at2500": {
+        "captureElapsedMs": 2501.4000000059605,
+        "title": "Bestsellers | ShopFlow",
+        "cards": 5,
+        "productImagesInHTML": 5,
+        "visibleProductImages": 5,
+        "loadedVisibleProductImages": 5,
+        "visibleImageDetails": [
+          {
+            "src": "/products/lifestyle/arc-table-lamp.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/arc-table-lamp-400.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 179,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/brass-click-pen.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/brass-click-pen-400.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 179,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/olive-stoneware-vase.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/olive-stoneware-vase-400.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 179,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/everyday-linen-throw.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/everyday-linen-throw-400.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 179,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/maple-desk-tray.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/maple-desk-tray-400.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 179,
+            "fetchPriority": "high"
+          }
+        ],
+        "firstVisibleProductImage": 1093.5,
+        "lcp": 1112,
+        "lcpInfo": {
+          "url": "https://shopflow-silk.vercel.app/products/lifestyle/arc-table-lamp-400.webp",
+          "size": 26474,
+          "element": "<img class=\"product-image\" src=\"/products/lifestyle/arc-table-lamp.jpg\" alt=\"Arc Table Lamp\" width=\"800\" height=\"800\" loading=\"eager\" decoding=\"async\" fetchpriority=\"high\">"
+        },
+        "cls": 0.000131717227652292,
+        "layoutShifts": [
+          {
+            "value": 0.000131717227652292,
+            "startTime": 2207.699999988079,
+            "sources": [
+              {
+                "node": "<nav aria-label=\"Main navigation\"><a href=\"/\">Home</a><a href=\"/shop\">Shop</a><a href=\"/new\">New in</a><a aria-current=\"page\" href=\"/popular\">Bestsellers</a><a href=\"/help\">Help</a",
+                "previousRect": {
+                  "x": 33.515625,
+                  "y": 49,
+                  "width": 323.609375,
+                  "height": 17.390625
+                },
+                "currentRect": {
+                  "x": 27.109375,
+                  "y": 49,
+                  "width": 335.78125,
+                  "height": 17.390625
+                }
+              }
+            ]
+          }
+        ],
+        "heroLoaded": false,
+        "homeHref": "/",
+        "homeCurrent": null,
+        "logoLinks": 2,
+        "viewportWidth": 390,
+        "documentWidth": 390,
+        "responseStart": 238,
+        "domContentLoaded": 1038.2999999821186,
+        "productRequestCount": 0
+      },
+      "api": {
+        "requests": 2,
+        "completed": 2,
+        "responsesWithCacheEvidence": [
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "requestServedFromCache": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "requestServedFromCache": false,
+            "status": 200
+          }
+        ]
+      },
+      "warmup": null,
+      "afterApi": {
+        "cards": 5,
+        "loadedProductImages": 5,
+        "cls": 0.000131717227652292,
+        "layoutShifts": [
+          {
+            "value": 0.000131717227652292,
+            "startTime": 2207.699999988079,
+            "sources": [
+              {
+                "node": "<nav aria-label=\"Main navigation\"><a href=\"/\">Home</a><a href=\"/shop\">Shop</a><a href=\"/new\">New in</a><a aria-current=\"page\" href=\"/popular\">Bestsellers</a><a href=\"/help\">Help</a",
+                "previousRect": {
+                  "x": 33.515625,
+                  "y": 49,
+                  "width": 323.609375,
+                  "height": 17.390625
+                },
+                "currentRect": {
+                  "x": 27.109375,
+                  "y": 49,
+                  "width": 335.78125,
+                  "height": 17.390625
+                }
+              }
+            ]
+          }
+        ],
+        "uiStableAtMs": 64002.29999998212,
+        "lcp": 1112,
+        "lcpInfo": {
+          "url": "https://shopflow-silk.vercel.app/products/lifestyle/arc-table-lamp-400.webp",
+          "size": 26474,
+          "element": "<img class=\"product-image\" src=\"/products/lifestyle/arc-table-lamp.jpg\" alt=\"Arc Table Lamp\" width=\"800\" height=\"800\" loading=\"eager\" decoding=\"async\" fetchpriority=\"high\">"
+        },
+        "localCatalogCached": true
+      },
+      "widthChecks": [],
+      "failedRequests": [],
+      "abortedRequests": [],
+      "consoleErrors": [],
+      "screenshot": null
+    },
+    {
+      "route": "/popular",
+      "device": "desktop",
+      "run": 1,
+      "cacheMode": "cold",
+      "apiDelayMs": 60000,
+      "navigationStartedAt": "2026-12-29T07:58:30.659Z",
+      "elapsedTo2500CaptureMs": 2500.2999999821186,
+      "at2500": {
+        "captureElapsedMs": 2500.2999999821186,
+        "title": "Bestsellers | ShopFlow",
+        "cards": 5,
+        "productImagesInHTML": 5,
+        "visibleProductImages": 5,
+        "loadedVisibleProductImages": 5,
+        "visibleImageDetails": [
+          {
+            "src": "/products/lifestyle/arc-table-lamp.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/arc-table-lamp-256.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/brass-click-pen.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/brass-click-pen-256.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/olive-stoneware-vase.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/olive-stoneware-vase-256.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/everyday-linen-throw.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/everyday-linen-throw-256.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/maple-desk-tray.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/maple-desk-tray-256.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          }
+        ],
+        "firstVisibleProductImage": 822,
+        "lcp": 836,
+        "lcpInfo": {
+          "url": "https://shopflow-silk.vercel.app/products/lifestyle/arc-table-lamp-256.webp",
+          "size": 40064,
+          "element": "<img class=\"product-image\" src=\"/products/lifestyle/arc-table-lamp.jpg\" alt=\"Arc Table Lamp\" width=\"800\" height=\"800\" loading=\"eager\" decoding=\"async\" fetchpriority=\"high\">"
+        },
+        "cls": 0.00045812178665391375,
+        "layoutShifts": [
+          {
+            "value": 0.000212939252186214,
+            "startTime": 1973.5999999940395,
+            "sources": [
+              {
+                "node": "<nav aria-label=\"Main navigation\"><a href=\"/\">Home</a><a href=\"/shop\">Shop</a><a href=\"/new\">New in</a><a aria-current=\"page\" href=\"/popular\">Bestsellers</a><a href=\"/help\">Help</a",
+                "previousRect": {
+                  "x": 366.359375,
+                  "y": 16.9375,
+                  "width": 744.75,
+                  "height": 26.734375
+                },
+                "currentRect": {
+                  "x": 354.59375,
+                  "y": 16.9375,
+                  "width": 763.578125,
+                  "height": 26.734375
+                }
+              },
+              {
+                "node": "<nav aria-label=\"Footer navigation\"><a href=\"/shop\">Shop</a><a href=\"/new\">New in</a><a href=\"/popular\">Bestsellers</a><a href=\"/help\">Help</a><a href=\"/orders\">Orders</a><a href=\"",
+                "previousRect": {
+                  "x": 919.828125,
+                  "y": 847.625,
+                  "width": 400.96875,
+                  "height": 21.75
+                },
+                "currentRect": {
+                  "x": 911.03125,
+                  "y": 847.625,
+                  "width": 408.96875,
+                  "height": 21.75
+                }
+              },
+              {
+                "node": "<div class=\"header-actions\"><a href=\"/sign-in\">Sign in</a><a class=\"cart-link\" aria-label=\"Cart, 0 items\" href=\"/cart\"><svg class=\"cart-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"",
+                "previousRect": {
+                  "x": 1150.75,
+                  "y": 16.625,
+                  "width": 155.34375,
+                  "height": 27.359375
+                },
+                "currentRect": {
+                  "x": 1146.859375,
+                  "y": 16.625,
+                  "width": 159.234375,
+                  "height": 27.359375
+                }
+              },
+              {
+                "node": null,
+                "previousRect": {
+                  "x": 1052.734375,
+                  "y": 849.625,
+                  "width": 73.359375,
+                  "height": 20
+                },
+                "currentRect": {
+                  "x": 1044.890625,
+                  "y": 847.625,
+                  "width": 75,
+                  "height": 20
+                }
+              },
+              {
+                "node": null,
+                "previousRect": {
+                  "x": 980.875,
+                  "y": 849.625,
+                  "width": 45.859375,
+                  "height": 20
+                },
+                "currentRect": {
+                  "x": 972.65625,
+                  "y": 847.625,
+                  "width": 46.234375,
+                  "height": 20
+                }
+              }
+            ]
+          },
+          {
+            "value": 0.00024518253446769974,
+            "startTime": 1988.5999999940395,
+            "sources": [
+              {
+                "node": "<nav aria-label=\"Main navigation\"><a href=\"/\">Home</a><a href=\"/shop\">Shop</a><a href=\"/new\">New in</a><a aria-current=\"page\" href=\"/popular\">Bestsellers</a><a href=\"/help\">Help</a",
+                "previousRect": {
+                  "x": 354.59375,
+                  "y": 16.9375,
+                  "width": 763.578125,
+                  "height": 26.734375
+                },
+                "currentRect": {
+                  "x": 345.796875,
+                  "y": 16.9375,
+                  "width": 763.578125,
+                  "height": 26.734375
+                }
+              },
+              {
+                "node": null,
+                "previousRect": {
+                  "x": 627.75,
+                  "y": 133.125,
+                  "width": 184.484375,
+                  "height": 57
+                },
+                "currentRect": {
+                  "x": 624.1875,
+                  "y": 128.125,
+                  "width": 191.625,
+                  "height": 57
+                }
+              },
+              {
+                "node": null,
+                "previousRect": {
+                  "x": 184.5625,
+                  "y": 11.109375,
+                  "width": 144,
+                  "height": 43
+                },
+                "currentRect": {
+                  "x": 184.5625,
+                  "y": 8.109375,
+                  "width": 126,
+                  "height": 43
+                }
+              },
+              {
+                "node": "<img class=\"title-leaf title-leaf-left\" src=\"/shopflow-olive-sprig.webp\" alt=\"\" decoding=\"async\">",
+                "previousRect": {
+                  "x": 523.8644409179688,
+                  "y": 125.00779724121094,
+                  "width": 91.6119384765625,
+                  "height": 64.03985595703125
+                },
+                "currentRect": {
+                  "x": 519.9518432617188,
+                  "y": 125.83944702148438,
+                  "width": 91.6119384765625,
+                  "height": 64.03985595703125
+                }
+              },
+              {
+                "node": "<img class=\"title-leaf\" src=\"/shopflow-olive-sprig.webp\" alt=\"\" decoding=\"async\">",
+                "previousRect": {
+                  "x": 832.8644409179688,
+                  "y": 126.67109680175781,
+                  "width": 91.6119384765625,
+                  "height": 64.03985595703125
+                },
+                "currentRect": {
+                  "x": 828.9518432617188,
+                  "y": 125.83944702148438,
+                  "width": 91.6119384765625,
+                  "height": 64.03985595703125
+                }
+              }
+            ]
+          }
+        ],
+        "heroLoaded": false,
+        "homeHref": "/",
+        "homeCurrent": null,
+        "logoLinks": 2,
+        "viewportWidth": 1440,
+        "documentWidth": 1440,
+        "responseStart": 156.5,
+        "domContentLoaded": 822.5,
+        "productRequestCount": 0
+      },
+      "api": {
+        "requests": 2,
+        "completed": 2,
+        "responsesWithCacheEvidence": [
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "requestServedFromCache": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "requestServedFromCache": false,
+            "status": 200
+          }
+        ]
+      },
+      "warmup": null,
+      "afterApi": {
+        "cards": 5,
+        "loadedProductImages": 5,
+        "cls": 0.00045812178665391375,
+        "layoutShifts": [
+          {
+            "value": 0.000212939252186214,
+            "startTime": 1973.5999999940395,
+            "sources": [
+              {
+                "node": "<nav aria-label=\"Main navigation\"><a href=\"/\">Home</a><a href=\"/shop\">Shop</a><a href=\"/new\">New in</a><a aria-current=\"page\" href=\"/popular\">Bestsellers</a><a href=\"/help\">Help</a",
+                "previousRect": {
+                  "x": 366.359375,
+                  "y": 16.9375,
+                  "width": 744.75,
+                  "height": 26.734375
+                },
+                "currentRect": {
+                  "x": 354.59375,
+                  "y": 16.9375,
+                  "width": 763.578125,
+                  "height": 26.734375
+                }
+              },
+              {
+                "node": "<nav aria-label=\"Footer navigation\"><a href=\"/shop\">Shop</a><a href=\"/new\">New in</a><a href=\"/popular\">Bestsellers</a><a href=\"/help\">Help</a><a href=\"/orders\">Orders</a><a href=\"",
+                "previousRect": {
+                  "x": 919.828125,
+                  "y": 847.625,
+                  "width": 400.96875,
+                  "height": 21.75
+                },
+                "currentRect": {
+                  "x": 911.03125,
+                  "y": 847.625,
+                  "width": 408.96875,
+                  "height": 21.75
+                }
+              },
+              {
+                "node": "<div class=\"header-actions\"><a href=\"/sign-in\">Sign in</a><a class=\"cart-link\" aria-label=\"Cart, 0 items\" href=\"/cart\"><svg class=\"cart-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"",
+                "previousRect": {
+                  "x": 1150.75,
+                  "y": 16.625,
+                  "width": 155.34375,
+                  "height": 27.359375
+                },
+                "currentRect": {
+                  "x": 1146.859375,
+                  "y": 16.625,
+                  "width": 159.234375,
+                  "height": 27.359375
+                }
+              },
+              {
+                "node": null,
+                "previousRect": {
+                  "x": 1052.734375,
+                  "y": 849.625,
+                  "width": 73.359375,
+                  "height": 20
+                },
+                "currentRect": {
+                  "x": 1044.890625,
+                  "y": 847.625,
+                  "width": 75,
+                  "height": 20
+                }
+              },
+              {
+                "node": null,
+                "previousRect": {
+                  "x": 980.875,
+                  "y": 849.625,
+                  "width": 45.859375,
+                  "height": 20
+                },
+                "currentRect": {
+                  "x": 972.65625,
+                  "y": 847.625,
+                  "width": 46.234375,
+                  "height": 20
+                }
+              }
+            ]
+          },
+          {
+            "value": 0.00024518253446769974,
+            "startTime": 1988.5999999940395,
+            "sources": [
+              {
+                "node": "<nav aria-label=\"Main navigation\"><a href=\"/\">Home</a><a href=\"/shop\">Shop</a><a href=\"/new\">New in</a><a aria-current=\"page\" href=\"/popular\">Bestsellers</a><a href=\"/help\">Help</a",
+                "previousRect": {
+                  "x": 354.59375,
+                  "y": 16.9375,
+                  "width": 763.578125,
+                  "height": 26.734375
+                },
+                "currentRect": {
+                  "x": 345.796875,
+                  "y": 16.9375,
+                  "width": 763.578125,
+                  "height": 26.734375
+                }
+              },
+              {
+                "node": null,
+                "previousRect": {
+                  "x": 627.75,
+                  "y": 133.125,
+                  "width": 184.484375,
+                  "height": 57
+                },
+                "currentRect": {
+                  "x": 624.1875,
+                  "y": 128.125,
+                  "width": 191.625,
+                  "height": 57
+                }
+              },
+              {
+                "node": null,
+                "previousRect": {
+                  "x": 184.5625,
+                  "y": 11.109375,
+                  "width": 144,
+                  "height": 43
+                },
+                "currentRect": {
+                  "x": 184.5625,
+                  "y": 8.109375,
+                  "width": 126,
+                  "height": 43
+                }
+              },
+              {
+                "node": "<img class=\"title-leaf title-leaf-left\" src=\"/shopflow-olive-sprig.webp\" alt=\"\" decoding=\"async\">",
+                "previousRect": {
+                  "x": 523.8644409179688,
+                  "y": 125.00779724121094,
+                  "width": 91.6119384765625,
+                  "height": 64.03985595703125
+                },
+                "currentRect": {
+                  "x": 519.9518432617188,
+                  "y": 125.83944702148438,
+                  "width": 91.6119384765625,
+                  "height": 64.03985595703125
+                }
+              },
+              {
+                "node": "<img class=\"title-leaf\" src=\"/shopflow-olive-sprig.webp\" alt=\"\" decoding=\"async\">",
+                "previousRect": {
+                  "x": 832.8644409179688,
+                  "y": 126.67109680175781,
+                  "width": 91.6119384765625,
+                  "height": 64.03985595703125
+                },
+                "currentRect": {
+                  "x": 828.9518432617188,
+                  "y": 125.83944702148438,
+                  "width": 91.6119384765625,
+                  "height": 64.03985595703125
+                }
+              }
+            ]
+          }
+        ],
+        "uiStableAtMs": 63686.19999998808,
+        "lcp": 836,
+        "lcpInfo": {
+          "url": "https://shopflow-silk.vercel.app/products/lifestyle/arc-table-lamp-256.webp",
+          "size": 40064,
+          "element": "<img class=\"product-image\" src=\"/products/lifestyle/arc-table-lamp.jpg\" alt=\"Arc Table Lamp\" width=\"800\" height=\"800\" loading=\"eager\" decoding=\"async\" fetchpriority=\"high\">"
+        },
+        "localCatalogCached": true
+      },
+      "widthChecks": [],
+      "failedRequests": [],
+      "abortedRequests": [],
+      "consoleErrors": [],
+      "screenshot": null
+    },
+    {
+      "route": "/popular",
+      "device": "desktop",
+      "run": 2,
+      "cacheMode": "cold",
+      "apiDelayMs": 60000,
+      "navigationStartedAt": "2026-12-29T07:59:34.388Z",
+      "elapsedTo2500CaptureMs": 2500.199999988079,
+      "at2500": {
+        "captureElapsedMs": 2500.199999988079,
+        "title": "Bestsellers | ShopFlow",
+        "cards": 5,
+        "productImagesInHTML": 5,
+        "visibleProductImages": 5,
+        "loadedVisibleProductImages": 5,
+        "visibleImageDetails": [
+          {
+            "src": "/products/lifestyle/arc-table-lamp.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/arc-table-lamp-256.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/brass-click-pen.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/brass-click-pen-256.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/olive-stoneware-vase.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/olive-stoneware-vase-256.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/everyday-linen-throw.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/everyday-linen-throw-256.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/maple-desk-tray.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/maple-desk-tray-256.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          }
+        ],
+        "firstVisibleProductImage": 814.0999999940395,
+        "lcp": 832,
+        "lcpInfo": {
+          "url": "https://shopflow-silk.vercel.app/products/lifestyle/arc-table-lamp-256.webp",
+          "size": 40064,
+          "element": "<img class=\"product-image\" src=\"/products/lifestyle/arc-table-lamp.jpg\" alt=\"Arc Table Lamp\" width=\"800\" height=\"800\" loading=\"eager\" decoding=\"async\" fetchpriority=\"high\">"
+        },
+        "cls": 0.00045812178665391375,
+        "layoutShifts": [
+          {
+            "value": 0.000212939252186214,
+            "startTime": 1909.5,
+            "sources": [
+              {
+                "node": "<nav aria-label=\"Main navigation\"><a href=\"/\">Home</a><a href=\"/shop\">Shop</a><a href=\"/new\">New in</a><a aria-current=\"page\" href=\"/popular\">Bestsellers</a><a href=\"/help\">Help</a",
+                "previousRect": {
+                  "x": 366.359375,
+                  "y": 16.9375,
+                  "width": 744.75,
+                  "height": 26.734375
+                },
+                "currentRect": {
+                  "x": 354.59375,
+                  "y": 16.9375,
+                  "width": 763.578125,
+                  "height": 26.734375
+                }
+              },
+              {
+                "node": "<nav aria-label=\"Footer navigation\"><a href=\"/shop\">Shop</a><a href=\"/new\">New in</a><a href=\"/popular\">Bestsellers</a><a href=\"/help\">Help</a><a href=\"/orders\">Orders</a><a href=\"",
+                "previousRect": {
+                  "x": 919.828125,
+                  "y": 847.625,
+                  "width": 400.96875,
+                  "height": 21.75
+                },
+                "currentRect": {
+                  "x": 911.03125,
+                  "y": 847.625,
+                  "width": 408.96875,
+                  "height": 21.75
+                }
+              },
+              {
+                "node": "<div class=\"header-actions\"><a href=\"/sign-in\">Sign in</a><a class=\"cart-link\" aria-label=\"Cart, 0 items\" href=\"/cart\"><svg class=\"cart-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"",
+                "previousRect": {
+                  "x": 1150.75,
+                  "y": 16.625,
+                  "width": 155.34375,
+                  "height": 27.359375
+                },
+                "currentRect": {
+                  "x": 1146.859375,
+                  "y": 16.625,
+                  "width": 159.234375,
+                  "height": 27.359375
+                }
+              },
+              {
+                "node": null,
+                "previousRect": {
+                  "x": 1052.734375,
+                  "y": 849.625,
+                  "width": 73.359375,
+                  "height": 20
+                },
+                "currentRect": {
+                  "x": 1044.890625,
+                  "y": 847.625,
+                  "width": 75,
+                  "height": 20
+                }
+              },
+              {
+                "node": null,
+                "previousRect": {
+                  "x": 980.875,
+                  "y": 849.625,
+                  "width": 45.859375,
+                  "height": 20
+                },
+                "currentRect": {
+                  "x": 972.65625,
+                  "y": 847.625,
+                  "width": 46.234375,
+                  "height": 20
+                }
+              }
+            ]
+          },
+          {
+            "value": 0.00024518253446769974,
+            "startTime": 1941.4000000059605,
+            "sources": [
+              {
+                "node": "<nav aria-label=\"Main navigation\"><a href=\"/\">Home</a><a href=\"/shop\">Shop</a><a href=\"/new\">New in</a><a aria-current=\"page\" href=\"/popular\">Bestsellers</a><a href=\"/help\">Help</a",
+                "previousRect": {
+                  "x": 354.59375,
+                  "y": 16.9375,
+                  "width": 763.578125,
+                  "height": 26.734375
+                },
+                "currentRect": {
+                  "x": 345.796875,
+                  "y": 16.9375,
+                  "width": 763.578125,
+                  "height": 26.734375
+                }
+              },
+              {
+                "node": null,
+                "previousRect": {
+                  "x": 627.75,
+                  "y": 133.125,
+                  "width": 184.484375,
+                  "height": 57
+                },
+                "currentRect": {
+                  "x": 624.1875,
+                  "y": 128.125,
+                  "width": 191.625,
+                  "height": 57
+                }
+              },
+              {
+                "node": null,
+                "previousRect": {
+                  "x": 184.5625,
+                  "y": 11.109375,
+                  "width": 144,
+                  "height": 43
+                },
+                "currentRect": {
+                  "x": 184.5625,
+                  "y": 8.109375,
+                  "width": 126,
+                  "height": 43
+                }
+              },
+              {
+                "node": "<img class=\"title-leaf title-leaf-left\" src=\"/shopflow-olive-sprig.webp\" alt=\"\" decoding=\"async\">",
+                "previousRect": {
+                  "x": 523.8644409179688,
+                  "y": 125.00779724121094,
+                  "width": 91.6119384765625,
+                  "height": 64.03985595703125
+                },
+                "currentRect": {
+                  "x": 519.9518432617188,
+                  "y": 125.83944702148438,
+                  "width": 91.6119384765625,
+                  "height": 64.03985595703125
+                }
+              },
+              {
+                "node": "<img class=\"title-leaf\" src=\"/shopflow-olive-sprig.webp\" alt=\"\" decoding=\"async\">",
+                "previousRect": {
+                  "x": 832.8644409179688,
+                  "y": 126.67109680175781,
+                  "width": 91.6119384765625,
+                  "height": 64.03985595703125
+                },
+                "currentRect": {
+                  "x": 828.9518432617188,
+                  "y": 125.83944702148438,
+                  "width": 91.6119384765625,
+                  "height": 64.03985595703125
+                }
+              }
+            ]
+          }
+        ],
+        "heroLoaded": false,
+        "homeHref": "/",
+        "homeCurrent": null,
+        "logoLinks": 2,
+        "viewportWidth": 1440,
+        "documentWidth": 1440,
+        "responseStart": 152.40000000596046,
+        "domContentLoaded": 814.5,
+        "productRequestCount": 0
+      },
+      "api": {
+        "requests": 2,
+        "completed": 2,
+        "responsesWithCacheEvidence": [
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "requestServedFromCache": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "requestServedFromCache": false,
+            "status": 200
+          }
+        ]
+      },
+      "warmup": null,
+      "afterApi": {
+        "cards": 5,
+        "loadedProductImages": 5,
+        "cls": 0.00045812178665391375,
+        "layoutShifts": [
+          {
+            "value": 0.000212939252186214,
+            "startTime": 1909.5,
+            "sources": [
+              {
+                "node": "<nav aria-label=\"Main navigation\"><a href=\"/\">Home</a><a href=\"/shop\">Shop</a><a href=\"/new\">New in</a><a aria-current=\"page\" href=\"/popular\">Bestsellers</a><a href=\"/help\">Help</a",
+                "previousRect": {
+                  "x": 366.359375,
+                  "y": 16.9375,
+                  "width": 744.75,
+                  "height": 26.734375
+                },
+                "currentRect": {
+                  "x": 354.59375,
+                  "y": 16.9375,
+                  "width": 763.578125,
+                  "height": 26.734375
+                }
+              },
+              {
+                "node": "<nav aria-label=\"Footer navigation\"><a href=\"/shop\">Shop</a><a href=\"/new\">New in</a><a href=\"/popular\">Bestsellers</a><a href=\"/help\">Help</a><a href=\"/orders\">Orders</a><a href=\"",
+                "previousRect": {
+                  "x": 919.828125,
+                  "y": 847.625,
+                  "width": 400.96875,
+                  "height": 21.75
+                },
+                "currentRect": {
+                  "x": 911.03125,
+                  "y": 847.625,
+                  "width": 408.96875,
+                  "height": 21.75
+                }
+              },
+              {
+                "node": "<div class=\"header-actions\"><a href=\"/sign-in\">Sign in</a><a class=\"cart-link\" aria-label=\"Cart, 0 items\" href=\"/cart\"><svg class=\"cart-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"",
+                "previousRect": {
+                  "x": 1150.75,
+                  "y": 16.625,
+                  "width": 155.34375,
+                  "height": 27.359375
+                },
+                "currentRect": {
+                  "x": 1146.859375,
+                  "y": 16.625,
+                  "width": 159.234375,
+                  "height": 27.359375
+                }
+              },
+              {
+                "node": null,
+                "previousRect": {
+                  "x": 1052.734375,
+                  "y": 849.625,
+                  "width": 73.359375,
+                  "height": 20
+                },
+                "currentRect": {
+                  "x": 1044.890625,
+                  "y": 847.625,
+                  "width": 75,
+                  "height": 20
+                }
+              },
+              {
+                "node": null,
+                "previousRect": {
+                  "x": 980.875,
+                  "y": 849.625,
+                  "width": 45.859375,
+                  "height": 20
+                },
+                "currentRect": {
+                  "x": 972.65625,
+                  "y": 847.625,
+                  "width": 46.234375,
+                  "height": 20
+                }
+              }
+            ]
+          },
+          {
+            "value": 0.00024518253446769974,
+            "startTime": 1941.4000000059605,
+            "sources": [
+              {
+                "node": "<nav aria-label=\"Main navigation\"><a href=\"/\">Home</a><a href=\"/shop\">Shop</a><a href=\"/new\">New in</a><a aria-current=\"page\" href=\"/popular\">Bestsellers</a><a href=\"/help\">Help</a",
+                "previousRect": {
+                  "x": 354.59375,
+                  "y": 16.9375,
+                  "width": 763.578125,
+                  "height": 26.734375
+                },
+                "currentRect": {
+                  "x": 345.796875,
+                  "y": 16.9375,
+                  "width": 763.578125,
+                  "height": 26.734375
+                }
+              },
+              {
+                "node": null,
+                "previousRect": {
+                  "x": 627.75,
+                  "y": 133.125,
+                  "width": 184.484375,
+                  "height": 57
+                },
+                "currentRect": {
+                  "x": 624.1875,
+                  "y": 128.125,
+                  "width": 191.625,
+                  "height": 57
+                }
+              },
+              {
+                "node": null,
+                "previousRect": {
+                  "x": 184.5625,
+                  "y": 11.109375,
+                  "width": 144,
+                  "height": 43
+                },
+                "currentRect": {
+                  "x": 184.5625,
+                  "y": 8.109375,
+                  "width": 126,
+                  "height": 43
+                }
+              },
+              {
+                "node": "<img class=\"title-leaf title-leaf-left\" src=\"/shopflow-olive-sprig.webp\" alt=\"\" decoding=\"async\">",
+                "previousRect": {
+                  "x": 523.8644409179688,
+                  "y": 125.00779724121094,
+                  "width": 91.6119384765625,
+                  "height": 64.03985595703125
+                },
+                "currentRect": {
+                  "x": 519.9518432617188,
+                  "y": 125.83944702148438,
+                  "width": 91.6119384765625,
+                  "height": 64.03985595703125
+                }
+              },
+              {
+                "node": "<img class=\"title-leaf\" src=\"/shopflow-olive-sprig.webp\" alt=\"\" decoding=\"async\">",
+                "previousRect": {
+                  "x": 832.8644409179688,
+                  "y": 126.67109680175781,
+                  "width": 91.6119384765625,
+                  "height": 64.03985595703125
+                },
+                "currentRect": {
+                  "x": 828.9518432617188,
+                  "y": 125.83944702148438,
+                  "width": 91.6119384765625,
+                  "height": 64.03985595703125
+                }
+              }
+            ]
+          }
+        ],
+        "uiStableAtMs": 64108.90000000596,
+        "lcp": 832,
+        "lcpInfo": {
+          "url": "https://shopflow-silk.vercel.app/products/lifestyle/arc-table-lamp-256.webp",
+          "size": 40064,
+          "element": "<img class=\"product-image\" src=\"/products/lifestyle/arc-table-lamp.jpg\" alt=\"Arc Table Lamp\" width=\"800\" height=\"800\" loading=\"eager\" decoding=\"async\" fetchpriority=\"high\">"
+        },
+        "localCatalogCached": true
+      },
+      "widthChecks": [],
+      "failedRequests": [],
+      "abortedRequests": [],
+      "consoleErrors": [],
+      "screenshot": null
+    },
+    {
+      "route": "/popular",
+      "device": "desktop",
+      "run": 3,
+      "cacheMode": "cold",
+      "apiDelayMs": 60000,
+      "navigationStartedAt": "2026-12-29T08:00:38.523Z",
+      "elapsedTo2500CaptureMs": 2500.9000000059605,
+      "at2500": {
+        "captureElapsedMs": 2500.9000000059605,
+        "title": "Bestsellers | ShopFlow",
+        "cards": 5,
+        "productImagesInHTML": 5,
+        "visibleProductImages": 5,
+        "loadedVisibleProductImages": 5,
+        "visibleImageDetails": [
+          {
+            "src": "/products/lifestyle/arc-table-lamp.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/arc-table-lamp-256.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/brass-click-pen.webp",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/brass-click-pen-256.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/olive-stoneware-vase.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/olive-stoneware-vase-256.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/everyday-linen-throw.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/everyday-linen-throw-256.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          },
+          {
+            "src": "/products/lifestyle/maple-desk-tray.jpg",
+            "currentSrc": "https://shopflow-silk.vercel.app/products/lifestyle/maple-desk-tray-256.webp",
+            "loading": "eager",
+            "complete": true,
+            "naturalWidth": 244,
+            "fetchPriority": "high"
+          }
+        ],
+        "firstVisibleProductImage": 774.6999999880791,
+        "lcp": 808,
+        "lcpInfo": {
+          "url": "https://shopflow-silk.vercel.app/products/lifestyle/arc-table-lamp-256.webp",
+          "size": 40064,
+          "element": "<img class=\"product-image\" src=\"/products/lifestyle/arc-table-lamp.jpg\" alt=\"Arc Table Lamp\" width=\"800\" height=\"800\" loading=\"eager\" decoding=\"async\" fetchpriority=\"high\">"
+        },
+        "cls": 0.00045812178665391375,
+        "layoutShifts": [
+          {
+            "value": 0.000212939252186214,
+            "startTime": 1924.699999988079,
+            "sources": [
+              {
+                "node": "<nav aria-label=\"Main navigation\"><a href=\"/\">Home</a><a href=\"/shop\">Shop</a><a href=\"/new\">New in</a><a aria-current=\"page\" href=\"/popular\">Bestsellers</a><a href=\"/help\">Help</a",
+                "previousRect": {
+                  "x": 366.359375,
+                  "y": 16.9375,
+                  "width": 744.75,
+                  "height": 26.734375
+                },
+                "currentRect": {
+                  "x": 354.59375,
+                  "y": 16.9375,
+                  "width": 763.578125,
+                  "height": 26.734375
+                }
+              },
+              {
+                "node": "<nav aria-label=\"Footer navigation\"><a href=\"/shop\">Shop</a><a href=\"/new\">New in</a><a href=\"/popular\">Bestsellers</a><a href=\"/help\">Help</a><a href=\"/orders\">Orders</a><a href=\"",
+                "previousRect": {
+                  "x": 919.828125,
+                  "y": 847.625,
+                  "width": 400.96875,
+                  "height": 21.75
+                },
+                "currentRect": {
+                  "x": 911.03125,
+                  "y": 847.625,
+                  "width": 408.96875,
+                  "height": 21.75
+                }
+              },
+              {
+                "node": "<div class=\"header-actions\"><a href=\"/sign-in\">Sign in</a><a class=\"cart-link\" aria-label=\"Cart, 0 items\" href=\"/cart\"><svg class=\"cart-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"",
+                "previousRect": {
+                  "x": 1150.75,
+                  "y": 16.625,
+                  "width": 155.34375,
+                  "height": 27.359375
+                },
+                "currentRect": {
+                  "x": 1146.859375,
+                  "y": 16.625,
+                  "width": 159.234375,
+                  "height": 27.359375
+                }
+              },
+              {
+                "node": null,
+                "previousRect": {
+                  "x": 1052.734375,
+                  "y": 849.625,
+                  "width": 73.359375,
+                  "height": 20
+                },
+                "currentRect": {
+                  "x": 1044.890625,
+                  "y": 847.625,
+                  "width": 75,
+                  "height": 20
+                }
+              },
+              {
+                "node": null,
+                "previousRect": {
+                  "x": 980.875,
+                  "y": 849.625,
+                  "width": 45.859375,
+                  "height": 20
+                },
+                "currentRect": {
+                  "x": 972.65625,
+                  "y": 847.625,
+                  "width": 46.234375,
+                  "height": 20
+                }
+              }
+            ]
+          },
+          {
+            "value": 0.00024518253446769974,
+            "startTime": 1937.699999988079,
+            "sources": [
+              {
+                "node": "<nav aria-label=\"Main navigation\"><a href=\"/\">Home</a><a href=\"/shop\">Shop</a><a href=\"/new\">New in</a><a aria-current=\"page\" href=\"/popular\">Bestsellers</a><a href=\"/help\">Help</a",
+                "previousRect": {
+                  "x": 354.59375,
+                  "y": 16.9375,
+                  "width": 763.578125,
+                  "height": 26.734375
+                },
+                "currentRect": {
+                  "x": 345.796875,
+                  "y": 16.9375,
+                  "width": 763.578125,
+                  "height": 26.734375
+                }
+              },
+              {
+                "node": null,
+                "previousRect": {
+                  "x": 627.75,
+                  "y": 133.125,
+                  "width": 184.484375,
+                  "height": 57
+                },
+                "currentRect": {
+                  "x": 624.1875,
+                  "y": 128.125,
+                  "width": 191.625,
+                  "height": 57
+                }
+              },
+              {
+                "node": null,
+                "previousRect": {
+                  "x": 184.5625,
+                  "y": 11.109375,
+                  "width": 144,
+                  "height": 43
+                },
+                "currentRect": {
+                  "x": 184.5625,
+                  "y": 8.109375,
+                  "width": 126,
+                  "height": 43
+                }
+              },
+              {
+                "node": "<img class=\"title-leaf title-leaf-left\" src=\"/shopflow-olive-sprig.webp\" alt=\"\" decoding=\"async\">",
+                "previousRect": {
+                  "x": 523.8644409179688,
+                  "y": 125.00779724121094,
+                  "width": 91.6119384765625,
+                  "height": 64.03985595703125
+                },
+                "currentRect": {
+                  "x": 519.9518432617188,
+                  "y": 125.83944702148438,
+                  "width": 91.6119384765625,
+                  "height": 64.03985595703125
+                }
+              },
+              {
+                "node": "<img class=\"title-leaf\" src=\"/shopflow-olive-sprig.webp\" alt=\"\" decoding=\"async\">",
+                "previousRect": {
+                  "x": 832.8644409179688,
+                  "y": 126.67109680175781,
+                  "width": 91.6119384765625,
+                  "height": 64.03985595703125
+                },
+                "currentRect": {
+                  "x": 828.9518432617188,
+                  "y": 125.83944702148438,
+                  "width": 91.6119384765625,
+                  "height": 64.03985595703125
+                }
+              }
+            ]
+          }
+        ],
+        "heroLoaded": false,
+        "homeHref": "/",
+        "homeCurrent": null,
+        "logoLinks": 2,
+        "viewportWidth": 1440,
+        "documentWidth": 1440,
+        "responseStart": 152.59999999403954,
+        "domContentLoaded": 775.3000000119209,
+        "productRequestCount": 0
+      },
+      "api": {
+        "requests": 2,
+        "completed": 2,
+        "responsesWithCacheEvidence": [
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/popular/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "requestServedFromCache": false,
+            "status": 200
+          },
+          {
+            "url": "https://shopflow-api-15fd.onrender.com/api/products/",
+            "fromDiskCache": false,
+            "fromServiceWorker": false,
+            "requestServedFromCache": false,
+            "status": 200
+          }
+        ]
+      },
+      "warmup": null,
+      "afterApi": {
+        "cards": 5,
+        "loadedProductImages": 5,
+        "cls": 0.00045812178665391375,
+        "layoutShifts": [
+          {
+            "value": 0.000212939252186214,
+            "startTime": 1924.699999988079,
+            "sources": [
+              {
+                "node": "<nav aria-label=\"Main navigation\"><a href=\"/\">Home</a><a href=\"/shop\">Shop</a><a href=\"/new\">New in</a><a aria-current=\"page\" href=\"/popular\">Bestsellers</a><a href=\"/help\">Help</a",
+                "previousRect": {
+                  "x": 366.359375,
+                  "y": 16.9375,
+                  "width": 744.75,
+                  "height": 26.734375
+                },
+                "currentRect": {
+                  "x": 354.59375,
+                  "y": 16.9375,
+                  "width": 763.578125,
+                  "height": 26.734375
+                }
+              },
+              {
+                "node": "<nav aria-label=\"Footer navigation\"><a href=\"/shop\">Shop</a><a href=\"/new\">New in</a><a href=\"/popular\">Bestsellers</a><a href=\"/help\">Help</a><a href=\"/orders\">Orders</a><a href=\"",
+                "previousRect": {
+                  "x": 919.828125,
+                  "y": 847.625,
+                  "width": 400.96875,
+                  "height": 21.75
+                },
+                "currentRect": {
+                  "x": 911.03125,
+                  "y": 847.625,
+                  "width": 408.96875,
+                  "height": 21.75
+                }
+              },
+              {
+                "node": "<div class=\"header-actions\"><a href=\"/sign-in\">Sign in</a><a class=\"cart-link\" aria-label=\"Cart, 0 items\" href=\"/cart\"><svg class=\"cart-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"",
+                "previousRect": {
+                  "x": 1150.75,
+                  "y": 16.625,
+                  "width": 155.34375,
+                  "height": 27.359375
+                },
+                "currentRect": {
+                  "x": 1146.859375,
+                  "y": 16.625,
+                  "width": 159.234375,
+                  "height": 27.359375
+                }
+              },
+              {
+                "node": null,
+                "previousRect": {
+                  "x": 1052.734375,
+                  "y": 849.625,
+                  "width": 73.359375,
+                  "height": 20
+                },
+                "currentRect": {
+                  "x": 1044.890625,
+                  "y": 847.625,
+                  "width": 75,
+                  "height": 20
+                }
+              },
+              {
+                "node": null,
+                "previousRect": {
+                  "x": 980.875,
+                  "y": 849.625,
+                  "width": 45.859375,
+                  "height": 20
+                },
+                "currentRect": {
+                  "x": 972.65625,
+                  "y": 847.625,
+                  "width": 46.234375,
+                  "height": 20
+                }
+              }
+            ]
+          },
+          {
+            "value": 0.00024518253446769974,
+            "startTime": 1937.699999988079,
+            "sources": [
+              {
+                "node": "<nav aria-label=\"Main navigation\"><a href=\"/\">Home</a><a href=\"/shop\">Shop</a><a href=\"/new\">New in</a><a aria-current=\"page\" href=\"/popular\">Bestsellers</a><a href=\"/help\">Help</a",
+                "previousRect": {
+                  "x": 354.59375,
+                  "y": 16.9375,
+                  "width": 763.578125,
+                  "height": 26.734375
+                },
+                "currentRect": {
+                  "x": 345.796875,
+                  "y": 16.9375,
+                  "width": 763.578125,
+                  "height": 26.734375
+                }
+              },
+              {
+                "node": null,
+                "previousRect": {
+                  "x": 627.75,
+                  "y": 133.125,
+                  "width": 184.484375,
+                  "height": 57
+                },
+                "currentRect": {
+                  "x": 624.1875,
+                  "y": 128.125,
+                  "width": 191.625,
+                  "height": 57
+                }
+              },
+              {
+                "node": null,
+                "previousRect": {
+                  "x": 184.5625,
+                  "y": 11.109375,
+                  "width": 144,
+                  "height": 43
+                },
+                "currentRect": {
+                  "x": 184.5625,
+                  "y": 8.109375,
+                  "width": 126,
+                  "height": 43
+                }
+              },
+              {
+                "node": "<img class=\"title-leaf title-leaf-left\" src=\"/shopflow-olive-sprig.webp\" alt=\"\" decoding=\"async\">",
+                "previousRect": {
+                  "x": 523.8644409179688,
+                  "y": 125.00779724121094,
+                  "width": 91.6119384765625,
+                  "height": 64.03985595703125
+                },
+                "currentRect": {
+                  "x": 519.9518432617188,
+                  "y": 125.83944702148438,
+                  "width": 91.6119384765625,
+                  "height": 64.03985595703125
+                }
+              },
+              {
+                "node": "<img class=\"title-leaf\" src=\"/shopflow-olive-sprig.webp\" alt=\"\" decoding=\"async\">",
+                "previousRect": {
+                  "x": 832.8644409179688,
+                  "y": 126.67109680175781,
+                  "width": 91.6119384765625,
+                  "height": 64.03985595703125
+                },
+                "currentRect": {
+                  "x": 828.9518432617188,
+                  "y": 125.83944702148438,
+                  "width": 91.6119384765625,
+                  "height": 64.03985595703125
+                }
+              }
+            ]
+          }
+        ],
+        "uiStableAtMs": 63795.80000001192,
+        "lcp": 808,
+        "lcpInfo": {
+          "url": "https://shopflow-silk.vercel.app/products/lifestyle/arc-table-lamp-256.webp",
+          "size": 40064,
+          "element": "<img class=\"product-image\" src=\"/products/lifestyle/arc-table-lamp.jpg\" alt=\"Arc Table Lamp\" width=\"800\" height=\"800\" loading=\"eager\" decoding=\"async\" fetchpriority=\"high\">"
+        },
+        "localCatalogCached": true
+      },
+      "widthChecks": [],
+      "failedRequests": [],
+      "abortedRequests": [],
+      "consoleErrors": [],
+      "screenshot": null
+    }
+  ]
+}

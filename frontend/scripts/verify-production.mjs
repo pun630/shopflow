@@ -60,6 +60,11 @@ function connect(url) {
       const current = listeners.get(method) || [];
       current.push(listener);
       listeners.set(method, current);
+      return () => {
+        const active = listeners.get(method);
+        const index = active?.indexOf(listener) ?? -1;
+        if (index >= 0) active.splice(index, 1);
+      };
     },
     call(method, params = {}) {
       const id = ++nextId;
@@ -74,6 +79,18 @@ async function evaluate(cdp, expression, awaitPromise = false) {
   const result = await cdp.call("Runtime.evaluate", { expression, returnByValue: true, awaitPromise });
   if (result.exceptionDetails) throw new Error(result.exceptionDetails.text || "Browser evaluation failed.");
   return result.result.value;
+}
+
+async function waitFor(cdp, expression, description, timeoutMs = 20000) {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    try {
+      const value = await evaluate(cdp, expression);
+      if (value) return value;
+    } catch {}
+    await pause(50);
+  }
+  throw new Error(`Timed out waiting for ${description}.`);
 }
 
 const pageScript = `(() => {
@@ -176,12 +193,17 @@ async function warmRoute(route, device) {
 async function runOne(route, device, run) {
   const errors = [];
   const failedRequests = [];
+  const abortedRequests = [];
+  const allRequests = new Map();
   const apiRequests = new Map();
   const completedApi = new Set();
   const cachedResponses = [];
+  const cacheServedRequestIds = new Set();
   const pendingDelays = new Set();
+  const removeListeners = [];
   let warmup = null;
   const onRequest = event => {
+    allRequests.set(event.requestId, { url: event.request.url, method: event.request.method });
     if (event.request.url.startsWith(`${apiBase}/products`)) apiRequests.set(event.requestId, event.request.url);
   };
   const onFinished = event => {
@@ -189,19 +211,22 @@ async function runOne(route, device, run) {
   };
   const onFailed = event => {
     if (apiRequests.has(event.requestId)) completedApi.add(event.requestId);
-    failedRequests.push({ url: apiRequests.get(event.requestId) || event.requestId, error: event.errorText, type: event.type });
+    const failure = { url: allRequests.get(event.requestId)?.url || apiRequests.get(event.requestId) || event.requestId, error: event.errorText, type: event.type };
+    if (event.errorText === "net::ERR_ABORTED") abortedRequests.push(failure);
+    else failedRequests.push(failure);
   };
   const onResponse = event => {
-    if (apiRequests.has(event.requestId) || event.response.fromDiskCache || event.response.fromServiceWorker) {
-      cachedResponses.push({ url: event.response.url, fromDiskCache: event.response.fromDiskCache, fromServiceWorker: event.response.fromServiceWorker, status: event.response.status });
+    if (apiRequests.has(event.requestId) || cacheServedRequestIds.has(event.requestId) || event.response.fromDiskCache || event.response.fromServiceWorker) {
+      cachedResponses.push({ url: event.response.url, fromDiskCache: event.response.fromDiskCache, fromServiceWorker: event.response.fromServiceWorker, requestServedFromCache: cacheServedRequestIds.has(event.requestId), status: event.response.status });
     }
   };
-  cdp.on("Network.requestWillBeSent", onRequest);
-  cdp.on("Network.loadingFinished", onFinished);
-  cdp.on("Network.loadingFailed", onFailed);
-  cdp.on("Network.responseReceived", onResponse);
-  cdp.on("Runtime.exceptionThrown", event => errors.push(event.exceptionDetails?.text || "Runtime exception"));
-  cdp.on("Log.entryAdded", event => { if (event.entry.level === "error") errors.push(event.entry.text); });
+  removeListeners.push(cdp.on("Network.requestWillBeSent", onRequest));
+  removeListeners.push(cdp.on("Network.loadingFinished", onFinished));
+  removeListeners.push(cdp.on("Network.loadingFailed", onFailed));
+  removeListeners.push(cdp.on("Network.requestServedFromCache", event => cacheServedRequestIds.add(event.requestId)));
+  removeListeners.push(cdp.on("Network.responseReceived", onResponse));
+  removeListeners.push(cdp.on("Runtime.exceptionThrown", event => errors.push(event.exceptionDetails?.text || "Runtime exception")));
+  removeListeners.push(cdp.on("Log.entryAdded", event => { if (event.entry.level === "error") errors.push(event.entry.text); }));
 
   if (cacheMode === "cold") await clearSiteData();
   if (cacheMode === "warm") {
@@ -210,19 +235,18 @@ async function runOne(route, device, run) {
   }
   await configureDevice(device, true);
   if (apiDelayMs > 0) {
-    cdp.on("Fetch.requestPaused", event => {
+    removeListeners.push(cdp.on("Fetch.requestPaused", event => {
       const continuation = pause(apiDelayMs).then(() => cdp.call("Fetch.continueRequest", { requestId: event.requestId })).catch(() => {});
       pendingDelays.add(continuation);
       void continuation.finally(() => pendingDelays.delete(continuation));
-    });
+    }));
     await cdp.call("Fetch.enable", { patterns: [{ urlPattern: `${apiBase}/products*`, requestStage: "Request" }] });
   }
 
-  const navigationAt = Date.now();
-  await cdp.call("Page.navigate", { url: `${baseUrl}${route}` });
-  await pause(2500);
-  const measurementElapsedMs = Date.now() - navigationAt;
-  const at2500 = await evaluate(cdp, `(() => {
+  const pageUrl = `${baseUrl}${route}`;
+  await cdp.call("Page.navigate", { url: pageUrl });
+  const navigationTimeOrigin = await waitFor(cdp, `location.href === ${JSON.stringify(pageUrl)} && performance.timeOrigin`, `navigation to ${route}`);
+  const at2500 = await evaluate(cdp, `new Promise(resolve => setTimeout(() => resolve((() => {
     const nav = performance.getEntriesByType('navigation')[0];
     const visible = [...document.querySelectorAll('.product-image')].filter(image => {
       const rect = image.getBoundingClientRect();
@@ -230,6 +254,7 @@ async function runOne(route, device, run) {
     });
     const loaded = visible.filter(image => image.complete && image.naturalWidth > 0);
     return {
+      captureElapsedMs: performance.now(),
       title: document.title,
       cards: document.querySelectorAll('.product').length,
       productImagesInHTML: document.querySelectorAll('.product-image').length,
@@ -251,7 +276,7 @@ async function runOne(route, device, run) {
       domContentLoaded: nav?.domContentLoadedEventEnd ?? null,
       productRequestCount: performance.getEntriesByType('resource').filter(item => item.name.startsWith('${apiBase}/products')).length,
     };
-  })()`);
+  })()), Math.max(0, 2500 - performance.now())))`, true);
   let screenshot = null;
   if (route === "/" && run === 1) {
     await mkdir(screenshotDir, { recursive: true });
@@ -304,11 +329,12 @@ async function runOne(route, device, run) {
 
   const result = {
     route, device: device.name, run, cacheMode, apiDelayMs,
-    navigationStartedAt: new Date(navigationAt).toISOString(),
-    elapsedTo2500CaptureMs: measurementElapsedMs,
+    navigationStartedAt: new Date(navigationTimeOrigin).toISOString(),
+    elapsedTo2500CaptureMs: at2500.captureElapsedMs,
     at2500, api: { requests: apiRequests.size, completed: completedApi.size, responsesWithCacheEvidence: cachedResponses },
-    warmup, afterApi, widthChecks, failedRequests, consoleErrors: errors, screenshot,
+    warmup, afterApi, widthChecks, failedRequests, abortedRequests, consoleErrors: errors, screenshot,
   };
+  for (const remove of removeListeners) remove();
   results.push(result);
   return result;
 }

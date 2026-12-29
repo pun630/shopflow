@@ -72,7 +72,7 @@ const api = createServer((req, res) => {
   });
 });
 
-await new Promise(resolve => api.listen(8000, '0.0.0.0', resolve));
+await new Promise(resolve => api.listen(8000, resolve));
 const debugBase = 'http://127.0.0.1:9224';
 for (let attempt = 0; attempt < 60; attempt++) {
   try { await (await fetch(debugBase + '/json/version')).json(); break; }
@@ -186,7 +186,7 @@ async function runTests() {
   await pause(5000);
   const slowBefore = await evaluate(page.cdp, "(() => ({ cards: document.querySelectorAll('.product').length, addDisabled: document.querySelector('.product .add-button')?.disabled ?? null, requestCount: performance.getEntriesByType('resource').filter(entry => entry.name.includes('/api/')).length, cart: document.querySelector('.cart-link')?.getAttribute('aria-label') }))()");
   assert(slowBefore.cards === 20, 'Slow API: server HTML did not render 20 shop cards before API response.');
-  assert(slowBefore.addDisabled === true, 'Slow API: preview inventory unexpectedly allowed a cart add.');
+  assert(slowBefore.addDisabled === true, 'Slow API: preview inventory unexpectedly allowed a cart add: ' + JSON.stringify(slowBefore));
   const initialSlowGets = requests.slice(slowRequestStartIndex).filter(item => item.method === 'GET');
   assert(['/api/auth/me/', '/api/products/', '/api/products/popular/'].every(path => initialSlowGets.some(item => item.path === path)), 'The 15 second delay case did not issue auth, products, and popular API GET requests before sampling.');
   assert(!initialSlowGets.some(item => item.completedAt), 'A delayed GET completed before its configured 15 second response time.');
@@ -260,9 +260,11 @@ async function runTests() {
   const priceChangedDuringPost = await evaluate(page.cdp, "(() => ({ notice: [...document.querySelectorAll('[role=status]')].map(node => node.textContent).join(' '), total: document.querySelector('.cart-subtotal strong')?.textContent, orders: document.querySelectorAll('.order-panel').length }))()");
   assert(config.orders.length === 0 && priceChangedDuringPost.total === '$88.88', 'A price race during the order request placed an order or failed to update the cart total.');
   await waitFor(page.cdp, "document.querySelector('.checkout-button') && !document.querySelector('.checkout-button').disabled", 5000);
-  await evaluate(page.cdp, "document.querySelector('.checkout-button')?.click()");
+  const finalOrderRequestStartIndex = requests.length;
+  await evaluate(page.cdp, "(() => { const button = document.querySelector('.checkout-button'); button?.click(); button?.click(); return true; })()");
   await waitFor(page.cdp, "document.body.innerText.includes('Order #456 placed.')", 4000);
-  assert(config.orders.length === 1 && config.orders[0].items?.[0]?.expected_unit_price === '88.88', 'A confirmed order did not include the current expected price.');
+  const finalOrderPostCount = requests.slice(finalOrderRequestStartIndex).filter(item => item.method === 'POST' && item.path === '/api/orders/').length;
+  assert(config.orders.length === 1 && finalOrderPostCount === 1 && config.orders[0].items?.[0]?.expected_unit_price === '88.88', 'A repeated checkout click submitted more than one order or did not include the current expected price.');
   await pause(300);
   const cachedPriceBeforeReturn = await evaluate(page.cdp, "JSON.parse(localStorage.getItem('shopflow-public-products-v1') || '{\"products\":[]}').products.find(product => product.name === " + JSON.stringify(selectedProductName) + ")?.price ?? null");
   config.mainDelayMs = 15000;
@@ -273,7 +275,7 @@ async function runTests() {
   const warmReturn = await evaluate(page.cdp, "(() => { const card = [...document.querySelectorAll('.product')].find(node => node.querySelector('h3')?.textContent.trim() === " + JSON.stringify(selectedProductName) + "); return { cards: document.querySelectorAll('.product').length, price: card?.querySelector('.product-purchase-row strong')?.textContent, addDisabled: card?.querySelector('.add-button')?.disabled ?? null, cart: document.querySelector('.cart-link')?.getAttribute('aria-label') }; })()");
   assert(cachedPriceBeforeReturn === '88.88' && warmReturn.cards === 20 && warmReturn.price === '$88.88' && warmReturn.addDisabled, 'A warm return did not show the latest cached product while waiting for fresh API data.');
   assert(!requests.slice(returnStartIndex).some(item => item.method === 'GET' && ['/api/products/', '/api/products/popular/'].includes(item.path) && item.completedAt), 'A warm return received its delayed catalog response before the five second sample.');
-  results.push({ test: '15 second API and auth delay, live add, filter retention, Home navigation, cart persistence, price review and price race, confirmed order quote', beforeResponse: slowBefore, filterAfterResponse: slowAfter, apiTimeline: slowTimeline, interactionMs: { lightingFilter: filterInteractionMs, homeFromShop: homeNavigationMs, aboutFromHome: aboutNavigationMs, homeFromCart: homeFromCartMs }, cartPreserved: preservedCart, navHome, navFromCart, cartHome, viewportWidths, changedPrice, priceChangedDuringPost, orderQuote: config.orders[0].items[0].expected_unit_price, elapsedMs: Date.now() - slowRequestStart });
+  results.push({ test: '15 second API and auth delay, live add, filter retention, Home navigation, cart persistence, price review and price race, confirmed order quote', beforeResponse: slowBefore, filterAfterResponse: slowAfter, apiTimeline: slowTimeline, interactionMs: { lightingFilter: filterInteractionMs, homeFromShop: homeNavigationMs, aboutFromHome: aboutNavigationMs, homeFromCart: homeFromCartMs }, cartPreserved: preservedCart, navHome, navFromCart, cartHome, viewportWidths, changedPrice, priceChangedDuringPost, orderQuote: config.orders[0].items[0].expected_unit_price, duplicateClickSuppressed: finalOrderPostCount === 1, successfulOrderRequests: finalOrderPostCount, elapsedMs: Date.now() - slowRequestStart });
   results.push({ test: 'return visit with cached current catalog while API refresh is delayed', cachedPriceBeforeReturn, view: warmReturn, pendingApiGets: requests.slice(returnStartIndex).filter(item => item.method === 'GET').map(item => ({ path: item.path, completed: item.completedAt !== null })) });
   await closePage(page);
 
@@ -375,6 +377,9 @@ async function runTests() {
 
 try {
   await runTests();
+} catch (error) {
+  console.error(JSON.stringify({ failure: error instanceof Error ? error.message : String(error), requests }, null, 2));
+  throw error;
 } finally {
   api.close();
   chrome.kill('SIGTERM');
