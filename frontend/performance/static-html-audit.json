@@ -1,5 +1,5 @@
 {
-  "createdAt": "2026-12-29T06:48:32.741Z",
+  "createdAt": "2026-12-29T06:54:30.839Z",
   "source": "Next.js production HTML before browser JavaScript runs",
   "routes": [
     {
@@ -52,6 +52,7 @@
       ],
       "heroImageUrl": "/shopflow-hero-market.jpg",
       "heroWebpPreload": true,
+      "heroPaperPreload": true,
       "responsiveAboveFoldPreloadCandidates": {
         "mobile": 2,
         "tablet": 3,
@@ -206,6 +207,7 @@
       ],
       "heroImageUrl": null,
       "heroWebpPreload": false,
+      "heroPaperPreload": false,
       "responsiveAboveFoldPreloadCandidates": {
         "mobile": 6,
         "tablet": 9,
@@ -290,6 +292,7 @@
       ],
       "heroImageUrl": null,
       "heroWebpPreload": false,
+      "heroPaperPreload": false,
       "responsiveAboveFoldPreloadCandidates": {
         "mobile": 6,
         "tablet": 9,
@@ -339,6 +342,7 @@
       ],
       "heroImageUrl": null,
       "heroWebpPreload": false,
+      "heroPaperPreload": false,
       "responsiveAboveFoldPreloadCandidates": {
         "mobile": 5,
         "tablet": 5,

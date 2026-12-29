@@ -6,6 +6,7 @@ import { DeliveryIcon } from "../components/StoreArt";
 export default function Home() {
   return (
     <>
+      <link rel="preload" as="image" type="image/webp" href="/shopflow-hero-paper.webp" fetchPriority="high" />
       <link rel="preload" as="image" type="image/webp" href="/shopflow-hero-market-640.webp"
         imageSrcSet="/shopflow-hero-market-640.webp 640w, /shopflow-hero-market-1024.webp 1024w, /shopflow-hero-market-1672.webp 1672w"
         imageSizes="(max-width: 720px) 100vw, 54vw" fetchPriority="high" />
