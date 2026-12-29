@@ -8,6 +8,10 @@ export default function Home() {
     <>
       <link rel="preload" as="image" type="image/webp" href="/shopflow-hero-paper.webp" fetchPriority="high" />
       <link rel="preload" as="image" type="image/webp" href="/shopflow-hero-market-780.webp"
+        media="(max-width: 450px) and (min-resolution: 1.5dppx) and (max-resolution: 2.5dppx)" fetchPriority="high" />
+      <link rel="preload" as="image" type="image/webp" href="/shopflow-hero-market-780.webp"
+        media="(min-width: 1200px) and (max-width: 1560px) and (max-resolution: 1.5dppx)" fetchPriority="high" />
+      <link rel="preload" as="image" type="image/webp" href="/shopflow-hero-market-780.webp"
         imageSrcSet="/shopflow-hero-market-640.webp 640w, /shopflow-hero-market-780.webp 780w, /shopflow-hero-market-1024.webp 1024w, /shopflow-hero-market-1672.webp 1672w"
         imageSizes="(max-width: 720px) 100vw, 54vw" fetchPriority="high" />
       <section className="hero" aria-labelledby="hero-heading">
