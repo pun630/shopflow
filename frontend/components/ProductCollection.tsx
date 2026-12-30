@@ -81,7 +81,7 @@ export function ProductCollection({ mode = "all" }: { mode?: CollectionMode }) {
     : mode === "new" ? "New arrivals"
     : "Shop";
   const eagerImageCount = mode === "home"
-    ? 6
+    ? viewportBand === "desktop" ? 6 : viewportBand === "tablet" ? 3 : 2
     : viewportBand === "desktop" ? 18 : viewportBand === "tablet" ? 9 : 6;
   const highPriorityImageCount = mode === "home" ? 2 : 6;
 
@@ -146,7 +146,7 @@ export function ProductCollection({ mode = "all" }: { mode?: CollectionMode }) {
                       <source type="image/webp" srcSet={image.srcSet} sizes={image.sizes} />
                       <img className="product-image" src={image.src} alt={product.name} width={800} height={800}
                         loading={index < eagerImageCount ? "eager" : "lazy"} decoding="async"
-                        fetchPriority={index < highPriorityImageCount ? "high" : "auto"} />
+                        fetchPriority={index < highPriorityImageCount ? "high" : index < eagerImageCount ? "auto" : "low"} />
                     </picture>
                   ) : (
                     <div className="product-placeholder"><OliveSprig className="product-placeholder-sprig" /></div>
