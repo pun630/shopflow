@@ -1,5 +1,8 @@
+import hashlib
+import json
+import uuid
 from decimal import Decimal, InvalidOperation
-from django.db import transaction
+from django.db import IntegrityError, transaction
 from django.db.models import Q, Sum
 from django.db.models.functions import Coalesce
 from rest_framework import permissions, status, viewsets
@@ -54,9 +57,28 @@ class OrderViewSet(viewsets.ModelViewSet):
         items = request.data.get("items", [])
         if not isinstance(items, list) or not items:
             raise ValidationError({"items": "Add at least one product."})
+        raw_key = request.headers.get("Idempotency-Key")
+        idempotency_key = None
+        fingerprint = ""
+        if raw_key:
+            try:
+                idempotency_key = uuid.UUID(raw_key)
+            except (ValueError, TypeError, AttributeError):
+                raise ValidationError({"Idempotency-Key": "Provide a valid UUID."})
+            canonical_items = json.dumps(items, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
+            fingerprint = hashlib.sha256(canonical_items.encode("utf-8")).hexdigest()
+            existing = Order.objects.filter(user=request.user, idempotency_key=idempotency_key).first()
+            if existing:
+                if existing.idempotency_fingerprint != fingerprint:
+                    return Response({"detail": "This checkout key was already used for different order items."}, status=status.HTTP_409_CONFLICT)
+                return Response(self.get_serializer(existing).data, status=status.HTTP_200_OK)
         try:
             with transaction.atomic():
-                order = Order.objects.create(user=request.user)
+                order = Order.objects.create(
+                    user=request.user,
+                    idempotency_key=idempotency_key,
+                    idempotency_fingerprint=fingerprint,
+                )
                 total = Decimal("0.00")
                 for entry in items:
                     product = Product.objects.select_for_update().get(pk=entry["product_id"], active=True)
@@ -82,6 +104,15 @@ class OrderViewSet(viewsets.ModelViewSet):
                 order.save(update_fields=["total"])
         except Product.DoesNotExist:
             raise ValidationError({"items": "A product is unavailable."})
+        except IntegrityError:
+            if not idempotency_key:
+                raise
+            existing = Order.objects.filter(user=request.user, idempotency_key=idempotency_key).first()
+            if not existing:
+                raise
+            if existing.idempotency_fingerprint != fingerprint:
+                return Response({"detail": "This checkout key was already used for different order items."}, status=status.HTTP_409_CONFLICT)
+            return Response(self.get_serializer(existing).data, status=status.HTTP_200_OK)
         except (KeyError, TypeError, ValueError, InvalidOperation):
             raise ValidationError({"items": "Each item needs a valid product_id and quantity."})
         return Response(self.get_serializer(order).data, status=status.HTTP_201_CREATED)
