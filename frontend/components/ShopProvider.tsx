@@ -18,6 +18,7 @@ type Catalog = {
   popularStatus: "loading" | "ready" | "error";
 };
 type CatalogCache = "shopflow-public-products-v1" | "shopflow-public-popular-v1";
+type CheckoutIntent = { userId: number; signature: string; key: string };
 
 const cartKey = "shopflow-cart";
 const cartNamesKey = "shopflow-cart-product-names";
@@ -81,6 +82,15 @@ function cachePublicProducts(key: CatalogCache, products: Product[]) {
   }
 }
 
+function createIdempotencyKey() {
+  if (typeof crypto.randomUUID === "function") return crypto.randomUUID();
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  bytes[6] = (bytes[6] & 0x0f) | 0x40;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  const hex = [...bytes].map(value => value.toString(16).padStart(2, "0")).join("");
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+}
+
 export function canFulfill(line: CartLine) {
   return Boolean(line.product?.active && line.product.stock >= line.quantity);
 }
@@ -96,6 +106,7 @@ function useStore() {
   const [checkingOut, setCheckingOut] = useState(false);
   const [checkoutNotice, setCheckoutNotice] = useState("");
   const pendingCheckout = useRef(false);
+  const checkoutIntent = useRef<CheckoutIntent | null>(null);
   const catalogRequest = useRef(0);
   const catalogScope = useRef<"public" | "staff">("public");
   const previousToken = useRef(token);
@@ -284,17 +295,48 @@ function useStore() {
         setCheckoutNotice("A product price changed. Review the updated total before placing your order.");
         return;
       }
+      const userId = auth.session?.user.id;
+      if (typeof userId !== "number") throw new Error("Sign in again before placing your order.");
+      const orderItems = lines.map(line => ({
+        product_id: line.id,
+        quantity: line.quantity,
+        expected_unit_price: currentProducts.get(line.id)!.price,
+      }));
+      const signature = JSON.stringify(orderItems);
+      const storageKey = `shopflow-checkout-intent:${userId}`;
+      let intent = checkoutIntent.current;
+      if (!intent || intent.userId !== userId || intent.signature !== signature) {
+        let key = "";
+        try {
+          const saved: unknown = JSON.parse(localStorage.getItem(storageKey) ?? "null");
+          if (saved && typeof saved === "object" && "signature" in saved && "key" in saved &&
+            saved.signature === signature && typeof saved.key === "string" &&
+            /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(saved.key)) {
+            key = saved.key;
+          }
+          if (!key) key = createIdempotencyKey();
+          localStorage.setItem(storageKey, JSON.stringify({ signature, key }));
+        } catch {
+          if (!key) key = createIdempotencyKey();
+        }
+        intent = { userId, signature, key };
+        checkoutIntent.current = intent;
+      }
       try {
         const order = await api<Order>("/orders/", {
           method: "POST",
-          body: JSON.stringify({
-            items: lines.map(line => ({
-              product_id: line.id,
-              quantity: line.quantity,
-              expected_unit_price: currentProducts.get(line.id)!.price,
-            })),
-          }),
+          headers: { "Idempotency-Key": intent.key },
+          body: JSON.stringify({ items: orderItems }),
         }, token);
+        checkoutIntent.current = null;
+        try {
+          const saved: unknown = JSON.parse(localStorage.getItem(storageKey) ?? "null");
+          if (saved && typeof saved === "object" && "key" in saved && saved.key === intent.key) {
+            localStorage.removeItem(storageKey);
+          }
+        } catch {
+          // The successful API response still clears the in-memory intent.
+        }
         setCart({ quantities: {}, productNames: {}, addedItem: null });
         return order;
       } catch (error) {

@@ -69,8 +69,8 @@ export function productPhotoSet(name: string) {
   const stem = photo.replace(/\.[^.]+$/, "");
   return {
     src: photo,
-    srcSet: [256, 320, 400, 480, 640, 800].map(width => `${stem}-${width}.webp ${width}w`).join(", "),
-    sizes: "(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px",
+    srcSet: [256, 320, 400, 480, 560, 640, 800].map(width => stem + "-" + width + ".webp " + width + "w").join(", "),
+    sizes: "(max-width: 565px) 41vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px",
   };
 }
 

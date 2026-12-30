@@ -26,6 +26,11 @@
   width: clamp(92px, 9.2vw, 151px);
   opacity: .78;
   animation: tree-sway 10s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+
+.catalog.is-in-view .catalog-sprig {
+  animation-play-state: running;
 }
 
 .sprig-top-left {
@@ -68,7 +73,13 @@
 .catalog-title::after {
   height: 1px;
   background: linear-gradient(90deg, #7e8a5544, #7e8a55);
+  clip-path: inset(0 50%);
+  animation: catalog-line-open .78s .12s cubic-bezier(.2,.7,.25,1) both;
   content: "";
+}
+
+@keyframes catalog-line-open {
+  to { clip-path: inset(0); }
 }
 
 .catalog-title::after {
@@ -555,6 +566,12 @@
   pointer-events: none;
 }
 
+.about-hero-picture {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
 .about-hero-image {
   position: absolute;
   inset: 0;
@@ -563,6 +580,12 @@
   height: 100%;
   object-fit: cover;
   object-position: center 57%;
+  animation: about-image-arrive .95s cubic-bezier(.2,.65,.25,1) both;
+}
+
+@keyframes about-image-arrive {
+  from { opacity: .88; transform: scale(1.016); }
+  to { opacity: 1; transform: scale(1); }
 }
 
 .about-hero-copy {
@@ -571,6 +594,12 @@
   max-width: 650px;
   margin-left: clamp(24px, 11vw, 184px);
   padding: 65px 24px 72px 0;
+  animation: about-copy-arrive .62s .08s cubic-bezier(.2,.65,.25,1) both;
+}
+
+@keyframes about-copy-arrive {
+  from { opacity: .84; transform: translateY(9px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .about-hero-copy h1 {
@@ -679,6 +708,16 @@
   background: #e9e0cc;
 }
 
+.about-principle-art::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border: 1px solid #fff8e342;
+  box-shadow: inset 0 0 26px #47391b12;
+  content: "";
+  pointer-events: none;
+}
+
 .about-principle-art img {
   display: block;
   width: 100%;
@@ -688,13 +727,14 @@
 
 .about-principle-art > span {
   position: absolute;
+  z-index: 2;
   right: 10px;
   bottom: 10px;
   display: grid;
   place-items: center;
   width: 32px;
   height: 32px;
-  border: 1px solid #f9f3e3cc;
+  border: 1px solid #c5a65994;
   border-radius: 50%;
   background: #f9f3e3df;
   color: var(--olive);
@@ -733,6 +773,7 @@
   position: relative;
   min-height: 355px;
   overflow: hidden;
+  border: 1px solid #d2c29e;
   border-radius: 16px;
   background: #e8ddc8;
   box-shadow: 0 16px 40px #473c231c;
@@ -1057,6 +1098,10 @@
   }
 
   .about-hero-image {
+    position: absolute;
+  }
+
+  .about-hero-picture {
     position: relative;
     grid-area: 2 / 1;
     aspect-ratio: 1.65;
@@ -1133,20 +1178,51 @@
   .product-quantity {
     animation: none;
   }
+
+  .catalog-title::before,
+  .catalog-title::after,
+  .about-hero-image,
+  .about-hero-copy,
+  .product,
+  .product-image,
+  .category-filter {
+    animation: none;
+    transition: none;
+    transform: none;
+  }
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .product,
+  .product {
+    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+  }
+
   .product-image {
-    transition: transform .3s ease, box-shadow .3s ease;
+    transition: transform .3s ease;
   }
 
   .product:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 7px 18px #51452a21;
+    transform: translateY(-4px);
+    border-color: #bda66c;
+    box-shadow: 0 10px 25px #51452a1c, inset 0 1px #fffdf5a6;
   }
 
   .product:hover .product-image {
     transform: scale(1.04);
+  }
+
+  .about-principle {
+    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+  }
+
+  .about-principle:hover {
+    transform: translateY(-3px);
+    border-color: #bca873;
+    box-shadow: 0 10px 24px #51452a16;
+  }
+
+  .category-filter:hover:not(.is-selected) {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px #51452a12;
   }
 }

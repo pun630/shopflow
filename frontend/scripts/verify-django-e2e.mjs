@@ -113,7 +113,9 @@ cdp.on("Fetch.requestPaused", event => {
     if (isWrite) {
       const pathName = new URL(url).pathname;
       const payload = event.request.postData ? JSON.parse(event.request.postData) : null;
-      writeRequests.push({ method, path: pathName, payload });
+      const idempotencyKey = Object.entries(event.request.headers || {})
+        .find(([name]) => name.toLowerCase() === "idempotency-key")?.[1] ?? null;
+      writeRequests.push({ method, path: pathName, payload, idempotencyKey });
       if (injectRace && !raceInjected && method === "POST" && pathName === "/api/orders/") {
         const update = spawnSync(python, [path.join(root, "backend/manage.py"), "shell", "-c", "from shop.models import Product; Product.objects.filter(name=\"Arc Table Lamp\").update(price=\"13.75\"); print(\"price_race_injected\")"], { cwd: root, env: safeEnv, encoding: "utf8" });
         if (update.status !== 0) throw new Error(`Could not inject the isolated price race: ${update.stderr}`);
@@ -269,8 +271,9 @@ print(f"orders={Order.objects.filter(user__username='${qaEmail}').count()} stock
   await waitFor("document.body.innerText.includes('placed.') && Boolean(document.querySelector('.cart-empty'))", "successful single test order");
   const orderRequests = writeRequests.filter(request => request.path === "/api/orders/");
   const orderResponseStatuses = apiResponses.filter(response => response.url === "/api/orders/").map(response => response.status);
-  check("duplicate click is disabled and one valid order is created after price confirmation", orderRequests.length === 2 && orderResponseStatuses.filter(status => status === 201).length === 1 && duplicateAttemptDisabled,
-    { totalCheckoutPosts: orderRequests.length, responseStatuses: orderResponseStatuses, successfulOrderPosts: orderResponseStatuses.filter(status => status === 201).length, duplicateAttemptDisabled });
+  const idempotencyKeySent = typeof orderRequests[1]?.idempotencyKey === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(orderRequests[1].idempotencyKey);
+  check("duplicate click is disabled and one valid order is created after price confirmation", orderRequests.length === 2 && orderResponseStatuses.filter(status => status === 201).length === 1 && duplicateAttemptDisabled && idempotencyKeySent,
+    { totalCheckoutPosts: orderRequests.length, responseStatuses: orderResponseStatuses, successfulOrderPosts: orderResponseStatuses.filter(status => status === 201).length, duplicateAttemptDisabled, idempotencyKeySent });
   const dbState = spawnSync(python, [path.join(root, "backend/manage.py"), "shell", "-c", `
 from shop.models import Product, Order
 product = Product.objects.get(name="Arc Table Lamp")

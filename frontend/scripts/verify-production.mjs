@@ -13,6 +13,9 @@ const screenshotDir = path.resolve(process.env.SCREENSHOT_DIR || "performance/sc
 const routes = (process.env.ROUTES || "/,/shop,/new,/popular").split(",");
 const allDevices = [
   { name: "mobile", width: 390, height: 844, scale: 2, mobile: true },
+  { name: "mobileDpr3", width: 390, height: 844, scale: 3, mobile: true },
+  { name: "mobile450Dpr3", width: 450, height: 844, scale: 3, mobile: true },
+  { name: "mobile451Dpr3", width: 451, height: 844, scale: 3, mobile: true },
   { name: "desktop", width: 1440, height: 900, scale: 1, mobile: false },
 ];
 const requestedDevices = (process.env.DEVICES || "mobile,desktop").split(",");
@@ -263,7 +266,7 @@ async function runOne(route, device, run) {
   let warmup = null;
   const onRequest = event => {
     allRequests.set(event.requestId, { url: event.request.url, method: event.request.method });
-    if (/shopflow-hero-market-(?:\d+|mobile)\.webp/.test(event.request.url)) heroNetwork.set(event.requestId, { requestId: event.requestId, url: event.request.url, method: event.request.method, loaderId: event.loaderId, requestStartedAt: event.timestamp, initiator: event.initiator, finished: false });
+    if (/shopflow-hero-market(?:-(?:\d+|mobile(?:-\d+)?|highdpr(?:-\d+)?))?\.(?:webp|avif|jpe?g)(?:\?|$)/i.test(event.request.url)) heroNetwork.set(event.requestId, { requestId: event.requestId, url: event.request.url, method: event.request.method, loaderId: event.loaderId, requestStartedAt: event.timestamp, initiator: event.initiator, finished: false });
     if (new URL(event.request.url).origin === new URL(baseUrl).origin && /\/products\/.+\.(?:webp|jpe?g|png)(?:\?|$)/i.test(event.request.url)) {
       productImageNetwork.set(event.requestId, { url: event.request.url, method: event.request.method, requestStartedAt: event.timestamp });
     }
@@ -641,6 +644,7 @@ async function runOne(route, device, run) {
     },
   };
   for (const remove of removeListeners) remove();
+  if (apiDelayMs > 0) await cdp.call("Fetch.disable").catch(() => {});
   results.push(result);
   return result;
 }

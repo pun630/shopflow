@@ -10,10 +10,10 @@ const productFiles = (await readdir(productDir))
 for (const file of productFiles) {
   const source = path.join(productDir, file);
   const stem = path.basename(file, path.extname(file));
-  for (const width of [256, 320, 400, 480, 640, 800]) {
+  for (const width of [256, 320, 400, 480, 560, 640, 800]) {
     await sharp(source)
       .resize({ width, withoutEnlargement: true })
-      .webp({ quality: width === 400 ? 60 : width === 256 || width === 480 ? 76 : 82, effort: 5 })
+      .webp({ quality: width === 400 ? 60 : width === 560 ? 68 : width === 256 || width === 480 ? 76 : 82, effort: 5 })
       .toFile(path.join(productDir, `${stem}-${width}.webp`));
   }
 }
@@ -29,11 +29,35 @@ await sharp(heroSource)
   .resize({ width: 640, withoutEnlargement: true })
   .webp({ quality: 36, effort: 5 })
   .toFile(path.join(publicDir, "shopflow-hero-market-mobile.webp"));
+for (const width of [780, 1170, 1350, 1360]) {
+  await sharp(heroSource)
+    .resize({ width, withoutEnlargement: true })
+    .webp({ quality: 32, effort: 6 })
+    .toFile(path.join(publicDir, `shopflow-hero-market-mobile-${width}.webp`));
+}
+for (const width of [1170, 1360, 1672]) {
+  await sharp(heroSource)
+    .resize({ width, withoutEnlargement: true })
+    .avif({ quality: 35, effort: 6 })
+    .toFile(path.join(publicDir, `shopflow-hero-market-highdpr-${width}.avif`));
+}
 
 await sharp(path.join(publicDir, "shopflow-hero-paper.jpg"))
   .resize({ width: 768, withoutEnlargement: true })
   .webp({ quality: 70, effort: 5 })
   .toFile(path.join(publicDir, "shopflow-hero-paper.webp"));
+
+const aboutSource = path.join(publicDir, "shopflow-about-story.jpg");
+for (const width of [640, 960, 1170, 1440, 1672]) {
+  await sharp(aboutSource)
+    .resize({ width, withoutEnlargement: true })
+    .avif({ quality: 48, effort: 5 })
+    .toFile(path.join(publicDir, "shopflow-about-story-" + width + ".avif"));
+  await sharp(aboutSource)
+    .resize({ width, withoutEnlargement: true })
+    .webp({ quality: 76, effort: 5 })
+    .toFile(path.join(publicDir, "shopflow-about-story-" + width + ".webp"));
+}
 
 await sharp(path.join(publicDir, "shopflow-olive-sprig.png"))
   .webp({ quality: 90, effort: 6 })

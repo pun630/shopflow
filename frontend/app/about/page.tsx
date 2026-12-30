@@ -34,10 +34,21 @@ const principles = [
 export default function AboutPage() {
   return (
     <>
+      <link rel="preload" as="image" type="image/avif"
+        imageSrcSet="/shopflow-about-story-640.avif 640w, /shopflow-about-story-960.avif 960w, /shopflow-about-story-1170.avif 1170w, /shopflow-about-story-1440.avif 1440w, /shopflow-about-story-1672.avif 1672w"
+        imageSizes="100vw" fetchPriority="high" />
       <section className="about-hero" aria-labelledby="about-heading">
-        <img className="about-hero-image" src="/shopflow-about-story.jpg" width={1672} height={941}
-          alt="A sunlit oak table with a handmade olive vase, soft linen, a maple tray, and a brass lamp"
-          fetchPriority="high" />
+        <picture className="about-hero-picture">
+          <source type="image/avif"
+            srcSet="/shopflow-about-story-640.avif 640w, /shopflow-about-story-960.avif 960w, /shopflow-about-story-1170.avif 1170w, /shopflow-about-story-1440.avif 1440w, /shopflow-about-story-1672.avif 1672w"
+            sizes="100vw" />
+          <source type="image/webp"
+            srcSet="/shopflow-about-story-640.webp 640w, /shopflow-about-story-960.webp 960w, /shopflow-about-story-1170.webp 1170w, /shopflow-about-story-1440.webp 1440w, /shopflow-about-story-1672.webp 1672w"
+            sizes="100vw" />
+          <img className="about-hero-image" src="/shopflow-about-story.jpg" width={1672} height={941}
+            alt="A sunlit oak table with a handmade olive vase, soft linen, a maple tray, and a brass lamp"
+            fetchPriority="high" />
+        </picture>
         <div className="about-hero-copy">
           <p className="eyebrow">A softer point of view</p>
           <h1 id="about-heading">Make home feel <em>more like you.</em></h1>

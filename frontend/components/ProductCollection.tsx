@@ -26,6 +26,15 @@ export function ProductCollection({ mode = "all" }: { mode?: CollectionMode }) {
       tablet.removeEventListener("change", updateBand);
     };
   }, []);
+  useEffect(() => {
+    const section = document.querySelector(".catalog");
+    if (!section) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      section.classList.toggle("is-in-view", entry.isIntersecting);
+    }, { rootMargin: "80px", threshold: 0 });
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
   const hasLiveCatalog = catalog.status === "ready" || catalog.popularStatus === "ready";
   const cachedProducts = catalog.products.length || catalog.status === "ready"
     ? catalog.products
@@ -72,15 +81,16 @@ export function ProductCollection({ mode = "all" }: { mode?: CollectionMode }) {
     : mode === "new" ? "New arrivals"
     : "Shop";
   const eagerImageCount = mode === "home"
-    ? viewportBand === "desktop" ? 6 : viewportBand === "tablet" ? 3 : 2
+    ? 6
     : viewportBand === "desktop" ? 18 : viewportBand === "tablet" ? 9 : 6;
+  const highPriorityImageCount = mode === "home" ? 2 : 6;
 
   return (
     <>
       {aboveFoldPreloads.map(image => (
         <link key={image.key} rel="preload" as="image" type="image/webp" href={image.href}
           imageSrcSet={image.imageSrcSet} imageSizes={image.imageSizes} media={image.media}
-          fetchPriority={mode === "home" && image.media === "(max-width: 565px)" ? "low" : "high"} />
+          fetchPriority="high" />
       ))}
       <section className={`catalog${mode === "home" ? " catalog-featured" : ""}`} aria-labelledby="catalog-heading">
       <div className="catalog-foliage" aria-hidden="true">
@@ -136,7 +146,7 @@ export function ProductCollection({ mode = "all" }: { mode?: CollectionMode }) {
                       <source type="image/webp" srcSet={image.srcSet} sizes={image.sizes} />
                       <img className="product-image" src={image.src} alt={product.name} width={800} height={800}
                         loading={index < eagerImageCount ? "eager" : "lazy"} decoding="async"
-                        fetchPriority={index < 6 ? mode === "home" && viewportBand === "mobile" ? "low" : "high" : "auto"} />
+                        fetchPriority={index < highPriorityImageCount ? "high" : "auto"} />
                     </picture>
                   ) : (
                     <div className="product-placeholder"><OliveSprig className="product-placeholder-sprig" /></div>

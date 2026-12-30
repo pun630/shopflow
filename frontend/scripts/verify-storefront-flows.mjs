@@ -16,6 +16,7 @@ const requests = [];
 const results = [];
 let config = {};
 const reportPath = process.env.FLOW_REPORT || path.resolve('performance/storefront-flows.json');
+const screenshotDir = path.resolve(process.env.FLOW_SCREENSHOT_DIR || 'performance/motion-delivery');
 const apiPort = Number(process.env.FLOW_API_PORT || 8000);
 
 function reply(res, status, value, entry) {
@@ -26,9 +27,9 @@ function reply(res, status, value, entry) {
 
 const api = createServer((req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Headers', 'Authorization, Content-Type');
+  res.setHeader('Access-Control-Allow-Headers', 'Authorization, Content-Type, Idempotency-Key');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PATCH, OPTIONS');
-  const entry = { path: req.url, method: req.method, authorization: req.headers.authorization ?? null, receivedAt: Date.now(), body: '', completedAt: null, status: null };
+  const entry = { path: req.url, method: req.method, authorization: req.headers.authorization ?? null, idempotencyKey: req.headers['idempotency-key'] ?? null, receivedAt: Date.now(), body: '', completedAt: null, status: null };
   requests.push(entry);
   req.setEncoding('utf8');
   req.on('data', chunk => { entry.body += chunk; });
@@ -80,9 +81,18 @@ const api = createServer((req, res) => {
           const product = config.products.find(item => item.id === productId);
           if (product) config.products = config.products.map(item => item.id === productId ? { ...item, price: '88.88' } : item);
           reply(res, 400, { detail: `Price changed for ${product?.name ?? 'product'}. Review the new total before placing your order.` }, entry);
+        } else if (entry.idempotencyKey && config.orderIntents.has(entry.idempotencyKey)) {
+          reply(res, 200, config.orderIntents.get(entry.idempotencyKey), entry);
         } else {
           config.orders.push(body);
-          reply(res, 201, { id: 456, customer: 'flow-test', status: 'placed', total: '999.99', created_at: new Date().toISOString(), items: [] }, entry);
+          const order = { id: 456, customer: 'flow-test', status: 'placed', total: '999.99', created_at: new Date().toISOString(), items: [] };
+          if (entry.idempotencyKey) config.orderIntents.set(entry.idempotencyKey, order);
+          if (config.returnRetryableOrderErrorOnce) {
+            config.returnRetryableOrderErrorOnce = false;
+            reply(res, 503, { detail: 'Temporary response failure after the order was accepted; retry with the same key.' }, entry);
+          } else {
+            reply(res, 201, order, entry);
+          }
         }
       } else {
         reply(res, 404, { detail: 'Not found' }, entry);
@@ -150,6 +160,11 @@ async function openPage(route, { token = false, cachedProducts, cachedPopular } 
   return { cdp, target };
 }
 
+async function captureScreenshot(page, name) {
+  const shot = await page.cdp.call('Page.captureScreenshot', { format: 'png', fromSurface: true });
+  await writeFile(path.join(screenshotDir, name), Buffer.from(shot.data, 'base64'));
+}
+
 async function evaluate(cdp, expression) {
   try {
     const response = await cdp.call('Runtime.evaluate', { expression, returnByValue: true });
@@ -211,6 +226,8 @@ function resetConfig(options = {}) {
     empty: false,
     racePriceOnce: false,
     orders: [],
+    orderIntents: new Map(),
+    returnRetryableOrderErrorOnce: false,
     accounts: [],
     authenticatedAccount: null,
     ...options,
@@ -218,6 +235,7 @@ function resetConfig(options = {}) {
 }
 
 async function runTests() {
+  await mkdir(screenshotDir, { recursive: true });
   resetConfig();
   const accountRequestStart = requests.length;
   let accountPage = await openPage('/sign-in');
@@ -278,6 +296,10 @@ async function runTests() {
   await evaluate(page.cdp, "(() => { const button = [...document.querySelectorAll('.category-filter')].find(node => node.textContent.trim().startsWith('Lighting')); window.__shopflowFilterStart = performance.now(); button?.click(); return Boolean(button); })()");
   await waitFor(page.cdp, "[...document.querySelectorAll('.category-filter')].find(node => node.textContent.trim().startsWith('Lighting'))?.getAttribute('aria-pressed') === 'true'", 1500);
   const filterInteractionMs = await evaluate(page.cdp, "performance.now() - window.__shopflowFilterStart");
+  await pause(80);
+  await captureScreenshot(page, 'mobile-filter-80ms.png');
+  await pause(180);
+  await captureScreenshot(page, 'mobile-filter-settled.png');
   const lightingBefore = true;
   assert(lightingBefore, 'The Lighting filter was not selectable while the API was pending.');
   const slowRequestStart = Date.now();
@@ -291,6 +313,10 @@ async function runTests() {
   assert(slowTimeline.every(item => item.elapsedMs !== null && item.elapsedMs >= 15000), 'An API in the 15 second delay case returned early or was still pending when sampled.');
   await evaluate(page.cdp, "document.querySelector('.product .add-button')?.click()");
   await waitFor(page.cdp, "document.querySelector('.cart-link')?.getAttribute('aria-label') === 'Cart, 1 item'", 3000);
+  await pause(80);
+  await captureScreenshot(page, 'mobile-cart-add-80ms.png');
+  await pause(220);
+  await captureScreenshot(page, 'mobile-cart-add-settled.png');
   const preservedCart = await evaluate(page.cdp, "document.querySelector('.cart-link')?.getAttribute('aria-label')");
   await evaluate(page.cdp, "(() => { window.__shopflowHomeNavStart = performance.now(); document.querySelector('.topbar nav a[href=\"/\"]')?.click(); })()");
   await waitFor(page.cdp, "location.pathname === '/' && document.querySelector('.topbar nav a[href=\"/\"]')?.getAttribute('aria-current') === 'page'", 5000);
@@ -306,7 +332,7 @@ async function runTests() {
   for (const width of [320, 390, 565, 566, 600, 720, 721, 768, 980, 981, 1440]) {
     await page.cdp.call('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: width < 600 ? 2 : 1, mobile: width < 600 });
     await pause(150);
-    viewportWidths.push(await evaluate(page.cdp, "(() => { const home = document.querySelector('.topbar nav a[href=\"/\"]')?.getBoundingClientRect(); const expectedColumns = innerWidth <= 565 ? 2 : innerWidth <= 980 ? 3 : 6; const expectedSrcsets = new Set([...document.querySelectorAll('.product picture source')].slice(0, expectedColumns).map(source => source.srcset)); const activePreloads = new Set([...document.querySelectorAll('link[rel=\"preload\"][as=\"image\"]')].filter(link => (!link.media || matchMedia(link.media).matches) && expectedSrcsets.has(link.imageSrcset || link.getAttribute('imagesrcset'))).map(link => link.imageSrcset || link.getAttribute('imagesrcset'))).size; const sizes = document.querySelector('.product picture source')?.sizes ?? null; const expectedSizes = '(max-width: 565px) 46vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px'; return { viewport: document.documentElement.clientWidth, document: document.documentElement.scrollWidth, nav: document.querySelector('.topbar nav')?.getBoundingClientRect().width, homeVisible: Boolean(home && home.left >= 0 && home.right <= document.documentElement.clientWidth), activePreloads, expectedColumns, sizes, expectedSizes }; })()"));
+    viewportWidths.push(await evaluate(page.cdp, "(() => { const home = document.querySelector('.topbar nav a[href=\"/\"]')?.getBoundingClientRect(); const expectedColumns = innerWidth <= 565 ? 2 : innerWidth <= 980 ? 3 : 6; const expectedSrcsets = new Set([...document.querySelectorAll('.product picture source')].slice(0, expectedColumns).map(source => source.srcset)); const activePreloads = new Set([...document.querySelectorAll('link[rel=\"preload\"][as=\"image\"]')].filter(link => (!link.media || matchMedia(link.media).matches) && expectedSrcsets.has(link.imageSrcset || link.getAttribute('imagesrcset'))).map(link => link.imageSrcset || link.getAttribute('imagesrcset'))).size; const sizes = document.querySelector('.product picture source')?.sizes ?? null; const expectedSizes = '(max-width: 565px) 41vw, (max-width: 980px) 30vw, (max-width: 1560px) 17vw, 260px'; return { viewport: document.documentElement.clientWidth, document: document.documentElement.scrollWidth, nav: document.querySelector('.topbar nav')?.getBoundingClientRect().width, homeVisible: Boolean(home && home.left >= 0 && home.right <= document.documentElement.clientWidth), activePreloads, expectedColumns, sizes, expectedSizes }; })()"));
   }
   assert(viewportWidths.every(item => item.document <= item.viewport && item.homeVisible && item.activePreloads === item.expectedColumns && item.sizes === item.expectedSizes), 'A tested viewport has horizontal overflow, clipped Home, or incorrect image-size/preload breakpoints: ' + JSON.stringify(viewportWidths));
   await evaluate(page.cdp, "document.querySelector('.cart-link')?.click()");
@@ -346,10 +372,18 @@ async function runTests() {
   assert(config.orders.length === 0 && priceChangedDuringPost.total === '$88.88', 'A price race during the order request placed an order or failed to update the cart total.');
   await waitFor(page.cdp, "document.querySelector('.checkout-button') && !document.querySelector('.checkout-button').disabled", 5000);
   const finalOrderRequestStartIndex = requests.length;
+  config.returnRetryableOrderErrorOnce = true;
   await evaluate(page.cdp, "(() => { const button = document.querySelector('.checkout-button'); button?.click(); button?.click(); return true; })()");
+  await waitFor(page.cdp, "document.querySelector('[role=alert]') && document.querySelector('.checkout-button') && !document.querySelector('.checkout-button').disabled", 5000);
+  const firstOrderRequest = requests.slice(finalOrderRequestStartIndex).find(item => item.method === 'POST' && item.path === '/api/orders/');
+  assert(config.orders.length === 1 && firstOrderRequest?.status === 503 && firstOrderRequest.idempotencyKey, 'The first accepted order response did not return a retryable error or lacked an idempotency key.');
+  const rapidClickPostCount = requests.slice(finalOrderRequestStartIndex).filter(item => item.method === 'POST' && item.path === '/api/orders/').length;
+  assert(rapidClickPostCount === 1, 'Two rapid checkout clicks were not collapsed to one request.');
+  await evaluate(page.cdp, "document.querySelector('.checkout-button')?.click()");
   await waitFor(page.cdp, "document.body.innerText.includes('Order #456 placed.')", 4000);
-  const finalOrderPostCount = requests.slice(finalOrderRequestStartIndex).filter(item => item.method === 'POST' && item.path === '/api/orders/').length;
-  assert(config.orders.length === 1 && finalOrderPostCount === 1 && config.orders[0].items?.[0]?.expected_unit_price === '88.88', 'A repeated checkout click submitted more than one order or did not include the current expected price.');
+  const finalOrderRequests = requests.slice(finalOrderRequestStartIndex).filter(item => item.method === 'POST' && item.path === '/api/orders/');
+  const finalOrderPostCount = finalOrderRequests.length;
+  assert(config.orders.length === 1 && finalOrderPostCount === 2 && finalOrderRequests[0].idempotencyKey === finalOrderRequests[1].idempotencyKey && config.orders[0].items?.[0]?.expected_unit_price === '88.88', 'A retry after a transient error following order acceptance did not replay the same idempotent order.');
   await pause(300);
   const cachedPriceBeforeReturn = await evaluate(page.cdp, "JSON.parse(localStorage.getItem('shopflow-public-products-v1') || '{\"products\":[]}').products.find(product => product.name === " + JSON.stringify(selectedProductName) + ")?.price ?? null");
   config.mainDelayMs = 15000;
@@ -360,7 +394,7 @@ async function runTests() {
   const warmReturn = await evaluate(page.cdp, "(() => { const card = [...document.querySelectorAll('.product')].find(node => node.querySelector('h3')?.textContent.trim() === " + JSON.stringify(selectedProductName) + "); return { cards: document.querySelectorAll('.product').length, price: card?.querySelector('.product-purchase-row strong')?.textContent, addDisabled: card?.querySelector('.add-button')?.disabled ?? null, cart: document.querySelector('.cart-link')?.getAttribute('aria-label') }; })()");
   assert(cachedPriceBeforeReturn === '88.88' && warmReturn.cards === 20 && warmReturn.price === '$88.88' && warmReturn.addDisabled, 'A warm return did not show the latest cached product while waiting for fresh API data.');
   assert(!requests.slice(returnStartIndex).some(item => item.method === 'GET' && ['/api/products/', '/api/products/popular/'].includes(item.path) && item.completedAt), 'A warm return received its delayed catalog response before the five second sample.');
-  results.push({ test: '15 second API and auth delay, mobile filter retention, Home navigation, cart persistence, price review and price race, confirmed order quote', interactionViewport: { name: 'mobile', width: 390, height: 844, scale: 2 }, beforeResponse: slowBefore, filterAfterResponse: slowAfter, apiTimeline: slowTimeline, interactionMs: { lightingFilter: filterInteractionMs, homeFromShop: homeNavigationMs, aboutFromHome: aboutNavigationMs, homeFromCart: homeFromCartMs }, cartPreserved: preservedCart, navHome, navFromCart, cartHome, viewportWidths, changedPrice, priceChangedDuringPost, orderQuote: config.orders[0].items[0].expected_unit_price, duplicateClickSuppressed: finalOrderPostCount === 1, successfulOrderRequests: finalOrderPostCount, elapsedMs: Date.now() - slowRequestStart });
+  results.push({ test: '15 second API and auth delay, mobile filter retention, Home navigation, cart persistence, price review and price race, retry after order acceptance followed by a 503', interactionViewport: { name: 'mobile', width: 390, height: 844, scale: 2 }, beforeResponse: slowBefore, afterFirstResponseError: { status: firstOrderRequest.status, acceptedOrders: config.orders.length, rapidClickPostCount }, replayPostCount: finalOrderPostCount, idempotencyKeyReused: finalOrderRequests[0].idempotencyKey === finalOrderRequests[1].idempotencyKey, filterAfterResponse: slowAfter, apiTimeline: slowTimeline, interactionMs: { lightingFilter: filterInteractionMs, homeFromShop: homeNavigationMs, aboutFromHome: aboutNavigationMs, homeFromCart: homeFromCartMs }, cartPreserved: preservedCart, navHome, navFromCart, cartHome, viewportWidths, changedPrice, priceChangedDuringPost, orderQuote: config.orders[0].items[0].expected_unit_price, elapsedMs: Date.now() - slowRequestStart });
   results.push({ test: 'return visit with cached current catalog while API refresh is delayed', cachedPriceBeforeReturn, view: warmReturn, pendingApiGets: requests.slice(returnStartIndex).filter(item => item.method === 'GET').map(item => ({ path: item.path, completed: item.completedAt !== null })) });
   await closePage(page);
 

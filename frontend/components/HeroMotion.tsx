@@ -3,11 +3,9 @@
 import { useEffect, useRef } from "react";
 
 const fallingLeaves = [
-  { left: "6%", animationDelay: "-5s", animationDuration: "19s" },
-  { left: "19%", animationDelay: "-20s", animationDuration: "23s" },
-  { left: "34%", animationDelay: "-11s", animationDuration: "20s" },
-  { left: "46%", animationDelay: "-4s", animationDuration: "21s" },
-  { left: "50%", animationDelay: "-13s", animationDuration: "25s" },
+  { left: "7%", animationDelay: "-7s", animationDuration: "28s" },
+  { left: "84%", animationDelay: "-19s", animationDuration: "32s" },
+  { left: "94%", animationDelay: "-12s", animationDuration: "30s" },
 ];
 
 export function HeroMotion() {
@@ -16,7 +14,23 @@ export function HeroMotion() {
   useEffect(() => {
     const trail = pointer.current;
     const hero = trail?.closest(".hero");
-    if (!trail || !hero || !matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return;
+    if (!hero) return;
+    let inViewport = true;
+    const pauseForInactivePage = () => hero.classList.toggle("hero-motion-paused", document.hidden || !inViewport);
+    const observer = new IntersectionObserver(([entry]) => {
+      inViewport = entry.isIntersecting;
+      pauseForInactivePage();
+    }, { threshold: 0 });
+    observer.observe(hero);
+    document.addEventListener("visibilitychange", pauseForInactivePage);
+    pauseForInactivePage();
+    if (!trail || !matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) {
+      return () => {
+        observer.disconnect();
+        document.removeEventListener("visibilitychange", pauseForInactivePage);
+        hero.classList.remove("hero-motion-paused");
+      };
+    }
 
     let frame = 0;
     function follow(event: Event) {
@@ -39,6 +53,9 @@ export function HeroMotion() {
       cancelAnimationFrame(frame);
       hero.removeEventListener("pointermove", follow);
       hero.removeEventListener("pointerleave", hide);
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", pauseForInactivePage);
+      hero.classList.remove("hero-motion-paused");
     };
   }, []);
 

@@ -7,12 +7,41 @@ export default function Home() {
   return (
     <>
       <link rel="preload" as="image" type="image/webp" href="/shopflow-hero-paper.webp" fetchPriority="high" />
+      <link rel="preload" as="image" type="image/webp"
+        media="(max-width: 450px) and (min-resolution: 1.5dppx) and (max-resolution: 2.5dppx)"
+        imageSrcSet="/shopflow-hero-market-mobile.webp 640w, /shopflow-hero-market-mobile-780.webp 780w, /shopflow-hero-market-mobile-1170.webp 1170w, /shopflow-hero-market-mobile-1350.webp 1350w, /shopflow-hero-market-1672.webp 1672w"
+        imageSizes="100vw" fetchPriority="high" />
+      <link rel="preload" as="image" type="image/avif"
+        media="(max-width: 450px) and (min-resolution: 2.51dppx)"
+        imageSrcSet="/shopflow-hero-market-highdpr-1170.avif 1170w, /shopflow-hero-market-highdpr-1360.avif 1360w, /shopflow-hero-market-highdpr-1672.avif 1672w"
+        imageSizes="100vw" fetchPriority="high" />
+      <link rel="preload" as="image" type="image/avif"
+        media="(min-width: 451px) and (min-resolution: 2.51dppx)"
+        imageSrcSet="/shopflow-hero-market-highdpr-1360.avif 1360w, /shopflow-hero-market-highdpr-1672.avif 1672w"
+        imageSizes="(max-width: 720px) 100vw, 54vw" fetchPriority="high" />
+      <link rel="preload" as="image" type="image/webp"
+        media="(min-width: 451px) and (max-resolution: 2.5dppx)"
+        imageSrcSet="/shopflow-hero-market-640.webp 640w, /shopflow-hero-market-780.webp 780w, /shopflow-hero-market-1024.webp 1024w, /shopflow-hero-market-1672.webp 1672w"
+        imageSizes="(max-width: 720px) 100vw, 54vw" fetchPriority="high" />
       <section className="hero" aria-labelledby="hero-heading">
         <div className="hero-art">
           <picture>
+            <source type="image/avif"
+              media="(max-width: 450px) and (min-resolution: 2.51dppx)"
+              srcSet="/shopflow-hero-market-highdpr-1170.avif 1170w, /shopflow-hero-market-highdpr-1360.avif 1360w, /shopflow-hero-market-highdpr-1672.avif 1672w"
+              sizes="100vw" />
             <source type="image/webp"
-              media="(max-width: 450px) and (min-resolution: 1.5dppx) and (max-resolution: 2.5dppx)"
-              srcSet="/shopflow-hero-market-mobile.webp 640w" sizes="100vw" />
+              media="(max-width: 450px) and (min-resolution: 1.5dppx)"
+              srcSet="/shopflow-hero-market-mobile.webp 640w, /shopflow-hero-market-mobile-780.webp 780w, /shopflow-hero-market-mobile-1170.webp 1170w, /shopflow-hero-market-mobile-1350.webp 1350w, /shopflow-hero-market-1672.webp 1672w"
+              sizes="100vw" />
+            <source type="image/avif"
+              media="(min-width: 451px) and (min-resolution: 2.51dppx)"
+              srcSet="/shopflow-hero-market-highdpr-1360.avif 1360w, /shopflow-hero-market-highdpr-1672.avif 1672w"
+              sizes="(max-width: 720px) 100vw, 54vw" />
+            <source type="image/webp"
+              media="(min-width: 451px) and (min-resolution: 2.51dppx)"
+              srcSet="/shopflow-hero-market-mobile-1360.webp 1360w, /shopflow-hero-market-1672.webp 1672w"
+              sizes="(max-width: 720px) 100vw, 54vw" />
             <source type="image/webp"
               media="(max-width: 450px) and (max-resolution: 1.5dppx)"
               srcSet="/shopflow-hero-market-640.webp 640w" sizes="100vw" />
@@ -24,7 +53,10 @@ export default function Home() {
               alt="A plush woodland shopkeeper holding up a ceramic mug in a sunlit shop"
               decoding="async" />
           </picture>
+          <canvas className="hero-toast-actor" aria-hidden="true" />
+          <button type="button" className="hero-bear-hitbox" aria-label="เล่นท่าชูแก้วของน้องหมีอีกครั้ง" />
         </div>
+        <canvas className="hero-toast-trail" aria-hidden="true" />
         <HeroMotion />
         <div className="hero-copy">
           <p className="eyebrow">Thoughtful goods for everyday living</p>

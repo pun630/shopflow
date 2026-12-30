@@ -28,7 +28,7 @@ function Brand() {
 
 export function StoreHeader() {
   const pathname = usePathname();
-  const { auth, count } = useShop();
+  const { auth, count, addedItem } = useShop();
 
   return (
     <header className="topbar">
@@ -49,7 +49,8 @@ export function StoreHeader() {
           aria-label={`Cart, ${count} ${count === 1 ? "item" : "items"}`}>
           <CartIcon />
           <span>Cart</span>
-          {count > 0 && <span className="cart-count" aria-hidden="true">{count}</span>}
+          {count > 0 && <span key={addedItem ? addedItem.product.id + "-" + addedItem.quantity : "saved-" + count}
+            className={addedItem ? "cart-count cart-count-pop" : "cart-count"} aria-hidden="true">{count}</span>}
         </Link>
       </div>
     </header>
