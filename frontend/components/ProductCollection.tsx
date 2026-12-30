@@ -2,13 +2,55 @@
 
 import { money, productPhotoSet, storefrontProducts } from "../lib/store";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useShop } from "./ShopProvider";
 import { CartIcon, OliveSprig } from "./StoreArt";
 import { productCategories } from "../lib/store";
 import { catalogPreviewProducts } from "../lib/catalog-preview";
 
 type CollectionMode = "home" | "popular" | "new" | "all";
+type ProductPhoto = NonNullable<ReturnType<typeof productPhotoSet>>;
+
+function ProductPhotoImage({ image, name, eager, highPriority, defer }: {
+  image: ProductPhoto;
+  name: string;
+  eager: boolean;
+  highPriority: boolean;
+  defer: boolean;
+}) {
+  const imageRef = useRef<HTMLImageElement>(null);
+  const [sourceReady, setSourceReady] = useState(!defer);
+
+  useEffect(() => {
+    if (!defer || sourceReady) return;
+    const element = imageRef.current;
+    if (!element) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setSourceReady(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setSourceReady(true);
+        observer.disconnect();
+      }
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [defer, sourceReady]);
+
+  const active = !defer || sourceReady;
+  return (
+    <picture>
+      <source type="image/webp" srcSet={active ? image.srcSet : undefined} sizes={image.sizes} />
+      <img ref={imageRef} className="product-image" src={active ? image.src : undefined}
+        alt={name} width={800} height={800}
+        loading={defer && sourceReady ? "eager" : eager ? "eager" : "lazy"}
+        decoding="async"
+        fetchPriority={defer && !sourceReady ? "low" : highPriority ? "high" : eager ? "auto" : "low"} />
+    </picture>
+  );
+}
 
 export function ProductCollection({ mode = "all" }: { mode?: CollectionMode }) {
   const { catalog, refreshProducts, quantities, cartReady, checkingOut, addItem, removeItem } = useShop();
@@ -137,17 +179,16 @@ export function ProductCollection({ mode = "all" }: { mode?: CollectionMode }) {
             const quantity = product.id === undefined ? 0 : quantities[product.id] ?? 0;
             const atLimit = quantity >= product.stock;
             const canAdd = typeof product.id === "number" && hasLiveCatalog;
+            const eagerImage = index < eagerImageCount;
+            const highPriorityImage = index < highPriorityImageCount;
+            const deferImage = mode === "home" && !eagerImage;
 
             return (
               <article className="product" key={product.id ?? product.name}>
                 <div className="product-art">
                   {image ? (
-                    <picture>
-                      <source type="image/webp" srcSet={image.srcSet} sizes={image.sizes} />
-                      <img className="product-image" src={image.src} alt={product.name} width={800} height={800}
-                        loading={index < eagerImageCount ? "eager" : "lazy"} decoding="async"
-                        fetchPriority={index < highPriorityImageCount ? "high" : index < eagerImageCount ? "auto" : "low"} />
-                    </picture>
+                    <ProductPhotoImage image={image} name={product.name} eager={eagerImage}
+                      highPriority={highPriorityImage} defer={deferImage} />
                   ) : (
                     <div className="product-placeholder"><OliveSprig className="product-placeholder-sprig" /></div>
                   )}
