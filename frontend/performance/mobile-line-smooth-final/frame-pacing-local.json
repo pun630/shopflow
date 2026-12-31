@@ -1,0 +1,52 @@
+{
+  "baseUrl": "http://127.0.0.1:3117",
+  "measuredAt": "2026-12-31T12:25:57.679Z",
+  "results": [
+    {
+      "device": {
+        "name": "desktop-1440x900-dpr1",
+        "width": 1440,
+        "height": 900,
+        "dpr": 1,
+        "mobile": false
+      },
+      "conditions": "Local Production Build; cold browser cache; 4G 150 ms / 200 kB/s; no screenshots during pacing sample.",
+      "sampledRafCallbacks": 174,
+      "averageRafFps": 60.00069364963756,
+      "canvasDrawSamples": 174,
+      "canvasDrawIntervalCount": 173,
+      "canvasDrawFpsDuringGreeting": 60.00069364963756,
+      "p95FrameTimeMs": 16.799999999999727,
+      "framesOver33_3ms": 0,
+      "maxCanvasFrameGapMs": 16.800000000000182,
+      "canvasDrawFpsDuringTail": 22.488755621742317,
+      "canvasFrameCountDuringTail": 27,
+      "canvasTailSampleMs": 1200.6000000238419,
+      "firstCanvasFrameMs": 2407.2999999523163,
+      "greetingWindowMs": 2900
+    },
+    {
+      "device": {
+        "name": "mobile-390x844-dpr3",
+        "width": 390,
+        "height": 844,
+        "dpr": 3,
+        "mobile": true
+      },
+      "conditions": "Local Production Build; cold browser cache; 4G 150 ms / 200 kB/s; no screenshots during pacing sample.",
+      "sampledRafCallbacks": 174,
+      "averageRafFps": 60.00277469478357,
+      "canvasDrawSamples": 174,
+      "canvasDrawIntervalCount": 173,
+      "canvasDrawFpsDuringGreeting": 60.00277469478357,
+      "p95FrameTimeMs": 16.700000000000728,
+      "framesOver33_3ms": 0,
+      "maxCanvasFrameGapMs": 16.800000000000182,
+      "canvasDrawFpsDuringTail": 21.6360156436451,
+      "canvasFrameCountDuringTail": 26,
+      "canvasTailSampleMs": 1201.7000000476837,
+      "firstCanvasFrameMs": 3558.100000023842,
+      "greetingWindowMs": 2900
+    }
+  ]
+}

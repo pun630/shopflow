@@ -6,10 +6,13 @@ const textureScaleX=texture.width/W, textureScaleY=texture.height/H;
 const cap=(n,a=0,b=1)=>Math.max(a,Math.min(b,n));
 const lerp=(a,b,t)=>a+(b-a)*t;
 const seeded=(seed=24)=>()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+const fluffRandom=seeded(1853);
+const fluffProfile=Array.from({length:640},(_,j)=>({
+  row:Math.floor(fluffRandom()*53),flip:j%3===0?-1:1,distance:fluffRandom()*10,
+  splay:(fluffRandom()-.5)*7,dx:fluffRandom()*9+2,dy:fluffRandom()*10+1
+}));
 
   const scene = actorCanvas;
-  scene.width = W;
-  scene.height = H;
   const stage2 = scene.getContext("2d", { alpha: true });
   const goldTrail = trailCanvas;
   const fx = goldTrail.getContext("2d");
@@ -93,7 +96,6 @@ function poseArm(p){
 }
 function sleeve(c,p) {
   const {s,h,joint}=poseArm(p);
-  const r=seeded(1853);
   const rings=[];
   for(let j=0;j<=52;j++){
     const q=j/52,v=1-q;
@@ -119,12 +121,12 @@ function sleeve(c,p) {
   c.restore();
   c.save();
   const fluff=new Path2D();
-  for(let j=0;j<640;j++){
-    const row=rings[Math.floor(r()*53)];
-    let {x,y,rad:R,nx,ny}=row;
-    if(j%3===0){nx=-nx;ny=-ny}
-    const d=R-r()*10,a=x+nx*d,b=y+ny*d,splay=(r()-.5)*7;
-    const dx=nx*(r()*9+2)-ny*splay,dy=ny*(r()*10+1)+nx*splay;
+  for(const sample of fluffProfile){
+    const row=rings[sample.row];
+    const {x,y,rad:R}=row;
+    const nx=row.nx*sample.flip,ny=row.ny*sample.flip;
+    const d=R-sample.distance,a=x+nx*d,b=y+ny*d;
+    const dx=nx*sample.dx-ny*sample.splay,dy=ny*sample.dy+nx*sample.splay;
     fluff.moveTo(a,b);fluff.quadraticCurveTo(a+.55*dx,b+.3*dy,a+dx,b+dy);
   }
   c.strokeStyle='#fff6d85e';c.lineWidth=.95;c.stroke(fluff);
@@ -365,14 +367,24 @@ function renderCel(t){
   drawActor(stage2,p);
   atmosphere(stage2,t,p);
   toast(stage2,t,p);
-  fx.clearRect(0,0,hero.clientWidth,hero.clientHeight);
-  if(p.full)starFlight(t)
+  const trailActive=t>=.91&&t<=2.92;
+  if(trailActive){fx.clearRect(0,0,hero.clientWidth,hero.clientHeight);if(p.full)starFlight(t)}
+  else if(trailVisible){fx.clearRect(0,0,hero.clientWidth,hero.clientHeight);trailVisible=false}
+  if(trailActive)trailVisible=true
 }
 
+let trailVisible=false;
   function resize() {
     const heroRect = hero.getBoundingClientRect();
     const artRect = art.getBoundingClientRect();
     const dpr = Math.min(3, Math.max(1, window.devicePixelRatio || 1));
+    const backingWidth = Math.min(W, Math.max(640, Math.ceil(artRect.width * dpr)));
+    const backingHeight = Math.round(backingWidth * H / W);
+    if (scene.width !== backingWidth || scene.height !== backingHeight) {
+      scene.width = backingWidth;
+      scene.height = backingHeight;
+    }
+    stage2.setTransform(backingWidth / W, 0, 0, backingWidth / W, 0, 0);
     goldTrail.width = Math.ceil(heroRect.width * dpr);
     goldTrail.height = Math.ceil(heroRect.height * dpr);
     fx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -409,7 +421,11 @@ function renderCel(t){
       ];
     }
   }
-  function render(time) {
+let lastRenderTime=-1;
+function render(time) {
+    if(time<lastRenderTime)lastRenderTime=-1;
+    if(time>=3.25&&lastRenderTime>=0&&time-lastRenderTime<1/30)return;
+    lastRenderTime=time;
     renderCel(time);
     scene.__heroToastFrameVersion = (scene.__heroToastFrameVersion || 0) + 1;
   }

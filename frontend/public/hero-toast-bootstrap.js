@@ -33,6 +33,9 @@
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let engineModulePromise = reduceMotion.matches ? null : import("/hero-toast-engine.js");
+    // Start the clean plate request alongside the hero image decode and module download.
+    // Waiting to request it until after createImageBitmap added avoidable startup latency.
+    const backgroundPromise = reduceMotion.matches ? null : loadCleanPlate();
     let engine = null;
     let textureBitmap = null;
     let disposed = false;
@@ -101,14 +104,16 @@
           initializing = false;
           return;
         }
-        const texture = await createImageBitmap(image);
-        performance.mark("shopflow-hero-toast:bitmap-ready");
+        const texturePromise = createImageBitmap(image).then(texture => {
+          performance.mark("shopflow-hero-toast:bitmap-ready");
+          return texture;
+        });
+        const [texture, background] = await Promise.all([texturePromise, backgroundPromise ?? loadCleanPlate()]);
         if (disposed || !canRun()) {
           texture.close();
           initializing = false;
           return;
         }
-        const background = await loadCleanPlate();
         performance.mark("shopflow-hero-toast:background-ready");
         if (disposed || !canRun()) {
           texture.close();

@@ -2,10 +2,12 @@ import Link from "next/link";
 import { HeroMotion } from "../components/HeroMotion";
 import { ProductCollection } from "../components/ProductCollection";
 import { DeliveryIcon } from "../components/StoreArt";
+import { MobilePerfProbe } from "../components/MobilePerfProbe";
 
 export default function Home() {
   return (
     <>
+      <MobilePerfProbe />
       <link rel="preload" as="image" type="image/webp"
         media="(max-width: 450px) and (min-resolution: 1.5dppx) and (max-resolution: 2.5dppx)"
         imageSrcSet="/shopflow-hero-market-mobile.webp 640w, /shopflow-hero-market-mobile-780.webp 780w, /shopflow-hero-market-mobile-1170.webp 1170w, /shopflow-hero-market-mobile-1350.webp 1350w, /shopflow-hero-market-1672.webp 1672w"

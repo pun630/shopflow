@@ -1,0 +1,22 @@
+{
+  "durationMs": 10016,
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "viewport": "390×844",
+  "dpr": 3,
+  "heroLoaded": true,
+  "heroEndMs": 14.199999988079071,
+  "visibleProducts": 2,
+  "loadedProducts": 2,
+  "lcpMs": 44,
+  "lcpElement": "SECTION",
+  "cls": 0,
+  "firstCanvasMs": 43,
+  "rafFps": 60,
+  "greetingCanvasFps": 60,
+  "greetingP95Ms": 16.8,
+  "greetingFramesOver33Ms": 0,
+  "greetingMaxGapMs": 16.8,
+  "longTasks": 0,
+  "longestTaskMs": 0,
+  "memoryMb": 6
+}
