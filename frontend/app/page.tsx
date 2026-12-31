@@ -24,13 +24,6 @@ export default function Home() {
         media="(min-width: 451px) and (max-resolution: 2.5dppx)"
         imageSrcSet="/shopflow-hero-market-640.webp 640w, /shopflow-hero-market-780.webp 780w, /shopflow-hero-market-1024.webp 1024w, /shopflow-hero-market-1672.webp 1672w"
         imageSizes="(max-width: 720px) 100vw, 54vw" fetchPriority="high" />
-      <link rel="preload" as="image" type="image/webp" href="/shopflow-hero-paper.webp" fetchPriority="auto" />
-      <link rel="preload" as="image" type="image/webp" href="/shopflow-hero-market-clean-v2-780.webp"
-        media="(max-width: 720px) and (max-resolution: 2dppx), (min-width: 721px) and (max-resolution: 1dppx)"
-        fetchPriority="auto" />
-      <link rel="preload" as="image" type="image/webp" href="/shopflow-hero-market-clean-v2-1170.webp"
-        media="(max-width: 720px) and (min-resolution: 2.01dppx), (min-width: 721px) and (min-resolution: 1.01dppx)"
-        fetchPriority="auto" />
       <section className="hero" aria-labelledby="hero-heading">
         <div className="hero-art">
           <picture>

@@ -1,0 +1,408 @@
+{
+  "baseUrl": "https://shopflow-silk.vercel.app",
+  "measuredAt": "2026-12-31T12:31:18.803Z",
+  "trials": [
+    {
+      "device": "desktop-1440x900-dpr1",
+      "run": 1,
+      "conditions": "Cold browser cache; Production https://shopflow-silk.vercel.app; 4G 150 ms / 200 kB/s; no screenshot during measurement.",
+      "measurementAtMs": 2525.900000035763,
+      "dpr": 1,
+      "viewportWidth": 1440,
+      "documentWidth": 1680,
+      "lcpMs": null,
+      "lcpElement": null,
+      "cls": 0,
+      "heroLoaded": false,
+      "heroLoadEventMs": null,
+      "heroResource": null,
+      "heroUrl": "",
+      "visibleProductCount": 0,
+      "loadedVisibleProductCount": 0,
+      "visibleProductImageEndsMs": [],
+      "firstCanvasFrameMs": null
+    },
+    {
+      "device": "desktop-1440x900-dpr1",
+      "run": 2,
+      "conditions": "Cold browser cache; Production https://shopflow-silk.vercel.app; 4G 150 ms / 200 kB/s; no screenshot during measurement.",
+      "measurementAtMs": 2501.599999964237,
+      "dpr": 1,
+      "viewportWidth": 1440,
+      "documentWidth": 1440,
+      "lcpMs": 2128,
+      "lcpElement": "SECTION",
+      "cls": 0,
+      "heroLoaded": false,
+      "heroLoadEventMs": null,
+      "heroResource": null,
+      "heroUrl": "https://shopflow-silk.vercel.app/shopflow-hero-market-780.webp",
+      "visibleProductCount": 6,
+      "loadedVisibleProductCount": 6,
+      "visibleProductImageEndsMs": [
+        {
+          "name": "Arc Table Lamp",
+          "loaded": true,
+          "naturalWidth": 244,
+          "loading": "eager",
+          "fetchPriority": "high",
+          "resource": {
+            "startTime": 465.19999998807907,
+            "requestStart": 466,
+            "responseStart": 616.0999999642372,
+            "responseEnd": 1027.5999999642372,
+            "transferSize": 4694,
+            "encodedBodySize": 4394
+          }
+        },
+        {
+          "name": "Brass Click Pen",
+          "loaded": true,
+          "naturalWidth": 244,
+          "loading": "eager",
+          "fetchPriority": "high",
+          "resource": {
+            "startTime": 465.19999998807907,
+            "requestStart": 466,
+            "responseStart": 616.0999999642372,
+            "responseEnd": 1119.199999988079,
+            "transferSize": 7194,
+            "encodedBodySize": 6894
+          }
+        },
+        {
+          "name": "Olive Stoneware Vase",
+          "loaded": true,
+          "naturalWidth": 244,
+          "loading": "eager",
+          "fetchPriority": "auto",
+          "resource": {
+            "startTime": 465.19999998807907,
+            "requestStart": 466.2999999523163,
+            "responseStart": 616.5,
+            "responseEnd": 1156.3999999761581,
+            "transferSize": 6162,
+            "encodedBodySize": 5862
+          }
+        },
+        {
+          "name": "Everyday Linen Throw",
+          "loaded": true,
+          "naturalWidth": 244,
+          "loading": "eager",
+          "fetchPriority": "auto",
+          "resource": {
+            "startTime": 465.2999999523163,
+            "requestStart": 466.39999997615814,
+            "responseStart": 616.5999999642372,
+            "responseEnd": 1217,
+            "transferSize": 9074,
+            "encodedBodySize": 8774
+          }
+        },
+        {
+          "name": "Maple Desk Tray",
+          "loaded": true,
+          "naturalWidth": 244,
+          "loading": "eager",
+          "fetchPriority": "auto",
+          "resource": {
+            "startTime": 465.2999999523163,
+            "requestStart": 466.89999997615814,
+            "responseStart": 617,
+            "responseEnd": 1140.8999999761581,
+            "transferSize": 6814,
+            "encodedBodySize": 6514
+          }
+        },
+        {
+          "name": "Ridge Glass Set",
+          "loaded": true,
+          "naturalWidth": 244,
+          "loading": "eager",
+          "fetchPriority": "auto",
+          "resource": {
+            "startTime": 465.2999999523163,
+            "requestStart": 466.89999997615814,
+            "responseStart": 617,
+            "responseEnd": 1231.3999999761581,
+            "transferSize": 7638,
+            "encodedBodySize": 7338
+          }
+        }
+      ],
+      "firstCanvasFrameMs": null
+    },
+    {
+      "device": "desktop-1440x900-dpr1",
+      "run": 3,
+      "conditions": "Cold browser cache; Production https://shopflow-silk.vercel.app; 4G 150 ms / 200 kB/s; no screenshot during measurement.",
+      "measurementAtMs": 2505.399999976158,
+      "dpr": 1,
+      "viewportWidth": 1440,
+      "documentWidth": 1440,
+      "lcpMs": 2076,
+      "lcpElement": "SECTION",
+      "cls": 0,
+      "heroLoaded": true,
+      "heroLoadEventMs": 2435.599999964237,
+      "heroResource": {
+        "startTime": 265.7999999523163,
+        "requestStart": 266.39999997615814,
+        "responseStart": 432.39999997615814,
+        "responseEnd": 2435.199999988079,
+        "transferSize": 32746,
+        "encodedBodySize": 32446
+      },
+      "heroUrl": "https://shopflow-silk.vercel.app/shopflow-hero-market-780.webp",
+      "visibleProductCount": 6,
+      "loadedVisibleProductCount": 6,
+      "visibleProductImageEndsMs": [
+        {
+          "name": "Arc Table Lamp",
+          "loaded": true,
+          "naturalWidth": 244,
+          "loading": "eager",
+          "fetchPriority": "high",
+          "resource": {
+            "startTime": 258,
+            "requestStart": 259.39999997615814,
+            "responseStart": 440,
+            "responseEnd": 856.7999999523163,
+            "transferSize": 4694,
+            "encodedBodySize": 4394
+          }
+        },
+        {
+          "name": "Brass Click Pen",
+          "loaded": true,
+          "naturalWidth": 244,
+          "loading": "eager",
+          "fetchPriority": "high",
+          "resource": {
+            "startTime": 258,
+            "requestStart": 259.69999998807907,
+            "responseStart": 422.39999997615814,
+            "responseEnd": 929.0999999642372,
+            "transferSize": 7194,
+            "encodedBodySize": 6894
+          }
+        },
+        {
+          "name": "Olive Stoneware Vase",
+          "loaded": true,
+          "naturalWidth": 244,
+          "loading": "eager",
+          "fetchPriority": "auto",
+          "resource": {
+            "startTime": 258,
+            "requestStart": 260.2999999523163,
+            "responseStart": 422.39999997615814,
+            "responseEnd": 919.2999999523163,
+            "transferSize": 6162,
+            "encodedBodySize": 5862
+          }
+        },
+        {
+          "name": "Everyday Linen Throw",
+          "loaded": true,
+          "naturalWidth": 244,
+          "loading": "eager",
+          "fetchPriority": "auto",
+          "resource": {
+            "startTime": 258,
+            "requestStart": 260.39999997615814,
+            "responseStart": 418.5,
+            "responseEnd": 950.0999999642372,
+            "transferSize": 9074,
+            "encodedBodySize": 8774
+          }
+        },
+        {
+          "name": "Maple Desk Tray",
+          "loaded": true,
+          "naturalWidth": 244,
+          "loading": "eager",
+          "fetchPriority": "auto",
+          "resource": {
+            "startTime": 258.0999999642372,
+            "requestStart": 260.69999998807907,
+            "responseStart": 426.7999999523163,
+            "responseEnd": 942.0999999642372,
+            "transferSize": 6814,
+            "encodedBodySize": 6514
+          }
+        },
+        {
+          "name": "Ridge Glass Set",
+          "loaded": true,
+          "naturalWidth": 244,
+          "loading": "eager",
+          "fetchPriority": "auto",
+          "resource": {
+            "startTime": 258.0999999642372,
+            "requestStart": 261,
+            "responseStart": 418.5999999642372,
+            "responseEnd": 851.1999999880791,
+            "transferSize": 7638,
+            "encodedBodySize": 7338
+          }
+        }
+      ],
+      "firstCanvasFrameMs": null
+    },
+    {
+      "device": "mobile-390x844-dpr3",
+      "run": 1,
+      "conditions": "Cold browser cache; Production https://shopflow-silk.vercel.app; 4G 150 ms / 200 kB/s; no screenshot during measurement.",
+      "measurementAtMs": 2506,
+      "dpr": 3,
+      "viewportWidth": 390,
+      "documentWidth": 390,
+      "lcpMs": 2064,
+      "lcpElement": "SECTION",
+      "cls": 0,
+      "heroLoaded": false,
+      "heroLoadEventMs": null,
+      "heroResource": null,
+      "heroUrl": "https://shopflow-silk.vercel.app/shopflow-hero-market-mobile-780.webp",
+      "visibleProductCount": 2,
+      "loadedVisibleProductCount": 2,
+      "visibleProductImageEndsMs": [
+        {
+          "name": "Arc Table Lamp",
+          "loaded": true,
+          "naturalWidth": 159,
+          "loading": "eager",
+          "fetchPriority": "high",
+          "resource": {
+            "startTime": 248.5,
+            "requestStart": 249.5999999642372,
+            "responseStart": 399.5999999642372,
+            "responseEnd": 1155,
+            "transferSize": 12116,
+            "encodedBodySize": 11816
+          }
+        },
+        {
+          "name": "Brass Click Pen",
+          "loaded": true,
+          "naturalWidth": 159,
+          "loading": "eager",
+          "fetchPriority": "high",
+          "resource": {
+            "startTime": 248.5,
+            "requestStart": 249.80000001192093,
+            "responseStart": 399.80000001192093,
+            "responseEnd": 2189.899999976158,
+            "transferSize": 22346,
+            "encodedBodySize": 22046
+          }
+        }
+      ],
+      "firstCanvasFrameMs": null
+    },
+    {
+      "device": "mobile-390x844-dpr3",
+      "run": 2,
+      "conditions": "Cold browser cache; Production https://shopflow-silk.vercel.app; 4G 150 ms / 200 kB/s; no screenshot during measurement.",
+      "measurementAtMs": 2504,
+      "dpr": 3,
+      "viewportWidth": 390,
+      "documentWidth": 390,
+      "lcpMs": 2056,
+      "lcpElement": "SECTION",
+      "cls": 0,
+      "heroLoaded": false,
+      "heroLoadEventMs": null,
+      "heroResource": null,
+      "heroUrl": "https://shopflow-silk.vercel.app/shopflow-hero-market-mobile-780.webp",
+      "visibleProductCount": 2,
+      "loadedVisibleProductCount": 2,
+      "visibleProductImageEndsMs": [
+        {
+          "name": "Arc Table Lamp",
+          "loaded": true,
+          "naturalWidth": 159,
+          "loading": "eager",
+          "fetchPriority": "high",
+          "resource": {
+            "startTime": 297.30000001192093,
+            "requestStart": 298.19999998807907,
+            "responseStart": 452.30000001192093,
+            "responseEnd": 1280.4000000357628,
+            "transferSize": 12116,
+            "encodedBodySize": 11816
+          }
+        },
+        {
+          "name": "Brass Click Pen",
+          "loaded": true,
+          "naturalWidth": 159,
+          "loading": "eager",
+          "fetchPriority": "high",
+          "resource": {
+            "startTime": 297.30000001192093,
+            "requestStart": 299,
+            "responseStart": 449,
+            "responseEnd": 2315.800000011921,
+            "transferSize": 22346,
+            "encodedBodySize": 22046
+          }
+        }
+      ],
+      "firstCanvasFrameMs": null
+    },
+    {
+      "device": "mobile-390x844-dpr3",
+      "run": 3,
+      "conditions": "Cold browser cache; Production https://shopflow-silk.vercel.app; 4G 150 ms / 200 kB/s; no screenshot during measurement.",
+      "measurementAtMs": 2501.800000011921,
+      "dpr": 3,
+      "viewportWidth": 390,
+      "documentWidth": 390,
+      "lcpMs": 2184,
+      "lcpElement": "SECTION",
+      "cls": 0,
+      "heroLoaded": false,
+      "heroLoadEventMs": null,
+      "heroResource": null,
+      "heroUrl": "https://shopflow-silk.vercel.app/shopflow-hero-market-mobile-780.webp",
+      "visibleProductCount": 2,
+      "loadedVisibleProductCount": 2,
+      "visibleProductImageEndsMs": [
+        {
+          "name": "Arc Table Lamp",
+          "loaded": true,
+          "naturalWidth": 159,
+          "loading": "eager",
+          "fetchPriority": "high",
+          "resource": {
+            "startTime": 335.89999997615814,
+            "requestStart": 336.5999999642372,
+            "responseStart": 486.69999998807907,
+            "responseEnd": 1393.0999999642372,
+            "transferSize": 12116,
+            "encodedBodySize": 11816
+          }
+        },
+        {
+          "name": "Brass Click Pen",
+          "loaded": true,
+          "naturalWidth": 159,
+          "loading": "eager",
+          "fetchPriority": "high",
+          "resource": {
+            "startTime": 335.89999997615814,
+            "requestStart": 336.89999997615814,
+            "responseStart": 486.89999997615814,
+            "responseEnd": 2324,
+            "transferSize": 22346,
+            "encodedBodySize": 22046
+          }
+        }
+      ],
+      "firstCanvasFrameMs": null
+    }
+  ]
+}
