@@ -13,7 +13,7 @@ for (const file of productFiles) {
   for (const width of [256, 320, 400, 480, 560, 640, 800]) {
     await sharp(source)
       .resize({ width, withoutEnlargement: true })
-      .webp({ quality: width === 400 ? 60 : width === 560 ? 68 : width === 256 || width === 480 ? 76 : 82, effort: 5 })
+      .webp({ quality: width === 256 ? 64 : width === 400 ? 60 : width === 560 ? 68 : width === 480 ? 76 : 82, effort: 5 })
       .toFile(path.join(productDir, `${stem}-${width}.webp`));
   }
 }

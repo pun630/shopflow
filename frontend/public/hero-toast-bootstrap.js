@@ -4,6 +4,22 @@
   window.__shopflowHeroToastBootstrap = true;
   let activeHero = null;
   let cleanupActiveHero = null;
+  let cleanPlatePromise = null;
+
+  function loadCleanPlate() {
+    cleanPlatePromise ??= (async () => {
+      const plate = new Image();
+      plate.decoding = "async";
+      const displayWidth = window.innerWidth <= 720 ? window.innerWidth : window.innerWidth * .54;
+      const requiredWidth = displayWidth * Math.max(1, window.devicePixelRatio || 1);
+      plate.src = requiredWidth <= 780
+        ? "/shopflow-hero-market-clean-v2-780.webp"
+        : "/shopflow-hero-market-clean-v2-1170.webp";
+      await plate.decode();
+      return plate;
+    })();
+    return cleanPlatePromise;
+  }
 
   function mount(hero) {
     const art = hero.querySelector(".hero-art");
@@ -20,7 +36,7 @@
     let textureBitmap = null;
     let disposed = false;
     let initializing = false;
-    let timer = 0;
+    let frameRequest = 0;
     let previous = 0;
     let elapsed = 0;
     let inViewport = true;
@@ -33,27 +49,27 @@
         reducedMotion: reduceMotion.matches,
         inViewport,
         engineReady: Boolean(engine),
-        timerActive: Boolean(timer),
+        timerActive: Boolean(frameRequest),
         elapsed,
       };
     }
-    function clearTimer() {
-      if (timer) window.clearTimeout(timer);
-      timer = 0;
+    function clearFrame() {
+      if (frameRequest) window.cancelAnimationFrame(frameRequest);
+      frameRequest = 0;
       previous = 0;
       publishState();
     }
     function queueFrame() {
-      if (engine && !timer && canRun()) timer = window.setTimeout(drawFrame, elapsed < 2.4 ? 33 : 67);
+      if (engine && !frameRequest && canRun()) frameRequest = window.requestAnimationFrame(drawFrame);
       publishState();
     }
-    function drawFrame() {
-      timer = 0;
+    function drawFrame(timestamp) {
+      frameRequest = 0;
       if (!engine || !canRun()) {
         previous = 0;
         return;
       }
-      const now = performance.now();
+      const now = Number.isFinite(timestamp) ? timestamp : performance.now();
       if (previous) elapsed += (now - previous) / 1000;
       previous = now;
       try {
@@ -61,7 +77,7 @@
       } catch (error) {
         actorCanvas.getContext("2d")?.clearRect(0, 0, actorCanvas.width, actorCanvas.height);
         console.error("Hero toast frame could not be drawn.", error);
-        clearTimer();
+        clearFrame();
         return;
       }
       queueFrame();
@@ -91,6 +107,13 @@
           initializing = false;
           return;
         }
+        const background = await loadCleanPlate();
+        performance.mark("shopflow-hero-toast:background-ready");
+        if (disposed || !canRun()) {
+          texture.close();
+          initializing = false;
+          return;
+        }
         const { createHeroToastEngine } = await (engineModulePromise ??= import("/hero-toast-engine.js"));
         performance.mark("shopflow-hero-toast:module-ready");
         if (disposed || !canRun()) {
@@ -99,7 +122,7 @@
           return;
         }
         textureBitmap = texture;
-        engine = createHeroToastEngine({ art, hero, image: texture, cta, actorCanvas, trailCanvas });
+        engine = createHeroToastEngine({ art, hero, image: texture, background, cta, actorCanvas, trailCanvas });
         performance.mark("shopflow-hero-toast:engine-ready");
         elapsed = 0;
         previous = 0;
@@ -127,7 +150,7 @@
         return;
       }
       replayRequested = false;
-      clearTimer();
+      clearFrame();
       elapsed = 0;
       try {
         engine.render(0);
@@ -139,7 +162,7 @@
     }
     function syncPlayback() {
       if (!canRun()) {
-        clearTimer();
+      clearFrame();
         publishState();
         return;
       }
@@ -179,7 +202,7 @@
 
     return () => {
       disposed = true;
-      clearTimer();
+      clearFrame();
       intersection.disconnect();
       resizeObserver.disconnect();
       document.removeEventListener("visibilitychange", visibilityChange);

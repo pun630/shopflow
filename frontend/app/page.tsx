@@ -6,7 +6,6 @@ import { DeliveryIcon } from "../components/StoreArt";
 export default function Home() {
   return (
     <>
-      <link rel="preload" as="image" type="image/webp" href="/shopflow-hero-paper.webp" fetchPriority="high" />
       <link rel="preload" as="image" type="image/webp"
         media="(max-width: 450px) and (min-resolution: 1.5dppx) and (max-resolution: 2.5dppx)"
         imageSrcSet="/shopflow-hero-market-mobile.webp 640w, /shopflow-hero-market-mobile-780.webp 780w, /shopflow-hero-market-mobile-1170.webp 1170w, /shopflow-hero-market-mobile-1350.webp 1350w, /shopflow-hero-market-1672.webp 1672w"
@@ -23,6 +22,13 @@ export default function Home() {
         media="(min-width: 451px) and (max-resolution: 2.5dppx)"
         imageSrcSet="/shopflow-hero-market-640.webp 640w, /shopflow-hero-market-780.webp 780w, /shopflow-hero-market-1024.webp 1024w, /shopflow-hero-market-1672.webp 1672w"
         imageSizes="(max-width: 720px) 100vw, 54vw" fetchPriority="high" />
+      <link rel="preload" as="image" type="image/webp" href="/shopflow-hero-paper.webp" fetchPriority="high" />
+      <link rel="preload" as="image" type="image/webp" href="/shopflow-hero-market-clean-v2-780.webp"
+        media="(max-width: 720px) and (max-resolution: 2dppx), (min-width: 721px) and (max-resolution: 1dppx)"
+        fetchPriority="low" />
+      <link rel="preload" as="image" type="image/webp" href="/shopflow-hero-market-clean-v2-1170.webp"
+        media="(max-width: 720px) and (min-resolution: 2.01dppx), (min-width: 721px) and (min-resolution: 1.01dppx)"
+        fetchPriority="low" />
       <section className="hero" aria-labelledby="hero-heading">
         <div className="hero-art">
           <picture>
@@ -51,7 +57,7 @@ export default function Home() {
               sizes="(max-width: 720px) 100vw, 54vw" />
             <img className="hero-image" src="/shopflow-hero-market.jpg" width={1672} height={941}
               alt="A plush woodland shopkeeper holding up a ceramic mug in a sunlit shop"
-              decoding="async" />
+              loading="eager" fetchPriority="high" decoding="async" />
           </picture>
           <canvas className="hero-toast-actor" aria-hidden="true" />
           <button type="button" className="hero-bear-hitbox" aria-label="เล่นท่าชูแก้วของน้องหมีอีกครั้ง" />

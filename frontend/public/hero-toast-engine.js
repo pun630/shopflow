@@ -1,5 +1,6 @@
-export function createHeroToastEngine({ art, hero, image, cta, actorCanvas, trailCanvas }) {
+export function createHeroToastEngine({ art, hero, image, background, cta, actorCanvas, trailCanvas }) {
   const texture = image;
+const backdrop=background;
 const W=1672,H=941, PI=Math.PI, TAU=PI*2, rad=PI/180;
 const textureScaleX=texture.width/W, textureScaleY=texture.height/H;
 const cap=(n,a=0,b=1)=>Math.max(a,Math.min(b,n));
@@ -25,12 +26,27 @@ function halo(c,x,y,rx,ry,center,edge,rotation=0){
   c.fillRect(-1,-1,2,2);c.restore()
 }
 function pivot(c,x,y,angle,s=1){c.translate(x,y);c.rotate(angle*rad);c.scale(s,s);c.translate(-x,-y)}
+function fillSoftMask(context,mask,fuzz){
+  context.save();
+  context.fillStyle='#fff';
+  if(!fuzz){context.fill(mask);context.restore();return}
+  if(typeof context.filter==='string'){
+    context.filter='blur('+fuzz+'px)';
+    context.fill(mask);
+  }else{
+    context.shadowColor='rgba(255,255,255,.85)';
+    context.shadowBlur=fuzz*2;
+    context.fill(mask);
+    context.shadowBlur=0;
+    context.fill(mask);
+  }
+  context.restore();
+}
 function sprite(name,x,y,w,h,outline,fuzz=0,src=texture){
   const img=local(w,h);
   img.translate(-x,-y);
   const mask=shape(outline);
-  if(fuzz)img.filter='blur('+fuzz+'px)';
-  img.fill(mask);img.filter='none';
+  fillSoftMask(img,mask,fuzz);
   img.globalCompositeOperation='source-in';
   img.drawImage(src,x*textureScaleX,y*textureScaleY,w*textureScaleX,h*textureScaleY,x,y,w,h);
   img.globalCompositeOperation='source-over';
@@ -39,35 +55,15 @@ function sprite(name,x,y,w,h,outline,fuzz=0,src=texture){
 }
 function paint(c,name){const p=parts[name];c.drawImage(p.img,p.x,p.y)}
 function scenery(){
-  // Sunlit plaster, wood trim and the top of the linen extend behind the shopkeeper.
-  const back=local(), r=seeded(321);
-  back.drawImage(texture,0,0,W,H);
-  const wall=local(740,620);wall.translate(-359,-180);
-  wall.fillStyle=gradient(wall.createLinearGradient(388,556,1024,250),[[0,'#f7d9b2'],[.35,'#e5b783'],[.64,'#d7a474'],[1,'#ae7140']]);
-  wall.fillRect(355,172,755,640);
-  const glow=(x,y,a,b,o)=>halo(wall,x,y,a,b,'rgba(255,240,194,'+o+')','rgba(255,224,182,0)',-.63);
-  glow(485,356,290,195,.47);glow(670,440,320,129,.38);
-  for(let k=0;k<44;k++){
-    let x=420+r()*400,y=222+r()*404;
-    for(let m=0;m<6;m++)glow(x+(r()-.5)*87,y+(r()-.5)*89,9+r()*26,6+r()*17,.15+r()*.22);
-  }
-  const grain=local(160,160), grainCtx=grain.canvas.getContext('2d'), grainPixels=grainCtx.createImageData(160,160);
-  for(let i=0;i<grainPixels.data.length;i+=4){
-    const light=r()>.5;
-    grainPixels.data[i]=light?255:113;grainPixels.data[i+1]=light?246:72;grainPixels.data[i+2]=light?207:44;grainPixels.data[i+3]=light?49:25;
-  }
-  grainCtx.putImageData(grainPixels,0,0);
-  wall.save();wall.globalAlpha=.35;wall.fillStyle=wall.createPattern(grain.canvas,'repeat');wall.fillRect(365,180,660,618);wall.restore();
-  wall.drawImage(texture,1070*textureScaleX,257*textureScaleY,62*textureScaleX,225*textureScaleY,1038,257,62,225);
-  wall.drawImage(texture,1067*textureScaleX,482*textureScaleY,62*textureScaleX,317*textureScaleY,1038,482,62,317);
-  // A feathered edge blends light over the part of the wall revealed as the paw moves.
-  wall.globalCompositeOperation='destination-in';wall.filter='blur(9px)';
-  fill(wall,'M417 284 Q448 236 522 250 L620 321 L658 315 L680 236 Q720 188 801 199 L895 225 L1013 243 L1025 287 Q1088 283 1087 336 L1076 466 L1065 518 L1077 635 L1067 781 L602 799 L516 770 L516 609 L520 548 L473 455 L405 417Z','#000');
-  wall.filter='none';back.drawImage(wall.canvas,359,180);
+  if(!backdrop)throw new Error('Clean Hero background plate is unavailable.');
+  const back=local();
+  back.drawImage(backdrop,0,0,W,H);
   return back.canvas;
 }
 function makeParts(){
   parts.back=scenery();fabric();
+  sprite('lowerBody',575,700,460,145,
+    'M590 746 Q584 731 593 720 Q601 710 618 712 L990 712 Q1008 714 1017 730 Q1025 750 1018 772 Q1013 792 996 801 Q980 810 962 805 Q945 800 931 802 Q913 806 902 819 Q887 829 865 825 Q845 823 832 810 Q820 800 808 801 Q795 802 783 815 Q767 828 745 826 Q724 825 710 811 Q699 800 686 803 Q666 812 648 807 Q623 803 607 785 Q591 769 590 746Z',3.5);
   sprite('torso',510,448,575,384,
     'M609 547 Q657 497 707 478 L861 480 L1018 508 L1041 579 L1042 647 L1050 679 L1041 677 Q1075 745 1012 816 L613 819 Q573 813 555 755 Q538 733 542 705 L548 668 L542 656 Q546 629 566 614 L592 579 Z',1.5);
   sprite('bib',538,467,390,326,
@@ -176,6 +172,7 @@ function mug(c,p){
 }
 function drawActor(c,p){
   c.save();c.translate(-.5,-.5);c.drawImage(parts.back,0,0);
+  c.save();bodyPose(c,p);paint(c,'lowerBody');c.restore();
   c.save();bodyPose(c,p);paint(c,'torso');collar(c);c.restore();
   sleeve(c,p);
   c.save();bodyPose(c,p);paint(c,'bib');c.restore();

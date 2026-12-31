@@ -102,7 +102,7 @@ export function ProductCollection({ mode = "all" }: { mode?: CollectionMode }) {
     : sortedProducts;
   const aboveFoldPreloadBreakpoints = [
     { count: mode === "home" ? 2 : 6, media: "(max-width: 565px)" },
-    { count: mode === "home" ? 3 : 9, media: "(min-width: 566px) and (max-width: 980px)" },
+    { count: mode === "home" ? 2 : 9, media: "(min-width: 566px) and (max-width: 980px)" },
     { count: mode === "home" ? 6 : 18, media: "(min-width: 981px)" },
   ];
   const aboveFoldPreloads = aboveFoldPreloadBreakpoints.flatMap(({ count, media }) =>
@@ -115,6 +115,7 @@ export function ProductCollection({ mode = "all" }: { mode?: CollectionMode }) {
         imageSrcSet: image.srcSet,
         imageSizes: image.sizes,
         media,
+        priority: "high" as const,
       }];
     }),
   );
@@ -123,16 +124,16 @@ export function ProductCollection({ mode = "all" }: { mode?: CollectionMode }) {
     : mode === "new" ? "New arrivals"
     : "Shop";
   const eagerImageCount = mode === "home"
-    ? viewportBand === "desktop" ? 6 : viewportBand === "tablet" ? 3 : 2
+    ? 6
     : viewportBand === "desktop" ? 18 : viewportBand === "tablet" ? 9 : 6;
-  const highPriorityImageCount = mode === "home" ? 2 : 6;
+  const highPriorityImageCount = mode === "home" ? (viewportBand === "desktop" ? 6 : 2) : 6;
 
   return (
     <>
       {aboveFoldPreloads.map(image => (
         <link key={image.key} rel="preload" as="image" type="image/webp" href={image.href}
           imageSrcSet={image.imageSrcSet} imageSizes={image.imageSizes} media={image.media}
-          fetchPriority="high" />
+          fetchPriority={image.priority} />
       ))}
       <section className={`catalog${mode === "home" ? " catalog-featured" : ""}`} aria-labelledby="catalog-heading">
       <div className="catalog-foliage" aria-hidden="true">
@@ -181,7 +182,9 @@ export function ProductCollection({ mode = "all" }: { mode?: CollectionMode }) {
             const canAdd = typeof product.id === "number" && hasLiveCatalog;
             const eagerImage = index < eagerImageCount;
             const highPriorityImage = index < highPriorityImageCount;
-            const deferImage = mode === "home" && !eagerImage;
+            // Keep a server-rendered src and let native loading="lazy" defer off-screen images.
+            // Withholding src behind hydration leaves desktop cards blank during a cold 4G visit.
+            const deferImage = false;
 
             return (
               <article className="product" key={product.id ?? product.name}>
