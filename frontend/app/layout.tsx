@@ -27,8 +27,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className={`${dmSans.variable} ${playfairDisplay.variable}`}>
       <head>
-        <link rel="preload" as="script" href="/hero-toast-bootstrap.js" fetchPriority="high" />
-        <link rel="modulepreload" href="/hero-toast-engine.js" fetchPriority="high" />
+        <link rel="preload" as="script" href="/hero-toast-bootstrap.js" fetchPriority="auto" />
+        <link rel="modulepreload" href="/hero-toast-engine.js" fetchPriority="auto" />
         <script async src="/hero-toast-bootstrap.js" />
       </head>
       <body>
