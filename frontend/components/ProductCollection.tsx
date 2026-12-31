@@ -115,7 +115,7 @@ export function ProductCollection({ mode = "all" }: { mode?: CollectionMode }) {
         imageSrcSet: image.srcSet,
         imageSizes: image.sizes,
         media,
-        priority: index < 1 ? "high" as const : "auto" as const,
+        priority: mode !== "home" && index < 6 ? "high" as const : "auto" as const,
       }];
     }),
   );
@@ -126,7 +126,7 @@ export function ProductCollection({ mode = "all" }: { mode?: CollectionMode }) {
   const eagerImageCount = mode === "home"
     ? 2
     : viewportBand === "desktop" ? 18 : viewportBand === "tablet" ? 9 : 6;
-  const highPriorityImageCount = mode === "home" ? 1 : 6;
+  const highPriorityImageCount = mode === "home" ? 0 : 6;
 
   return (
     <>
