@@ -179,8 +179,38 @@ function useStore() {
       }
     }
 
-    void refreshProducts();
-    return () => { catalogRequest.current += 1; };
+    let cancelled = false;
+    let started = false;
+    let refreshTimer: number | null = null;
+    const startRefresh = () => {
+      if (cancelled || started) return;
+      started = true;
+      if (refreshTimer !== null) window.clearTimeout(refreshTimer);
+      void refreshProducts();
+    };
+
+    const heroImage = document.querySelector(".hero-image");
+    if (heroImage) {
+      const visibleImages = Array.from(document.querySelectorAll<HTMLImageElement>(".hero-image, .product-image"))
+        .filter(image => {
+          const bounds = image.getBoundingClientRect();
+          return bounds.width > 0 && bounds.height > 0 && bounds.bottom > 0 && bounds.top < window.innerHeight;
+        });
+      if (visibleImages.length) {
+        refreshTimer = window.setTimeout(startRefresh, 2500);
+        void Promise.all(visibleImages.map(image => image.decode().catch(() => undefined))).then(startRefresh);
+      } else {
+        startRefresh();
+      }
+    } else {
+      startRefresh();
+    }
+
+    return () => {
+      cancelled = true;
+      if (refreshTimer !== null) window.clearTimeout(refreshTimer);
+      catalogRequest.current += 1;
+    };
   }, [refreshProducts]);
 
   useEffect(() => {
