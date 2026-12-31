@@ -197,7 +197,7 @@ function useStore() {
           return bounds.width > 0 && bounds.height > 0 && bounds.bottom > 0 && bounds.top < window.innerHeight;
         });
       if (visibleImages.length) {
-        refreshTimer = window.setTimeout(startRefresh, 2500);
+        refreshTimer = window.setTimeout(startRefresh, 5000);
         void Promise.all(visibleImages.map(image => image.decode().catch(() => undefined))).then(startRefresh);
       } else {
         startRefresh();
