@@ -1,6 +1,6 @@
 {
   "baseUrl": "http://127.0.0.1:3117",
-  "measuredAt": "2026-12-31T12:36:25.882Z",
+  "measuredAt": "2026-12-31T12:44:00.317Z",
   "results": [
     {
       "device": {
@@ -12,17 +12,17 @@
       },
       "conditions": "Local Production Build; cold browser cache; 4G 150 ms / 200 kB/s; no screenshots during pacing sample.",
       "sampledRafCallbacks": 174,
-      "averageRafFps": 60.00485588429122,
+      "averageRafFps": 60.002774694783575,
       "canvasDrawSamples": 174,
       "canvasDrawIntervalCount": 173,
-      "canvasDrawFpsDuringGreeting": 60.00485588429122,
-      "p95FrameTimeMs": 16.799999999999727,
+      "canvasDrawFpsDuringGreeting": 60.002774694783575,
+      "p95FrameTimeMs": 16.700000000000728,
       "framesOver33_3ms": 0,
       "maxCanvasFrameGapMs": 16.800000000000182,
-      "canvasDrawFpsDuringTail": 21.630615640599004,
-      "canvasFrameCountDuringTail": 26,
-      "canvasTailSampleMs": 1202,
-      "firstCanvasFrameMs": 2407.199999988079,
+      "canvasDrawFpsDuringTail": 22.470039946291838,
+      "canvasFrameCountDuringTail": 27,
+      "canvasTailSampleMs": 1201.6000000238419,
+      "firstCanvasFrameMs": 2552.400000035763,
       "greetingWindowMs": 2900
     },
     {
@@ -39,13 +39,13 @@
       "canvasDrawSamples": 174,
       "canvasDrawIntervalCount": 173,
       "canvasDrawFpsDuringGreeting": 60.002774694783575,
-      "p95FrameTimeMs": 16.800000000000182,
+      "p95FrameTimeMs": 16.700000000000728,
       "framesOver33_3ms": 0,
       "maxCanvasFrameGapMs": 16.800000000000182,
-      "canvasDrawFpsDuringTail": 20.815986677768525,
-      "canvasFrameCountDuringTail": 25,
-      "canvasTailSampleMs": 1201,
-      "firstCanvasFrameMs": 3637.300000011921,
+      "canvasDrawFpsDuringTail": 22.46443131752691,
+      "canvasFrameCountDuringTail": 27,
+      "canvasTailSampleMs": 1201.8999999761581,
+      "firstCanvasFrameMs": 3627.600000023842,
       "greetingWindowMs": 2900
     }
   ]

@@ -14,7 +14,7 @@ export default function Home() {
         imageSizes="100vw" fetchPriority="high" />
       <link rel="preload" as="image" type="image/webp"
         media="(max-width: 450px) and (min-resolution: 2.51dppx)"
-        imageSrcSet="/shopflow-hero-market-mobile-780.webp 780w"
+        imageSrcSet="/shopflow-hero-market-780-compact.webp 780w"
         imageSizes="100vw" fetchPriority="high" />
       <link rel="preload" as="image" type="image/avif"
         media="(min-width: 451px) and (min-resolution: 2.51dppx)"
@@ -29,11 +29,11 @@ export default function Home() {
           <picture>
             <source type="image/webp"
               media="(max-width: 450px) and (min-resolution: 2.51dppx)"
-              srcSet="/shopflow-hero-market-mobile-780.webp 780w"
+              srcSet="/shopflow-hero-market-780-compact.webp 780w"
               sizes="100vw" />
             <source type="image/webp"
               media="(max-width: 450px) and (min-resolution: 1.5dppx)"
-              srcSet="/shopflow-hero-market-mobile.webp 640w, /shopflow-hero-market-mobile-780.webp 780w, /shopflow-hero-market-mobile-1170.webp 1170w, /shopflow-hero-market-mobile-1350.webp 1350w, /shopflow-hero-market-1672.webp 1672w"
+              srcSet="/shopflow-hero-market-mobile.webp 640w, /shopflow-hero-market-780-compact.webp 780w, /shopflow-hero-market-mobile-1170.webp 1170w, /shopflow-hero-market-mobile-1350.webp 1350w, /shopflow-hero-market-1672.webp 1672w"
               sizes="100vw" />
             <source type="image/avif"
               media="(min-width: 451px) and (min-resolution: 2.51dppx)"
@@ -48,7 +48,7 @@ export default function Home() {
               srcSet="/shopflow-hero-market-640.webp 640w" sizes="100vw" />
             <source type="image/webp"
               media="(min-width: 451px)"
-              srcSet="/shopflow-hero-market-640.webp 640w, /shopflow-hero-market-780.webp 780w, /shopflow-hero-market-1024.webp 1024w, /shopflow-hero-market-1672.webp 1672w"
+              srcSet="/shopflow-hero-market-640.webp 640w, /shopflow-hero-market-780-compact.webp 780w, /shopflow-hero-market-1024.webp 1024w, /shopflow-hero-market-1672.webp 1672w"
               sizes="(max-width: 720px) 100vw, 54vw" />
             <img className="hero-image" src="/shopflow-hero-market.jpg" width={1672} height={941}
               alt="A plush woodland shopkeeper holding up a ceramic mug in a sunlit shop"

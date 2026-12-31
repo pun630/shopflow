@@ -1,29 +1,29 @@
 {
   "baseUrl": "http://127.0.0.1:3117",
-  "measuredAt": "2026-12-31T12:35:59.483Z",
+  "measuredAt": "2026-12-31T12:43:26.229Z",
   "trials": [
     {
       "device": "desktop-1440x900-dpr1",
       "run": 1,
       "conditions": "Cold browser cache; Local Production Build; 4G 150 ms / 200 kB/s; no screenshot during measurement.",
-      "measurementAtMs": 2502.600000023842,
+      "measurementAtMs": 2503.699999988079,
       "dpr": 1,
       "viewportWidth": 1440,
       "documentWidth": 1440,
-      "lcpMs": 2164,
+      "lcpMs": 2240,
       "lcpElement": "IMG",
-      "cls": 0.00008575165674029064,
+      "cls": 0.00008579113283929183,
       "heroLoaded": true,
-      "heroLoadEventMs": 2139.100000023842,
+      "heroLoadEventMs": 2225.699999988079,
       "heroResource": {
-        "startTime": 178.80000001192093,
-        "requestStart": 1102.7000000476837,
-        "responseStart": 1252.800000011921,
-        "responseEnd": 2138.600000023842,
-        "transferSize": 32746,
-        "encodedBodySize": 32446
+        "startTime": 177.5999999642372,
+        "requestStart": 1475.300000011921,
+        "responseStart": 1625.3999999761581,
+        "responseEnd": 2225.199999988079,
+        "transferSize": 24270,
+        "encodedBodySize": 23970
       },
-      "heroUrl": "http://127.0.0.1:3117/shopflow-hero-market-780.webp",
+      "heroUrl": "http://127.0.0.1:3117/shopflow-hero-market-780-compact.webp",
       "visibleProductCount": 6,
       "loadedVisibleProductCount": 6,
       "visibleProductImageEndsMs": [
@@ -34,10 +34,10 @@
           "loading": "eager",
           "fetchPriority": "high",
           "resource": {
-            "startTime": 172.10000002384186,
-            "requestStart": 172.70000004768372,
-            "responseStart": 322.80000001192093,
-            "responseEnd": 495.4000000357628,
+            "startTime": 170.0999999642372,
+            "requestStart": 192.30000001192093,
+            "responseStart": 342.30000001192093,
+            "responseEnd": 508.5999999642372,
             "transferSize": 4694,
             "encodedBodySize": 4394
           }
@@ -49,10 +49,10 @@
           "loading": "eager",
           "fetchPriority": "high",
           "resource": {
-            "startTime": 172.10000002384186,
-            "requestStart": 196.20000004768372,
-            "responseStart": 346.2000000476837,
-            "responseEnd": 563,
+            "startTime": 170.0999999642372,
+            "requestStart": 412.19999998807907,
+            "responseStart": 562.3000000119209,
+            "responseEnd": 680.0999999642372,
             "transferSize": 7194,
             "encodedBodySize": 6894
           }
@@ -64,10 +64,10 @@
           "loading": "eager",
           "fetchPriority": "auto",
           "resource": {
-            "startTime": 172.10000002384186,
-            "requestStart": 495.5,
-            "responseStart": 645.6000000238419,
-            "responseEnd": 771.3000000119209,
+            "startTime": 170.0999999642372,
+            "requestStart": 508.69999998807907,
+            "responseStart": 658.6999999880791,
+            "responseEnd": 815.0999999642372,
             "transferSize": 6162,
             "encodedBodySize": 5862
           }
@@ -79,10 +79,10 @@
           "loading": "eager",
           "fetchPriority": "auto",
           "resource": {
-            "startTime": 172.10000002384186,
-            "requestStart": 563.3000000119209,
-            "responseStart": 713.2000000476837,
-            "responseEnd": 966.5,
+            "startTime": 170.19999998807907,
+            "requestStart": 553.1999999880791,
+            "responseStart": 703.3000000119209,
+            "responseEnd": 950.3999999761581,
             "transferSize": 9074,
             "encodedBodySize": 8774
           }
@@ -94,10 +94,10 @@
           "loading": "eager",
           "fetchPriority": "auto",
           "resource": {
-            "startTime": 172.10000002384186,
-            "requestStart": 578.3000000119209,
-            "responseStart": 728.3000000119209,
-            "responseEnd": 921.3000000119209,
+            "startTime": 170.19999998807907,
+            "requestStart": 575.8999999761581,
+            "responseStart": 726,
+            "responseEnd": 913.1999999880791,
             "transferSize": 6814,
             "encodedBodySize": 6514
           }
@@ -109,10 +109,10 @@
           "loading": "eager",
           "fetchPriority": "auto",
           "resource": {
-            "startTime": 172.10000002384186,
-            "requestStart": 600.1000000238419,
-            "responseStart": 750.3000000119209,
-            "responseEnd": 983.3000000119209,
+            "startTime": 170.19999998807907,
+            "requestStart": 1088.300000011921,
+            "responseStart": 1238.3999999761581,
+            "responseEnd": 1475.199999988079,
             "transferSize": 7638,
             "encodedBodySize": 7338
           }
@@ -124,24 +124,24 @@
       "device": "desktop-1440x900-dpr1",
       "run": 2,
       "conditions": "Cold browser cache; Local Production Build; 4G 150 ms / 200 kB/s; no screenshot during measurement.",
-      "measurementAtMs": 2506.599999964237,
+      "measurementAtMs": 2504.900000035763,
       "dpr": 1,
       "viewportWidth": 1440,
       "documentWidth": 1440,
-      "lcpMs": 2376,
+      "lcpMs": 2392,
       "lcpElement": "IMG",
-      "cls": 0.00008576367120520403,
+      "cls": 0.00008578255107863939,
       "heroLoaded": true,
-      "heroLoadEventMs": 2366.699999988079,
+      "heroLoadEventMs": 2360,
       "heroResource": {
-        "startTime": 411,
-        "requestStart": 1331.7999999523163,
-        "responseStart": 1481.8999999761581,
-        "responseEnd": 2366.5,
-        "transferSize": 32746,
-        "encodedBodySize": 32446
+        "startTime": 401.5,
+        "requestStart": 1521.300000011921,
+        "responseStart": 1671.4000000357628,
+        "responseEnd": 2359.800000011921,
+        "transferSize": 24270,
+        "encodedBodySize": 23970
       },
-      "heroUrl": "http://127.0.0.1:3117/shopflow-hero-market-780.webp",
+      "heroUrl": "http://127.0.0.1:3117/shopflow-hero-market-780-compact.webp",
       "visibleProductCount": 6,
       "loadedVisibleProductCount": 6,
       "visibleProductImageEndsMs": [
@@ -152,10 +152,10 @@
           "loading": "eager",
           "fetchPriority": "high",
           "resource": {
-            "startTime": 401.69999998807907,
-            "requestStart": 404.2999999523163,
-            "responseStart": 554.3999999761581,
-            "responseEnd": 725.3999999761581,
+            "startTime": 394.69999998807907,
+            "requestStart": 396.10000002384186,
+            "responseStart": 546.1999999880791,
+            "responseEnd": 710.4000000357628,
             "transferSize": 4694,
             "encodedBodySize": 4394
           }
@@ -167,10 +167,10 @@
           "loading": "eager",
           "fetchPriority": "high",
           "resource": {
-            "startTime": 401.7999999523163,
-            "requestStart": 423.69999998807907,
-            "responseStart": 573.6999999880791,
-            "responseEnd": 792.5,
+            "startTime": 394.69999998807907,
+            "requestStart": 418.30000001192093,
+            "responseStart": 568.4000000357628,
+            "responseEnd": 776.6999999880791,
             "transferSize": 7194,
             "encodedBodySize": 6894
           }
@@ -182,10 +182,10 @@
           "loading": "eager",
           "fetchPriority": "auto",
           "resource": {
-            "startTime": 401.7999999523163,
-            "requestStart": 725.7999999523163,
-            "responseStart": 875.8999999761581,
-            "responseEnd": 1002.1999999880791,
+            "startTime": 394.80000001192093,
+            "requestStart": 710.6999999880791,
+            "responseStart": 860.6999999880791,
+            "responseEnd": 980.1000000238419,
             "transferSize": 6162,
             "encodedBodySize": 5862
           }
@@ -197,10 +197,10 @@
           "loading": "eager",
           "fetchPriority": "auto",
           "resource": {
-            "startTime": 401.7999999523163,
-            "requestStart": 792.8999999761581,
-            "responseStart": 942.8999999761581,
-            "responseEnd": 1197.8999999761581,
+            "startTime": 394.80000001192093,
+            "requestStart": 777.1999999880791,
+            "responseStart": 927.3000000119209,
+            "responseEnd": 1181.199999988079,
             "transferSize": 9074,
             "encodedBodySize": 8774
           }
@@ -212,10 +212,10 @@
           "loading": "eager",
           "fetchPriority": "auto",
           "resource": {
-            "startTime": 401.7999999523163,
-            "requestStart": 807.0999999642372,
-            "responseStart": 957.0999999642372,
-            "responseEnd": 1152.0999999642372,
+            "startTime": 394.80000001192093,
+            "requestStart": 801.5,
+            "responseStart": 951.6000000238419,
+            "responseEnd": 1137.800000011921,
             "transferSize": 6814,
             "encodedBodySize": 6514
           }
@@ -227,10 +227,10 @@
           "loading": "eager",
           "fetchPriority": "auto",
           "resource": {
-            "startTime": 401.7999999523163,
-            "requestStart": 830.7999999523163,
-            "responseStart": 980.7999999523163,
-            "responseEnd": 1212.5999999642372,
+            "startTime": 394.80000001192093,
+            "requestStart": 822.1999999880791,
+            "responseStart": 972.1999999880791,
+            "responseEnd": 1205.1000000238419,
             "transferSize": 7638,
             "encodedBodySize": 7338
           }
@@ -242,24 +242,24 @@
       "device": "desktop-1440x900-dpr1",
       "run": 3,
       "conditions": "Cold browser cache; Local Production Build; 4G 150 ms / 200 kB/s; no screenshot during measurement.",
-      "measurementAtMs": 2504.5,
+      "measurementAtMs": 2505.399999976158,
       "dpr": 1,
       "viewportWidth": 1440,
       "documentWidth": 1440,
-      "lcpMs": 2344,
+      "lcpMs": 2200,
       "lcpElement": "IMG",
       "cls": 0.00008577225296585648,
       "heroLoaded": true,
-      "heroLoadEventMs": 2312.399999976158,
+      "heroLoadEventMs": 2172.699999988079,
       "heroResource": {
-        "startTime": 353.5,
-        "requestStart": 1285.300000011921,
-        "responseStart": 1435.3999999761581,
-        "responseEnd": 2312.199999988079,
-        "transferSize": 32746,
-        "encodedBodySize": 32446
+        "startTime": 215.69999998807907,
+        "requestStart": 1334.699999988079,
+        "responseStart": 1484.699999988079,
+        "responseEnd": 2172.300000011921,
+        "transferSize": 24270,
+        "encodedBodySize": 23970
       },
-      "heroUrl": "http://127.0.0.1:3117/shopflow-hero-market-780.webp",
+      "heroUrl": "http://127.0.0.1:3117/shopflow-hero-market-780-compact.webp",
       "visibleProductCount": 6,
       "loadedVisibleProductCount": 6,
       "visibleProductImageEndsMs": [
@@ -270,10 +270,10 @@
           "loading": "eager",
           "fetchPriority": "high",
           "resource": {
-            "startTime": 346.30000001192093,
-            "requestStart": 346.89999997615814,
-            "responseStart": 497,
-            "responseEnd": 661.5999999642372,
+            "startTime": 208.80000001192093,
+            "requestStart": 210.39999997615814,
+            "responseStart": 360.5,
+            "responseEnd": 524.6999999880791,
             "transferSize": 4694,
             "encodedBodySize": 4394
           }
@@ -285,10 +285,10 @@
           "loading": "eager",
           "fetchPriority": "high",
           "resource": {
-            "startTime": 346.30000001192093,
-            "requestStart": 371.19999998807907,
-            "responseStart": 521.3000000119209,
-            "responseEnd": 737.6999999880791,
+            "startTime": 208.80000001192093,
+            "requestStart": 230.89999997615814,
+            "responseStart": 381,
+            "responseEnd": 592.5999999642372,
             "transferSize": 7194,
             "encodedBodySize": 6894
           }
@@ -300,10 +300,10 @@
           "loading": "eager",
           "fetchPriority": "auto",
           "resource": {
-            "startTime": 346.30000001192093,
-            "requestStart": 661.8999999761581,
-            "responseStart": 811.8999999761581,
-            "responseEnd": 923.8999999761581,
+            "startTime": 208.80000001192093,
+            "requestStart": 525.0999999642372,
+            "responseStart": 675.1999999880791,
+            "responseEnd": 793.6999999880791,
             "transferSize": 6162,
             "encodedBodySize": 5862
           }
@@ -315,10 +315,10 @@
           "loading": "eager",
           "fetchPriority": "auto",
           "resource": {
-            "startTime": 346.30000001192093,
-            "requestStart": 737.8999999761581,
-            "responseStart": 887.8999999761581,
-            "responseEnd": 1135,
+            "startTime": 208.80000001192093,
+            "requestStart": 593,
+            "responseStart": 743.0999999642372,
+            "responseEnd": 995.8000000119209,
             "transferSize": 9074,
             "encodedBodySize": 8774
           }
@@ -330,10 +330,10 @@
           "loading": "eager",
           "fetchPriority": "auto",
           "resource": {
-            "startTime": 346.39999997615814,
-            "requestStart": 752.1999999880791,
-            "responseStart": 902.3000000119209,
-            "responseEnd": 1090.0999999642372,
+            "startTime": 208.89999997615814,
+            "requestStart": 613.0999999642372,
+            "responseStart": 763.1999999880791,
+            "responseEnd": 950.1999999880791,
             "transferSize": 6814,
             "encodedBodySize": 6514
           }
@@ -345,10 +345,10 @@
           "loading": "eager",
           "fetchPriority": "auto",
           "resource": {
-            "startTime": 346.39999997615814,
-            "requestStart": 775.3999999761581,
-            "responseStart": 925.3999999761581,
-            "responseEnd": 1151,
+            "startTime": 208.89999997615814,
+            "requestStart": 637.5999999642372,
+            "responseStart": 787.5999999642372,
+            "responseEnd": 1025.300000011921,
             "transferSize": 7638,
             "encodedBodySize": 7338
           }
@@ -360,24 +360,24 @@
       "device": "mobile-390x844-dpr3",
       "run": 1,
       "conditions": "Cold browser cache; Local Production Build; 4G 150 ms / 200 kB/s; no screenshot during measurement.",
-      "measurementAtMs": 2502.5,
+      "measurementAtMs": 2506.399999976158,
       "dpr": 3,
       "viewportWidth": 390,
       "documentWidth": 390,
-      "lcpMs": 1624,
+      "lcpMs": 1420,
       "lcpElement": "IMG",
       "cls": 0,
       "heroLoaded": true,
-      "heroLoadEventMs": 1590.800000011921,
+      "heroLoadEventMs": 1409.6000000238419,
       "heroResource": {
-        "startTime": 269.5,
-        "requestStart": 691.1000000238419,
-        "responseStart": 841.2000000476837,
-        "responseEnd": 1590.5,
-        "transferSize": 28880,
-        "encodedBodySize": 28580
+        "startTime": 213.80000001192093,
+        "requestStart": 635,
+        "responseStart": 785.1000000238419,
+        "responseEnd": 1409.3999999761581,
+        "transferSize": 24270,
+        "encodedBodySize": 23970
       },
-      "heroUrl": "http://127.0.0.1:3117/shopflow-hero-market-mobile-780.webp",
+      "heroUrl": "http://127.0.0.1:3117/shopflow-hero-market-780-compact.webp",
       "visibleProductCount": 2,
       "loadedVisibleProductCount": 2,
       "visibleProductImageEndsMs": [
@@ -388,10 +388,10 @@
           "loading": "eager",
           "fetchPriority": "high",
           "resource": {
-            "startTime": 264.10000002384186,
-            "requestStart": 286,
-            "responseStart": 436,
-            "responseEnd": 765.8000000119209,
+            "startTime": 206.5,
+            "requestStart": 230.30000001192093,
+            "responseStart": 380.39999997615814,
+            "responseEnd": 711.3000000119209,
             "transferSize": 12116,
             "encodedBodySize": 11816
           }
@@ -403,10 +403,10 @@
           "loading": "eager",
           "fetchPriority": "high",
           "resource": {
-            "startTime": 264.2000000476837,
-            "requestStart": 488.7000000476837,
-            "responseStart": 638.8000000119209,
-            "responseEnd": 1172.2000000476837,
+            "startTime": 206.5,
+            "requestStart": 433.10000002384186,
+            "responseStart": 583.1999999880791,
+            "responseEnd": 1113.699999988079,
             "transferSize": 22346,
             "encodedBodySize": 22046
           }
@@ -418,24 +418,24 @@
       "device": "mobile-390x844-dpr3",
       "run": 2,
       "conditions": "Cold browser cache; Local Production Build; 4G 150 ms / 200 kB/s; no screenshot during measurement.",
-      "measurementAtMs": 2506.600000023842,
+      "measurementAtMs": 2504.100000023842,
       "dpr": 3,
       "viewportWidth": 390,
       "documentWidth": 390,
-      "lcpMs": 1604,
+      "lcpMs": 1404,
       "lcpElement": "IMG",
       "cls": 0,
       "heroLoaded": true,
-      "heroLoadEventMs": 1590.300000011921,
+      "heroLoadEventMs": 1390.8999999761581,
       "heroResource": {
-        "startTime": 292.19999998807907,
-        "requestStart": 707,
-        "responseStart": 857.1000000238419,
-        "responseEnd": 1590,
-        "transferSize": 28880,
-        "encodedBodySize": 28580
+        "startTime": 206,
+        "requestStart": 618.8000000119209,
+        "responseStart": 768.8999999761581,
+        "responseEnd": 1390.5,
+        "transferSize": 24270,
+        "encodedBodySize": 23970
       },
-      "heroUrl": "http://127.0.0.1:3117/shopflow-hero-market-mobile-780.webp",
+      "heroUrl": "http://127.0.0.1:3117/shopflow-hero-market-780-compact.webp",
       "visibleProductCount": 2,
       "loadedVisibleProductCount": 2,
       "visibleProductImageEndsMs": [
@@ -446,10 +446,10 @@
           "loading": "eager",
           "fetchPriority": "high",
           "resource": {
-            "startTime": 284.60000002384186,
-            "requestStart": 306.80000001192093,
-            "responseStart": 456.9000000357628,
-            "responseEnd": 788,
+            "startTime": 198.5,
+            "requestStart": 222.69999998807907,
+            "responseStart": 372.69999998807907,
+            "responseEnd": 701.6999999880791,
             "transferSize": 12116,
             "encodedBodySize": 11816
           }
@@ -461,10 +461,10 @@
           "loading": "eager",
           "fetchPriority": "high",
           "resource": {
-            "startTime": 284.69999998807907,
-            "requestStart": 518.8000000119209,
-            "responseStart": 669,
-            "responseEnd": 1192.4000000357628,
+            "startTime": 198.60000002384186,
+            "requestStart": 440.5,
+            "responseStart": 590.6000000238419,
+            "responseEnd": 1106.800000011921,
             "transferSize": 22346,
             "encodedBodySize": 22046
           }
@@ -476,24 +476,24 @@
       "device": "mobile-390x844-dpr3",
       "run": 3,
       "conditions": "Cold browser cache; Local Production Build; 4G 150 ms / 200 kB/s; no screenshot during measurement.",
-      "measurementAtMs": 2501.5,
+      "measurementAtMs": 2506.199999988079,
       "dpr": 3,
       "viewportWidth": 390,
       "documentWidth": 390,
-      "lcpMs": 1620,
+      "lcpMs": 1444,
       "lcpElement": "IMG",
       "cls": 0,
       "heroLoaded": true,
-      "heroLoadEventMs": 1604,
+      "heroLoadEventMs": 1415.2999999523163,
       "heroResource": {
-        "startTime": 296,
-        "requestStart": 717.1999999880791,
-        "responseStart": 867.2999999523163,
-        "responseEnd": 1603.5,
-        "transferSize": 28880,
-        "encodedBodySize": 28580
+        "startTime": 230.0999999642372,
+        "requestStart": 642.7999999523163,
+        "responseStart": 792.7999999523163,
+        "responseEnd": 1415.199999988079,
+        "transferSize": 24270,
+        "encodedBodySize": 23970
       },
-      "heroUrl": "http://127.0.0.1:3117/shopflow-hero-market-mobile-780.webp",
+      "heroUrl": "http://127.0.0.1:3117/shopflow-hero-market-780-compact.webp",
       "visibleProductCount": 2,
       "loadedVisibleProductCount": 2,
       "visibleProductImageEndsMs": [
@@ -504,10 +504,10 @@
           "loading": "eager",
           "fetchPriority": "high",
           "resource": {
-            "startTime": 288.39999997615814,
-            "requestStart": 312.5,
-            "responseStart": 462.5,
-            "responseEnd": 791.5999999642372,
+            "startTime": 223.0999999642372,
+            "requestStart": 247.0999999642372,
+            "responseStart": 397.0999999642372,
+            "responseEnd": 734,
             "transferSize": 12116,
             "encodedBodySize": 11816
           }
@@ -519,10 +519,10 @@
           "loading": "eager",
           "fetchPriority": "high",
           "resource": {
-            "startTime": 288.5,
-            "requestStart": 513.5999999642372,
-            "responseStart": 663.6999999880791,
-            "responseEnd": 1181,
+            "startTime": 223.0999999642372,
+            "requestStart": 455.5999999642372,
+            "responseStart": 605.6999999880791,
+            "responseEnd": 1122.199999988079,
             "transferSize": 22346,
             "encodedBodySize": 22046
           }
