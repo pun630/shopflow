@@ -115,7 +115,8 @@ export function ProductCollection({ mode = "all" }: { mode?: CollectionMode }) {
         imageSrcSet: image.srcSet,
         imageSizes: image.sizes,
         media,
-        priority: mode !== "home" && index < 6 ? "high" as const : "auto" as const,
+        priority: mode === "home" ? index < 2 ? "high" as const : "auto" as const
+          : index < 6 ? "high" as const : "auto" as const,
       }];
     }),
   );
@@ -124,9 +125,9 @@ export function ProductCollection({ mode = "all" }: { mode?: CollectionMode }) {
     : mode === "new" ? "New arrivals"
     : "Shop";
   const eagerImageCount = mode === "home"
-    ? viewportBand === "desktop" ? 6 : 2
+            ? 6
     : viewportBand === "desktop" ? 18 : viewportBand === "tablet" ? 9 : 6;
-  const highPriorityImageCount = mode === "home" ? 0 : 6;
+  const highPriorityImageCount = mode === "home" ? 2 : 6;
 
   return (
     <>
