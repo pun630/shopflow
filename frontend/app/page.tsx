@@ -25,10 +25,10 @@ export default function Home() {
       <link rel="preload" as="image" type="image/webp" href="/shopflow-hero-paper.webp" fetchPriority="high" />
       <link rel="preload" as="image" type="image/webp" href="/shopflow-hero-market-clean-v2-780.webp"
         media="(max-width: 720px) and (max-resolution: 2dppx), (min-width: 721px) and (max-resolution: 1dppx)"
-        fetchPriority="low" />
+        fetchPriority="high" />
       <link rel="preload" as="image" type="image/webp" href="/shopflow-hero-market-clean-v2-1170.webp"
         media="(max-width: 720px) and (min-resolution: 2.01dppx), (min-width: 721px) and (min-resolution: 1.01dppx)"
-        fetchPriority="low" />
+        fetchPriority="high" />
       <section className="hero" aria-labelledby="hero-heading">
         <div className="hero-art">
           <picture>
