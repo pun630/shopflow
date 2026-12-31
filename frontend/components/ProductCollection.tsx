@@ -124,7 +124,7 @@ export function ProductCollection({ mode = "all" }: { mode?: CollectionMode }) {
     : mode === "new" ? "New arrivals"
     : "Shop";
   const eagerImageCount = mode === "home"
-    ? 2
+    ? viewportBand === "desktop" ? 6 : 2
     : viewportBand === "desktop" ? 18 : viewportBand === "tablet" ? 9 : 6;
   const highPriorityImageCount = mode === "home" ? 0 : 6;
 
