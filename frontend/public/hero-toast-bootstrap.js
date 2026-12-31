@@ -11,10 +11,11 @@
       const plate = new Image();
       plate.decoding = "async";
       const displayWidth = window.innerWidth <= 720 ? window.innerWidth : window.innerWidth * .54;
-      const requiredWidth = displayWidth * Math.max(1, window.devicePixelRatio || 1);
-      plate.src = requiredWidth <= 780
-        ? "/shopflow-hero-market-clean-v2-780.webp"
-        : "/shopflow-hero-market-clean-v2-1170.webp";
+      const dpr = Math.max(1, window.devicePixelRatio || 1);
+      const needsHighDprPlate = window.innerWidth <= 720 ? dpr > 2 : dpr > 1;
+      plate.src = needsHighDprPlate
+        ? "/shopflow-hero-market-clean-v2-1170.webp"
+        : "/shopflow-hero-market-clean-v2-780.webp";
       await plate.decode();
       return plate;
     })();
