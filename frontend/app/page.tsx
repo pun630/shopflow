@@ -10,9 +10,9 @@ export default function Home() {
         media="(max-width: 450px) and (min-resolution: 1.5dppx) and (max-resolution: 2.5dppx)"
         imageSrcSet="/shopflow-hero-market-mobile.webp 640w, /shopflow-hero-market-mobile-780.webp 780w, /shopflow-hero-market-mobile-1170.webp 1170w, /shopflow-hero-market-mobile-1350.webp 1350w, /shopflow-hero-market-1672.webp 1672w"
         imageSizes="100vw" fetchPriority="high" />
-      <link rel="preload" as="image" type="image/avif"
+      <link rel="preload" as="image" type="image/webp"
         media="(max-width: 450px) and (min-resolution: 2.51dppx)"
-        imageSrcSet="/shopflow-hero-market-highdpr-1170.avif 1170w, /shopflow-hero-market-highdpr-1360.avif 1360w, /shopflow-hero-market-highdpr-1672.avif 1672w"
+        imageSrcSet="/shopflow-hero-market-mobile-780.webp 780w"
         imageSizes="100vw" fetchPriority="high" />
       <link rel="preload" as="image" type="image/avif"
         media="(min-width: 451px) and (min-resolution: 2.51dppx)"
@@ -32,9 +32,9 @@ export default function Home() {
       <section className="hero" aria-labelledby="hero-heading">
         <div className="hero-art">
           <picture>
-            <source type="image/avif"
+            <source type="image/webp"
               media="(max-width: 450px) and (min-resolution: 2.51dppx)"
-              srcSet="/shopflow-hero-market-highdpr-1170.avif 1170w, /shopflow-hero-market-highdpr-1360.avif 1360w, /shopflow-hero-market-highdpr-1672.avif 1672w"
+              srcSet="/shopflow-hero-market-mobile-780.webp 780w"
               sizes="100vw" />
             <source type="image/webp"
               media="(max-width: 450px) and (min-resolution: 1.5dppx)"
